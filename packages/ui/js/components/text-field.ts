@@ -229,8 +229,8 @@ export class TextField extends FormAssociatedBase {
         [
           { types: 'blur', listener: this.#handleInputBlur },
           { types: 'input', listener: this.#handleInputInput },
-          { types: 'beforeinput', listener: this.#handleInputBeforeinput as EventListener },
-          { types: 'paste', listener: this.#handleInputPaste as EventListener },
+          { types: 'beforeinput', listener: this.#handleInputBeforeinput },
+          { types: 'paste', listener: this.#handleInputPaste },
         ],
         this.#input
       ).on()

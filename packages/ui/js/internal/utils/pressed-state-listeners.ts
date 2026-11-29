@@ -83,7 +83,7 @@ function onScroll({ target }: Event) {
 
 export default function () {
   return [
-    { types: 'pointerdown', listener: onDown as EventListener, addOptions: { passive: true } },
-    { types: 'pointerup pointercancel', listener: onCancel as EventListener, addOptions: { passive: true } },
+    { types: 'pointerdown', listener: onDown, addOptions: { passive: true } },
+    { types: 'pointerup pointercancel', listener: onCancel, addOptions: { passive: true } },
   ]
 }

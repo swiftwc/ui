@@ -38,7 +38,7 @@ export default function (filter?: (el: HTMLElement) => boolean) {
 
       const handler1 = handleMediaChange.bind(null, this)
 
-      CleanupRegistry.register(this, onoff('fine_dialog_sheet:change', handler1 as unknown as EventListener, Snapshot.on).on(), 'adaptive-slot')
+      CleanupRegistry.register(this, onoff('fine_dialog_sheet:change', handler1, Snapshot.on).on(), 'adaptive-slot')
 
       Snapshot.waitReady.then(() => {
         handleMediaChange(

@@ -42,7 +42,7 @@ export class ConfirmationDialog extends DialogBase {
       el,
       onoff(
         [
-          { types: 'click', listener: this.#handleDialogClick as EventListener },
+          { types: 'click', listener: this.#handleDialogClick },
           { types: 'close', listener: this.#handleDialogClose },
           { types: 'cancel', listener: this.#handleDialogCancel },
         ],

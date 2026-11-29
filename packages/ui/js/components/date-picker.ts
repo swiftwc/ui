@@ -205,9 +205,9 @@ export class DatePicker extends FormAssociatedBase {
                 { types: 'focus', listener: this.#handleInputFocus },
                 { types: 'blur', listener: this.#handleInputBlur },
                 { types: 'input', listener: this.#handleInputInput },
-                { types: 'beforeinput', listener: this.#handleInputBeforeinput as EventListener },
-                { types: 'paste', listener: this.#handleInputPaste as EventListener },
-                { types: 'keydown', listener: this.#handleInputKeydown as EventListener },
+                { types: 'beforeinput', listener: this.#handleInputBeforeinput },
+                { types: 'paste', listener: this.#handleInputPaste },
+                { types: 'keydown', listener: this.#handleInputKeydown },
               ],
               input
             ).on(),

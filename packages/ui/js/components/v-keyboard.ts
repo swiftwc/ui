@@ -67,7 +67,7 @@ export class VKeyboard extends HTMLElement {
 
       this.#syncRootFontSize()
 
-      CleanupRegistry.register(this, onoff('transitionrun', this.#handleDocumentTransitionrun as EventListener, document.documentElement).on())
+      CleanupRegistry.register(this, onoff('transitionrun', this.#handleDocumentTransitionrun, document.documentElement).on())
     })
   }
 

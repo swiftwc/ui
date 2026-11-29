@@ -169,13 +169,13 @@ export class ToggleView extends FormAssociatedBase {
       this,
       onoff(
         [
-          { types: 'keydown', listener: this.#handleTrackKeydown as EventListener },
-          { types: 'click', listener: this.#handleTrackClick as EventListener },
-          { types: 'pointerdown', listener: this.#handleTrackPointerdown as EventListener },
-          { types: 'pointerup', listener: this.#handleTrackPointerup as EventListener },
-          { types: 'pointercancel', listener: this.#handleTrackPointercancel as EventListener },
-          { types: 'pointermove', listener: this.#handleTrackPointermove as EventListener },
-          { types: 'lostpointercapture', listener: this.#handleTrackPointercancel as EventListener },
+          { types: 'keydown', listener: this.#handleTrackKeydown },
+          { types: 'click', listener: this.#handleTrackClick },
+          { types: 'pointerdown', listener: this.#handleTrackPointerdown },
+          { types: 'pointerup', listener: this.#handleTrackPointerup },
+          { types: 'pointercancel', listener: this.#handleTrackPointercancel },
+          { types: 'pointermove', listener: this.#handleTrackPointermove },
+          { types: 'lostpointercapture', listener: this.#handleTrackPointercancel },
         ],
         this.#track
       ).on()

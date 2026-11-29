@@ -62,7 +62,7 @@ export class NavigationView extends HTMLElement {
     if (!this.closest('tab-view')) return
 
     // wire befores
-    CleanupRegistry.register(this, onoff('beforetabreveal beforetabswap', this.#handleBeforeTabRevealOrSwap as EventListener, this).on())
+    CleanupRegistry.register(this, onoff('beforetabreveal beforetabswap', this.#handleBeforeTabRevealOrSwap, this).on())
 
     // trigger show on NEXT tick
     if (this.hasAttribute('hidden')) return // skip if already rendered by attr-change during upgrade!

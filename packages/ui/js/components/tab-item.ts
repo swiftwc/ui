@@ -37,9 +37,9 @@ export class TabItem extends ButtonBase {
       handler2 = TabItem.#handleTabMoreStackAllowance.bind(null, btn),
       tv = btn.closest<TabView>('tab-view') ?? undefined
 
-    CleanupRegistry.register(btn, onoff('tabreveal tabswap', handler1 as unknown as EventListener, tv).on())
+    CleanupRegistry.register(btn, onoff('tabreveal tabswap', handler1, tv).on())
 
-    CleanupRegistry.register(btn, onoff('tab-view:adaptable-tab-bar-placement-change', handler2 as unknown as EventListener, tv).on())
+    CleanupRegistry.register(btn, onoff('tab-view:adaptable-tab-bar-placement-change', handler2, tv).on())
 
     // NOTE: Make sure before invoking props of TAB-VIEW
     self.customElements.whenDefined('tab-view').then(() => {

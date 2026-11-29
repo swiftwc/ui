@@ -30,18 +30,23 @@
  * on()   // start listening
  * off()  // stop listening
  */
-// type Types = string
 type Options = boolean | AddEventListenerOptions
+
+/**
+ * Any handler that takes one event, e.g. `(evt: PointerEvent) => void`.
+ * `never` is what lets a single config list mix handlers for different event types.
+ */
+type AnyListener = (evt: never) => void
 
 interface EventConfig {
   types: string
-  listener: EventListener
-  // t?: EventTarget
+  listener: AnyListener
   addOptions?: Options
 }
 
-function single(types: string, listener: EventListener, t?: EventTarget, addOptions?: Options) {
-  const events = types?.split(' ')
+function single(types: string, anyListener: AnyListener, t?: EventTarget, addOptions?: Options) {
+  const events = types.split(' '),
+    listener = anyListener as EventListener // the one cast: the DOM types every listener as (evt: Event) => void
 
   const removeOptions: boolean | EventListenerOptions | undefined =
     typeof addOptions === 'boolean' ? addOptions : addOptions !== undefined && 'capture' in addOptions ? { capture: addOptions.capture } : undefined
@@ -62,11 +67,11 @@ function single(types: string, listener: EventListener, t?: EventTarget, addOpti
 }
 
 export default function (configs: EventConfig[], t?: EventTarget): ReturnType<typeof single>
-export default function (types: string, listener: EventListener, t?: EventTarget, addOptions?: Options): ReturnType<typeof single>
-export default function (typesOrConfigs: string | EventConfig[], listenerOrT?: EventListener | EventTarget, t?: EventTarget, addOptions?: Options) {
+export default function <E extends Event = Event>(types: string, listener: (evt: E) => void, t?: EventTarget, addOptions?: Options): ReturnType<typeof single>
+export default function (typesOrConfigs: string | EventConfig[], listenerOrT?: AnyListener | EventTarget, t?: EventTarget, addOptions?: Options) {
   if (Array.isArray(typesOrConfigs)) {
     const element = listenerOrT as EventTarget | undefined,
-      results = typesOrConfigs.map((c) => single(c.types, c.listener, element, c.addOptions)) //, c.t ?? element, c.addOptions))
+      results = typesOrConfigs.map((c) => single(c.types, c.listener, element, c.addOptions))
 
     const off = () => {
         for (const r of results) r.off()
@@ -83,5 +88,5 @@ export default function (typesOrConfigs: string | EventConfig[], listenerOrT?: E
     }
   }
 
-  return single(typesOrConfigs, listenerOrT as EventListener, t, addOptions)
+  return single(typesOrConfigs, listenerOrT as AnyListener, t, addOptions)
 }

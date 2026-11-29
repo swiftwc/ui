@@ -15,7 +15,7 @@ export class StickyContainer extends HTMLElement {
   connectedCallback() {
     debug(`${StickyContainer.name} ⚡️ connect`)
 
-    CleanupRegistry.register(this, onoff('transitionrun', this.#handleTransitionrun as unknown as EventListener, this).on())
+    CleanupRegistry.register(this, onoff('transitionrun', this.#handleTransitionrun, this).on())
   }
 
   #handleTransitionrun = ({ target, propertyName, pseudoElement }: TransitionEvent) => {

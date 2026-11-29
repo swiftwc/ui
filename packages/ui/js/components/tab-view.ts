@@ -82,9 +82,9 @@ export class TabView extends HTMLElement {
       onoff(
         [
           { types: 'tabreveal tabswap', listener: this.#debouncedHandler },
-          { types: 'beforetabreveal beforetabswap', listener: this.#addAnimations as EventListener },
-          { types: 'tab-view:adaptable-tab-bar-placement-change', listener: this.#handleAdaptableTabBarPlacementChange as EventListener },
-          { types: 'pagereveal', listener: this.#handleTabViewPagereveal as EventListener },
+          { types: 'beforetabreveal beforetabswap', listener: this.#addAnimations },
+          { types: 'tab-view:adaptable-tab-bar-placement-change', listener: this.#handleAdaptableTabBarPlacementChange },
+          { types: 'pagereveal', listener: this.#handleTabViewPagereveal },
           { types: 'click', listener: this.#handleSummaryClick },
         ],
         this

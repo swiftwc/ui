@@ -279,8 +279,7 @@ export const alert = (
 
       off = onoff(
         'alert:return',
-        (evt: any) => {
-          const { detail } = evt as AlertReturnEvent
+        ({ detail }: AlertReturnEvent) => {
           off?.()
           resolve(detail.returnValue)
         },
@@ -347,9 +346,7 @@ export const confirmationDialog = async (
   const { promise, resolve } = Promise.withResolvers<string>(),
     off = onoff(
       'confirmation:return',
-      (evt: any) => {
-        const { detail } = evt as ConfirmationReturnEvent
-
+      ({ detail }: ConfirmationReturnEvent) => {
         off()
         resolve(detail.returnValue)
       },

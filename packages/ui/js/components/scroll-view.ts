@@ -96,7 +96,7 @@ export class ScrollView extends HTMLElement {
   connectedCallback() {
     debug(`${ScrollView.name} ⚡️ connect`)
 
-    CleanupRegistry.register(this, onoff([{ types: 'beforetabswap', listener: this.#handleTabBeforeswap as EventListener }], this.closest<TabView>('tab-view') ?? undefined).on())
+    CleanupRegistry.register(this, onoff([{ types: 'beforetabswap', listener: this.#handleTabBeforeswap }], this.closest<TabView>('tab-view') ?? undefined).on())
 
     CleanupRegistry.register(
       this,

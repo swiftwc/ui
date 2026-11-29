@@ -56,7 +56,7 @@ export class Snapshot {
 
     this.#breakpoints = new Map([['fine_dialog_sheet', mediaQueryList.matches]])
 
-    this.#listeners.add(onoff('change', (evt: Event) => this.#handleMediaChange(evt as MediaQueryListEvent, 'fine_dialog_sheet:change') as unknown as EventListener, mediaQueryList).on())
+    this.#listeners.add(onoff('change', (evt: MediaQueryListEvent) => this.#handleMediaChange(evt, 'fine_dialog_sheet:change'), mediaQueryList).on())
 
     debug(this.#config)
   }

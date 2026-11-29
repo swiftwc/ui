@@ -26,7 +26,7 @@ export class SheetView extends DialogBase {
       onoff(
         [
           { types: 'cancel', listener: this.#handleCancel },
-          { types: 'keydown', listener: SheetView.#handleKeydown as EventListener },
+          { types: 'keydown', listener: SheetView.#handleKeydown },
         ],
         el
       ).on()

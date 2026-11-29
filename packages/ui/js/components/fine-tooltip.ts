@@ -73,9 +73,9 @@ export class FineTooltip extends HTMLElement {
 
     this.inert = true
 
-    CleanupRegistry.register(this, onoff('toggle', this.#handleToggle as unknown as EventListener, this).on())
+    CleanupRegistry.register(this, onoff('toggle', this.#handleToggle, this).on())
 
-    CleanupRegistry.register(this, onoff('beforetoggle', this.#handleBeforetoggle as unknown as EventListener, this).on())
+    CleanupRegistry.register(this, onoff('beforetoggle', this.#handleBeforetoggle, this).on())
 
     this.showPopover()
   }

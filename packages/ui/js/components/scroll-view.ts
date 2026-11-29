@@ -111,7 +111,7 @@ export class ScrollView extends HTMLElement {
 
     frame().then(() => lifecycleObserver.dispatchEvent(new CustomEvent<PageShowHideDetail>('pageshow', { detail: { page: this }, bubbles: true, composed: true })))
 
-    observers.observe(this, this.#handleMeasure.bind(this))
+    observers.observe(this, this.#handleMeasure)
   }
 
   #syncSibling = (comp: string) => {

@@ -81,19 +81,9 @@ function onScroll({ target }: Event) {
   }
 }
 
-const makePointerdownHandler = (target: HTMLElement) => {
-    return onDown as EventListener
-  },
-  makePointerCancelHandler = (target: HTMLElement) => {
-    return onCancel as EventListener
-  }
-
-export default function (t: HTMLElement) {
-  const downListener = makePointerdownHandler(t),
-    offListener = makePointerCancelHandler(t)
-
+export default function () {
   return [
-    { types: 'pointerdown', listener: downListener, addOptions: { passive: true } },
-    { types: 'pointerup pointercancel', listener: offListener, addOptions: { passive: true } },
+    { types: 'pointerdown', listener: onDown as EventListener, addOptions: { passive: true } },
+    { types: 'pointerup pointercancel', listener: onCancel as EventListener, addOptions: { passive: true } },
   ]
 }

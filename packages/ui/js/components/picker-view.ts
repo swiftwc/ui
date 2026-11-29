@@ -382,11 +382,6 @@ export class PickerView extends FormAssociatedBase {
 
         const currentValueLabel = menu.querySelector<LabelView>(':scope>label-view[slot=label]') ?? menu.appendChild<LabelView>($(html`<label-view slot="label"></label-view>`, '>1'))
 
-        // if (currentValueLabel) {
-        //   renderLabelIcon(currentValueLabel, 'dots-three') // overwritten
-        //   renderLabelTitle(currentValueLabel, this.#currentValueLabel) // overwritten
-        // }
-
         if (this.hasAttribute('help')) currentValueLabel?.setAttribute('help', this.getAttribute('help') ?? '')
 
         this.#reflectButtons(source, menu)
@@ -396,9 +391,6 @@ export class PickerView extends FormAssociatedBase {
       case 'tabs':
       case 'palette':
       case 'radio-group': {
-        // capture
-        // const stack = this.querySelector<HTMLElement>(':scope>v-stack:not([slot])') ?? this.appendChild<HTMLElement>($(html`<v-stack></v-stack>`, '>1'))
-
         // clear all siblings
         for (const el of this.querySelectorAll(':scope>:not([slot])')) el.remove()
 

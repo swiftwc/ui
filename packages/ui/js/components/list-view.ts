@@ -27,7 +27,7 @@ export class ListView extends HTMLElement {
   connectedCallback() {
     debug(`${ListView.name} ⚡️ connect`)
 
-    CleanupRegistry.register(this, onoff(listActive(this), this).on())
+    CleanupRegistry.register(this, onoff(listActive(), this).on())
   }
 }
 

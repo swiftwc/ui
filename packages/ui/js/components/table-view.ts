@@ -85,7 +85,7 @@ export class TableView extends HTMLElement {
   connectedCallback() {
     debug(`${TableView.name} ⚡️ connect`)
 
-    CleanupRegistry.register(this, onoff(listActive(this), this).on())
+    CleanupRegistry.register(this, onoff(listActive(), this).on())
 
     this.#observers.syncObservations(this.#shadowRoot.querySelector<HTMLSlotElement>('slot[name="column"]')?.assignedElements() ?? [])
     this.#renderColumns([])

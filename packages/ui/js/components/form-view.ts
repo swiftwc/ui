@@ -33,7 +33,7 @@ export class FormView extends FormBase {
       el.noValidate = true
     }
 
-    CleanupRegistry.register(el, onoff(listActive(el), el).on())
+    CleanupRegistry.register(el, onoff(listActive(), el).on())
   }
 }
 

@@ -4,13 +4,12 @@ export default function <F extends (...args: any[]) => any>(fn: F, delay = 300, 
   const { next, pending } = timeout()
 
   return function (this: ThisParameterType<F>, ...args: Parameters<F>) {
-    const context = this,
-      callNow = immediate && !pending()
+    const callNow = immediate && !pending()
 
     next(() => {
-      if (!immediate) fn.apply(context, args)
+      if (!immediate) fn.apply(this, args)
     }, delay)
 
-    if (callNow) fn.apply(context, args)
+    if (callNow) fn.apply(this, args)
   }
 }

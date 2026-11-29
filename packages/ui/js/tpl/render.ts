@@ -1,4 +1,5 @@
 import type { TemplateResult } from './html.ts'
+import isTemplateResult from './is-template-result.ts'
 
 // --- Part types -------------------------------------------------------
 
@@ -31,9 +32,10 @@ interface PreparedTemplate {
 const templateCache = new WeakMap<TemplateStringsArray, PreparedTemplate>()
 
 function prepare(strings: TemplateStringsArray): PreparedTemplate {
-  let cached = templateCache.get(strings)
-  if (cached) return cached
+  return templateCache.getOrInsertComputed(strings, () => build(strings))
+}
 
+function build(strings: TemplateStringsArray): PreparedTemplate {
   const partDescriptors: PreparedTemplate['partDescriptors'] = []
   let htmlStr = ''
 
@@ -57,9 +59,7 @@ function prepare(strings: TemplateStringsArray): PreparedTemplate {
 
   const element = document.createElement('template')
   element.innerHTML = htmlStr
-  cached = { element, partDescriptors }
-  templateCache.set(strings, cached)
-  return cached
+  return { element, partDescriptors }
 }
 
 // --- Instance: one per rendered container ------------------------------
@@ -91,7 +91,7 @@ function createInstance(prepared: PreparedTemplate): { fragment: DocumentFragmen
       descriptorIndex++
     } else if (node.nodeType === Node.ELEMENT_NODE) {
       const el = node as Element
-      for (const attr of Array.from(el.attributes)) {
+      for (const attr of el.attributes) {
         if (attr.value === MARKER) {
           const desc = descriptors[descriptorIndex]
           if (desc.type === 'attr') {
@@ -108,18 +108,18 @@ function createInstance(prepared: PreparedTemplate): { fragment: DocumentFragmen
 
 // --- Committing values into parts (the only thing that runs per update) -
 
-function isTemplateResult(v: unknown): v is TemplateResult {
-  return !!v && typeof v === 'object' && 'strings' in (v as any) && 'values' in (v as any)
+function commit(parts: Part[], values: unknown[]) {
+  for (const [i, part] of parts.entries()) {
+    if (part.type === 'child') commitChild(part, values[i])
+    else commitAttr(part, values[i])
+  }
 }
 
 function toNode(value: unknown): Node {
   if (value instanceof Node) return value
   if (isTemplateResult(value)) {
     const { fragment, parts } = createInstance(prepare(value.strings))
-    parts.forEach((part, i) => {
-      const v = value.values[i]
-      part.type === 'child' ? commitChild(part, v) : commitAttr(part, v)
-    })
+    commit(parts, value.values)
     return fragment
   }
   return document.createTextNode(String(value))
@@ -170,9 +170,5 @@ export default function (result: TemplateResult, container: Element | ShadowRoot
 
   // same template shape as last time → patch existing DOM nodes only,
   // no innerHTML, no re-clone, no focus/scroll loss
-  instance.parts.forEach((part, i) => {
-    const value = result.values[i]
-    if (part.type === 'child') commitChild(part, value)
-    else commitAttr(part, value)
-  })
+  commit(instance.parts, result.values)
 }

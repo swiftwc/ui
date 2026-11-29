@@ -98,8 +98,6 @@ export class TabItem extends ButtonBase {
 
     const tabs = TabView.gatherTab(newTab)
 
-    // if (possibleParentNs) tabs.unshift(possibleParentNs)
-
     // SECTION: before submitting new tabs, check for tabroot
 
     // iphone cases:

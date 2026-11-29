@@ -14,7 +14,7 @@ export class CSSStyleObserver {
   }
 
   public async observe(target: Node, callback: (evt: TransitionEvent) => void) {
-    const listener = this.#handleTransitionrun.bind(this, callback) as EventListener
+    const listener = ((evt: TransitionEvent) => this.#handleTransitionrun(callback, evt)) as EventListener
 
     this.#cleanups = onoff('transitionrun', listener, target).on()
   }

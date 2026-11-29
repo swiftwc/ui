@@ -1,8 +1,8 @@
 import { debug, matchMedia, onoff } from '../internal/utils/index.ts'
 
-export class Snapshot {
-  static #readyCalled = false
+const loaded = 'complete' === document.readyState ? Promise.resolve() : new Promise<void>((r) => self.addEventListener('load', () => r(), { once: true }))
 
+export class Snapshot {
   static #config?: Record<string, string>
 
   static #listeners?: Set<() => void>
@@ -27,26 +27,8 @@ export class Snapshot {
     return this.#config
   }
 
-  // static async mock() {
-  //   this.#config = {
-  //     'delete-button-icon': 'trash',
-  //     'confirm-button-icon': 'check',
-  //     'close-button-icon': 'x',
-  //     'cancel-button-icon': 'x',
-  //     'ipad-sheet-view-height': '27.75rem',
-  //     'ipad-sheet-view-inline-size': '37rem',
-  //     'vt-fwd-class-name': 'fwd',
-  //   }
-
-  //   this.#postSet()
-
-  //   debug(this.#config)
-  // }
-
   static async setOwnConfig() {
-    if (!this.#readyCalled) this.#readyCalled = true
-
-    if ('complete' !== document.readyState) await new Promise((r) => self.addEventListener('load', r, { once: true }))
+    await loaded
 
     this.#getOwnConfig()
   }
@@ -57,7 +39,7 @@ export class Snapshot {
       unquoted = content.replace(/^"(.*)"$/, '$1') // Remove quotes around the content
 
     try {
-      this.#config = Object.fromEntries(new URLSearchParams(unquoted).entries()) // {"none": ""}
+      this.#config = Object.fromEntries(new URLSearchParams(unquoted)) // {"none": ""}
     } catch {
       console.error('could-not-parse-config')
     }
@@ -92,10 +74,6 @@ export class Snapshot {
     )
   }
 
-  static readonly waitReady = Promise.all([
-    'complete' === document.readyState ? Promise.resolve() : new Promise<void>((r) => self.addEventListener('load', () => r(), { once: true })),
-    (async () => {
-      if (!this.#readyCalled) await this.setOwnConfig()
-    })(), // Lazy config read promise, triggered on first access
-  ])
+  /** Resolves once the page has loaded and the CSS config has been read */
+  static readonly waitReady = this.setOwnConfig()
 }

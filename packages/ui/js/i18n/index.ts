@@ -101,7 +101,7 @@ export class I18n {
   }
 
   static setOwnConfig(options?: Intl.LocaleOptions) {
-    if (!this.#readyCalled) this.#readyCalled = true
+    this.#readyCalled = true
 
     this.#tag = document.documentElement.lang
     this.#options = options

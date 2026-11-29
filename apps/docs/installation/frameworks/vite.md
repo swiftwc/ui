@@ -29,7 +29,7 @@ cd vite-app
 
 ## 2. Install SwiftWC
 
-**Install SwiftWC and it’s dependencies:**
+**Install SwiftWC and its dependencies:**
 
 ::::tabs key:channel
 

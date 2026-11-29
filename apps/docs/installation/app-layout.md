@@ -29,7 +29,7 @@ Use them to adapt component formatting preferences and view-transitions directio
 ::: details `<v-keyboard>` tag is required inside the BODY tag
 It is used to handle the virtual keyboard on touch devices.
 
-```html{1,4}
+```html{1,3}
 <body>
   <v-keyboard system-font="Inter"></v-keyboard>
 </body>

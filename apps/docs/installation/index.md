@@ -25,7 +25,9 @@ If you are building an always online app, the easiest way to add SwiftWC is by u
 
 ```html [UNPKG]
 <!doctype html>
-<html>
+<!-- [!code focus] -->
+<!-- [!code ++] -->
+<html lang="en" dir="ltr">
   <head>
     <!-- [!code focus] -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
@@ -38,12 +40,19 @@ If you are building an always online app, the easiest way to add SwiftWC is by u
     <!-- [!code ++] -->
     <script type="module" src="https://unpkg.com/@swiftwc/ui/client"></script>
   </head>
+  <body>
+    <!-- [!code focus] -->
+    <!-- [!code ++] -->
+    <v-keyboard></v-keyboard>
+  </body>
 </html>
 ```
 
 ```html [jsDelivr]
 <!doctype html>
-<html>
+<!-- [!code focus] -->
+<!-- [!code ++] -->
+<html lang="en" dir="ltr">
   <head>
     <!-- [!code focus] -->
     <script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web"></script>
@@ -56,6 +65,11 @@ If you are building an always online app, the easiest way to add SwiftWC is by u
     <!-- [!code ++] -->
     <script type="module" src="https://cdn.jsdelivr.net/npm/@swiftwc/ui@latest/generated/client/index.js"></script>
   </head>
+  <body>
+    <!-- [!code focus] -->
+    <!-- [!code ++] -->
+    <v-keyboard></v-keyboard>
+  </body>
 </html>
 ```
 
@@ -103,13 +117,17 @@ If you are building an always online app, the easiest way to add SwiftWC is by u
 ```
 -->
 
+:::
+
 == canary
 
 ::: code-group
 
 ```html [UNPKG]
 <!doctype html>
-<html>
+<!-- [!code focus] -->
+<!-- [!code ++] -->
+<html lang="en" dir="ltr">
   <head>
     <!-- [!code focus] -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
@@ -122,12 +140,19 @@ If you are building an always online app, the easiest way to add SwiftWC is by u
     <!-- [!code ++] -->
     <script type="module" src="https://unpkg.com/@swiftwc/ui@canary/client"></script>
   </head>
+  <body>
+    <!-- [!code focus] -->
+    <!-- [!code ++] -->
+    <v-keyboard></v-keyboard>
+  </body>
 </html>
 ```
 
 ```html [jsDelivr]
 <!doctype html>
-<html>
+<!-- [!code focus] -->
+<!-- [!code ++] -->
+<html lang="en" dir="ltr">
   <head>
     <!-- [!code focus] -->
     <script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web"></script>
@@ -140,12 +165,19 @@ If you are building an always online app, the easiest way to add SwiftWC is by u
     <!-- [!code ++] -->
     <script type="module" src="https://cdn.jsdelivr.net/npm/@swiftwc/ui@canary/generated/client/index.js"></script>
   </head>
+  <body>
+    <!-- [!code focus] -->
+    <!-- [!code ++] -->
+    <v-keyboard></v-keyboard>
+  </body>
 </html>
 ```
 
 :::
 
 ::::
+
+The `lang` and `dir` attributes and the `<v-keyboard>` tag are required in every app. See [App HTML Layout](/installation/app-layout) for why.
 
 ## Choose Your Framework
 

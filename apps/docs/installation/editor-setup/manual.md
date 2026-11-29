@@ -2,7 +2,7 @@
 
 **Run the following command to add SwiftWC to your project:**
 
-:::tabs key:channel
+::::tabs key:channel
 
 == latest
 
@@ -17,6 +17,8 @@ bun add --exact eslint@latest @eslint/js@latest @swiftwc/eslint-plugin@latest --
 ```
 
 :::
+
+::::
 
 **Add this to your ESLint configuration file:**
 

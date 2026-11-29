@@ -1,8 +1,0 @@
-export { default as morph } from './morph.ts'
-export * from './morph.ts'
-export { default as queryMorph } from './query-morph.ts'
-export * from './query-morph.ts'
-export { default as renderToString } from './render-to-string.ts'
-export * from './render-to-string.ts'
-export { default as unsafeHtml } from './unsafe-html.ts'
-export * from './unsafe-html.ts'

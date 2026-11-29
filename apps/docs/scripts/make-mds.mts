@@ -77,7 +77,7 @@ ${(
 
 <div class="relative max-h-40 overflow-hidden peer-checked:max-h-none">
 
-\n\n\`\`\`ts\n${await prettier.format(
+\n\n\`\`\`ts no-links\n${await prettier.format(
         `enum ${item.name} {
 ${item.values
   .map((item, index) => {

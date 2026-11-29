@@ -137,6 +137,8 @@ export default defineConfig({
       {
         name: 'link-urls',
         span(node) {
+          if (this.options.meta?.__raw?.includes('no-links')) return // e.g. the value sets on the html-data.json page itself
+
           const child = node.children[0]
           if (node.children.length !== 1 || child.type !== 'text') return
           if (!valueSetNames.has(child.value.trim())) return

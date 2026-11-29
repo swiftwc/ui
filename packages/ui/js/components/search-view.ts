@@ -30,8 +30,7 @@ export class SearchView extends InputBase {
   static override polyfillAttributeChangedCallback([{ attributeName, target, oldValue }]: Pick<MutationRecord, 'attributeName' | 'oldValue' | 'target'>[]) {
     debug(`${SearchView.name} ⚡️ attr-change [${attributeName}] ("${oldValue}" → "${(target as HTMLElement).getAttribute(attributeName ?? '')}")`)
 
-    const node = target instanceof HTMLInputElement
-    if (!node) return
+    if (!(target instanceof HTMLInputElement)) return
 
     //
   }

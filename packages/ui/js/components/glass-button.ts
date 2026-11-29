@@ -52,8 +52,7 @@ export class GlassButton extends ButtonBase {
   static override polyfillAttributeChangedCallback([{ attributeName, target, oldValue }]: Pick<MutationRecord, 'attributeName' | 'oldValue' | 'target'>[]) {
     debug(`${GlassButton.name} ⚡️ attr-change [${attributeName}] ("${oldValue}" → "${(target as HTMLElement).getAttribute(attributeName ?? '')}")`)
 
-    const node = target instanceof HTMLButtonElement
-    if (!node) return
+    if (!(target instanceof HTMLButtonElement)) return
 
     switch (attributeName) {
       case 'title-key':

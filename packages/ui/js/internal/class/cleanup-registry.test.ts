@@ -101,14 +101,44 @@ describe('CleanupRegistry', () => {
     expect(fn).toHaveBeenCalledOnce()
   })
 
-  test('a throwing cleanup propagates (documents current behavior)', () => {
+  test('a throwing cleanup does not stop the others; errors are thrown together', () => {
+    const boom = new Error('boom'),
+      bang = new Error('bang'),
+      after = vi.fn()
+
+    CleanupRegistry.register(a, () => {
+      throw boom
+    })
+    CleanupRegistry.register(a, after)
     CleanupRegistry.register(
       a,
       () => {
-        throw new Error('boom')
+        throw bang
       },
       'x'
     )
-    expect(() => CleanupRegistry.unregister(a, 'x')).toThrow('boom')
+
+    let thrown: unknown
+    try {
+      CleanupRegistry.unregister(a)
+    } catch (error) {
+      thrown = error
+    }
+
+    expect(after).toHaveBeenCalledOnce()
+    expect(thrown).toBeInstanceOf(AggregateError)
+    expect((thrown as AggregateError).errors).toStrictEqual([boom, bang])
+  })
+
+  test('after a throwing cleanup, nothing runs twice', () => {
+    const fn = vi.fn(() => {
+      throw new Error('boom')
+    })
+    CleanupRegistry.register(a, fn, 'x')
+
+    expect(() => CleanupRegistry.unregister(a, 'x')).toThrow(AggregateError)
+    expect(() => CleanupRegistry.unregister(a)).not.toThrow()
+
+    expect(fn).toHaveBeenCalledOnce()
   })
 })

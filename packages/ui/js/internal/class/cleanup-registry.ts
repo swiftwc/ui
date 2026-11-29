@@ -10,23 +10,38 @@ export class CleanupRegistry {
       .add(heldValue)
   }
 
+  /**
+   * Runs and forgets the cleanups of `target`: all of them, one token's group, or every group matching a `'prefix*'` wildcard.
+   * Every cleanup runs even if another throws; the errors are thrown together afterwards as one AggregateError.
+   */
   static unregister(target: Element, token?: string | symbol) {
     const tokens = this.#cleanups.get(target)
     if (!tokens) return
 
-    if (undefined === token) {
-      for (const fns of tokens.values()) for (const fn of fns) fn()
-      this.#cleanups.delete(target)
-    } else if ('string' === typeof token && token.endsWith('*')) {
-      const prefix = token.slice(0, -1)
-      for (const [key, fns] of tokens)
-        if ('string' === typeof key && key.startsWith(prefix)) {
-          for (const fn of fns) fn()
-          tokens.delete(key)
+    const keys =
+      undefined === token
+        ? [...tokens.keys()]
+        : 'string' === typeof token && token.endsWith('*')
+          ? [...tokens.keys()].filter((key) => 'string' === typeof key && key.startsWith(token.slice(0, -1)))
+          : [token]
+
+    const errors: unknown[] = []
+
+    for (const key of keys) {
+      const fns = tokens.get(key) ?? []
+
+      tokens.delete(key) // forget first, so a cleanup can never run twice
+
+      for (const fn of fns)
+        try {
+          fn()
+        } catch (error) {
+          errors.push(error)
         }
-    } else {
-      for (const fn of tokens.get(token) ?? []) fn()
-      tokens.delete(token)
     }
+
+    if (0 === tokens.size) this.#cleanups.delete(target)
+
+    if (0 < errors.length) throw new AggregateError(errors, `${errors.length} cleanup(s) failed`)
   }
 }

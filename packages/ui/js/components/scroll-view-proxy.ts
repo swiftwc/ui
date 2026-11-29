@@ -6,10 +6,6 @@ import { debug } from '../internal/utils/index.ts'
  * @slot — The default slot
  */
 export class ScrollViewProxy extends HTMLElement {
-  constructor() {
-    super()
-  }
-
   disconnectedCallback() {
     debug(`${ScrollViewProxy.name} ⚡️ disconnect`)
   }

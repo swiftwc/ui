@@ -14,10 +14,6 @@ import { debug, onoff, pressedStateListeners } from '../internal/utils/index.ts'
  * @cssprop {length} --list--media-inner-padding-inline-start — The inline paddint start for each row
  */
 export class ListView extends HTMLElement {
-  constructor() {
-    super()
-  }
-
   disconnectedCallback() {
     debug(`${ListView.name} ⚡️ disconnect`)
 

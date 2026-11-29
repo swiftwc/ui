@@ -5,10 +5,6 @@ export class ColorScheme extends HTMLElement {
     return ['dark']
   }
 
-  constructor() {
-    super()
-  }
-
   connectedCallback() {
     debug(`${ColorScheme.name} ⚡️ connect`)
 

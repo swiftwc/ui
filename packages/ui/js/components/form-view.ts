@@ -12,10 +12,6 @@ import { FormBase } from '../namespace-browser/base.ts'
  * @attr {hidden} navigation-link-indicator-visibility — Hides accessories like right-arrow-chevron on NavigationLink buttons inside.
  */
 export class FormView extends FormBase {
-  constructor() {
-    super()
-  }
-
   static override polyfillDisconnectedCallback(el: HTMLFormElement) {
     debug(`${FormView.name} ⚡️ disconnect`)
 

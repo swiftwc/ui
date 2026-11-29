@@ -25,10 +25,6 @@ export class BorderedProminentButton extends ButtonBase {
     ]
   }
 
-  constructor() {
-    super()
-  }
-
   static override polyfillDisconnectedCallback(el: BorderedProminentButton) {
     debug(`${BorderedProminentButton.name} ⚡️ disconnect`)
 

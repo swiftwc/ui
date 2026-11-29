@@ -6,10 +6,6 @@ import { debug } from '../internal/utils/index.ts'
  * @slot — The default slot
  */
 export class ContentView extends HTMLElement {
-  constructor() {
-    super()
-  }
-
   disconnectedCallback() {
     debug(`${ContentView.name} ⚡️ disconnect`)
   }

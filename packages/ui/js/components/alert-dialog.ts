@@ -8,10 +8,6 @@ import { DialogBase } from '../namespace-browser/base.ts'
  * @summary A dialog that shows a message. Use it from the client module like `void alert('Save failed.')`.
  */
 export class AlertDialog extends DialogBase {
-  constructor() {
-    super()
-  }
-
   static override polyfillDisconnectedCallback(el: AlertDialog) {
     debug(`${AlertDialog.name} ⚡️ disconnect`)
 

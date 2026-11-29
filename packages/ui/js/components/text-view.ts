@@ -1,10 +1,6 @@
 import { debug } from '../internal/utils/index.ts'
 
 export class TextView extends HTMLElement {
-  constructor() {
-    super()
-  }
-
   connectedCallback() {
     debug(`${TextView.name} ⚡️ connect`)
   }

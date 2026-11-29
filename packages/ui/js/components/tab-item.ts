@@ -12,10 +12,6 @@ import { TabView } from './tab-view.ts'
  * @slot — The default slot
  */
 export class TabItem extends ButtonBase {
-  constructor() {
-    super()
-  }
-
   static override polyfillDisconnectedCallback(btn: HTMLButtonElement) {
     debug(`${TabItem.name} ⚡️ disconnect`)
 

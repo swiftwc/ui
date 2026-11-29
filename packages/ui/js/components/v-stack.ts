@@ -18,10 +18,6 @@ import { debug } from '../internal/utils/index.ts'
  *
  */
 export class VStack extends HTMLElement {
-  constructor() {
-    super()
-  }
-
   connectedCallback() {
     debug(`${VStack.name} ⚡️ connect`)
   }

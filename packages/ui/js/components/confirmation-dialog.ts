@@ -12,10 +12,6 @@ export class ConfirmationDialog extends DialogBase {
     return ['anchor']
   }
 
-  constructor() {
-    super()
-  }
-
   static override polyfillDisconnectedCallback(el: ConfirmationDialog) {
     debug(`${ConfirmationDialog.name} ⚡️ disconnect`)
 

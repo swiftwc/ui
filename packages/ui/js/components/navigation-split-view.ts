@@ -7,10 +7,6 @@ import { debug } from '../internal/utils/index.ts'
  * @slot — The default slot
  */
 export class NavigationSplitView extends NavigationView {
-  constructor() {
-    super()
-  }
-
   override attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null) {
     debug(`${NavigationSplitView.name} ⚡️ attr-change [${name}] ("${oldValue}" → "${newValue}")`)
 

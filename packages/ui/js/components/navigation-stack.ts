@@ -7,10 +7,6 @@ import { debug } from '../internal/utils/index.ts'
  * @slot — The default slot
  */
 export class NavigationStack extends NavigationView {
-  constructor() {
-    super()
-  }
-
   override attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null) {
     debug(`${NavigationStack.name} ⚡️ attr-change [${name}] ("${oldValue}" → "${newValue}")`)
 

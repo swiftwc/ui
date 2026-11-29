@@ -10,10 +10,6 @@ const observers = new ResizeObserverSingleton()
  * @slot — The default slot
  */
 export class SidebarToggle extends HTMLElement {
-  constructor() {
-    super()
-  }
-
   disconnectedCallback() {
     debug(`${SidebarToggle.name} ⚡️ disconnect`)
 

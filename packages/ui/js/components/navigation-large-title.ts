@@ -94,10 +94,6 @@ export class NavigationLargeTitle extends HTMLElement {
 
   #rootMarginTop = '0px'
 
-  constructor() {
-    super()
-  }
-
   disconnectedCallback() {
     debug(`${NavigationLargeTitle.name} ⚡️ disconnect`)
 

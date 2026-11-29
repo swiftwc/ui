@@ -9,10 +9,6 @@ import { debug } from '../internal/utils/index.ts'
  *
  */
 export class HFlexStack extends HTMLElement {
-  constructor() {
-    super()
-  }
-
   connectedCallback() {
     debug(`${HFlexStack.name} ⚡️ connect`)
   }

@@ -1,10 +1,6 @@
 import { debug } from '../internal/utils/index.ts'
 
 export class HDivider extends HTMLElement {
-  constructor() {
-    super()
-  }
-
   connectedCallback() {
     debug(`${HDivider.name} ⚡️ connect`)
   }

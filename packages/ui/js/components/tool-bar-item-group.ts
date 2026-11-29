@@ -9,10 +9,6 @@ import { debug } from '../internal/utils/index.ts'
  */
 @adaptiveSlot()
 export class ToolBarItemGroup extends HTMLElement {
-  constructor() {
-    super()
-  }
-
   connectedCallback() {
     debug(`${ToolBarItemGroup.name} ⚡️ connect`)
   }

@@ -3,10 +3,6 @@ import { debug, onoff, touchGlassListeners } from '../internal/utils/index.ts'
 import { InputBase } from '../namespace-browser/base.ts'
 
 export class SearchView extends InputBase {
-  constructor() {
-    super()
-  }
-
   static override polyfillDisconnectedCallback(el: InputBase) {
     debug(`${SearchView.name} ⚡️ disconnect`)
 

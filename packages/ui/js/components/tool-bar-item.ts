@@ -16,10 +16,6 @@ export class ToolBarItem extends HTMLElement {
 
   #mutationObserver?: MutationObserver
 
-  constructor() {
-    super()
-  }
-
   attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null) {
     debug(`${ToolBarItem.name} ⚡️ attr-change [${name}] ("${oldValue}" → "${newValue}")`)
 

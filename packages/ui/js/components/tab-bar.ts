@@ -8,10 +8,6 @@ import { DialogBase } from '../namespace-browser/base.ts'
  * @slot — The default slot
  */
 export class TabBar extends DialogBase {
-  constructor() {
-    super()
-  }
-
   static override polyfillDisconnectedCallback(el: HTMLDialogElement) {
     debug(`${TabBar.name} ⚡️ disconnect`)
 

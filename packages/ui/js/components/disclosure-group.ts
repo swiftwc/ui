@@ -25,10 +25,6 @@ export class DisclosureGroup extends DetailsBase {
     ]
   }
 
-  constructor() {
-    super()
-  }
-
   override attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null) {
     debug(`${DisclosureGroup.name} ⚡️ attr-change [${name}]`)
   }

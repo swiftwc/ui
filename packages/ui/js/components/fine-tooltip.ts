@@ -6,10 +6,6 @@ import { html } from '../tpl/index.ts'
  * @summary A tooltip that shows an unobtrusive helpful message on pointer:fine screens. Use it by adding a `help` attribute to any element.
  */
 export class FineTooltip extends HTMLElement {
-  constructor() {
-    super()
-  }
-
   #handleTriggerRemovalMutation = (mutations: MutationRecord[]) => {
     if (this.#queryTrigger?.isConnected) return
 

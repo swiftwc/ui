@@ -15,10 +15,6 @@ import { debug } from '../internal/utils/index.ts'
  *
  */
 export class HStack extends HTMLElement {
-  constructor() {
-    super()
-  }
-
   connectedCallback() {
     debug(`${HStack.name} ⚡️ connect`)
   }

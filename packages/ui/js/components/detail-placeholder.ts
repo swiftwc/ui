@@ -5,10 +5,6 @@ import { debug } from '../internal/utils/index.ts'
  * @slot — The default slot
  */
 export class DetailPlaceholder extends HTMLElement {
-  constructor() {
-    super()
-  }
-
   connectedCallback() {
     debug(`${DetailPlaceholder.name} ⚡️ connect`)
   }

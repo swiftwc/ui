@@ -25,10 +25,6 @@ export class NavigationTitle extends HTMLElement {
     return ['value', 'subtitle', 'system-image', 'system-image-weight']
   }
 
-  constructor() {
-    super()
-  }
-
   attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null) {
     debug(`${NavigationTitle.name} ⚡️ attr-change [${name}] ("${oldValue}" → "${newValue}")`)
 

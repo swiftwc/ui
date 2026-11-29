@@ -1,10 +1,6 @@
 import { debug } from '../internal/utils/index.ts'
 
 export class VDivider extends HTMLElement {
-  constructor() {
-    super()
-  }
-
   connectedCallback() {
     debug(`${VDivider.name} ⚡️ connect`)
   }

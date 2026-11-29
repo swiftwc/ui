@@ -25,10 +25,6 @@ export class BorderlessButton extends ButtonBase {
     ]
   }
 
-  constructor() {
-    super()
-  }
-
   static override polyfillDisconnectedCallback(el: BorderlessButton) {
     debug(`${BorderlessButton.name} ⚡️ disconnect`)
 

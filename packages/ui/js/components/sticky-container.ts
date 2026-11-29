@@ -2,10 +2,6 @@ import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { debug, onoff } from '../internal/utils/index.ts'
 
 export class StickyContainer extends HTMLElement {
-  constructor() {
-    super()
-  }
-
   disconnectedCallback() {
     debug(`${StickyContainer.name} ⚡️ disconnect`)
 

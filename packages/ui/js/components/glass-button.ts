@@ -25,10 +25,6 @@ export class GlassButton extends ButtonBase {
     ]
   }
 
-  constructor() {
-    super()
-  }
-
   static override polyfillDisconnectedCallback(el: ButtonBase) {
     debug(`${GlassButton.name} ⚡️ disconnect`)
 

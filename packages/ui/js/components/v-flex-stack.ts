@@ -9,10 +9,6 @@ import { debug } from '../internal/utils/index.ts'
  *
  */
 export class VFlexStack extends HTMLElement {
-  constructor() {
-    super()
-  }
-
   connectedCallback() {
     debug(`${VFlexStack.name} ⚡️ connect`)
   }

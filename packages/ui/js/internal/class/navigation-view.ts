@@ -11,10 +11,6 @@ export class NavigationView extends HTMLElement {
   // pairedEventSystem
   #recentBefore?: { type: string; time: DOMHighResTimeStamp }
 
-  constructor() {
-    super()
-  }
-
   attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null) {
     switch (name) {
       case 'hidden':

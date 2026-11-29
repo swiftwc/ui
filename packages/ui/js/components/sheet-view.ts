@@ -8,10 +8,6 @@ import { DialogBase } from '../namespace-browser/base.ts'
  * @slot — The default slot
  */
 export class SheetView extends DialogBase {
-  constructor() {
-    super()
-  }
-
   static override polyfillDisconnectedCallback(el: SheetView) {
     debug(`${SheetView.name} ⚡️ disconnect`)
 

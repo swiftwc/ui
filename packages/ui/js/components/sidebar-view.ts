@@ -8,10 +8,6 @@ import { DialogBase } from '../namespace-browser/base.ts'
  * @slot — The default slot
  */
 export class SidebarView extends DialogBase {
-  constructor() {
-    super()
-  }
-
   static override polyfillDisconnectedCallback(el: HTMLDialogElement) {
     CleanupRegistry.unregister(el)
   }

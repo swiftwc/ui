@@ -1238,7 +1238,7 @@ export class PickerView extends FormAssociatedBase {
     this.#sendValueToForm(false)
   }
   formDisabledCallback(disabled: boolean) {
-    for (const btn of this.#shadowRoot.querySelectorAll('button')) btn.toggleAttribute('disabled', !disabled)
+    for (const btn of this.#shadowRoot.querySelectorAll('button')) btn.toggleAttribute('disabled', disabled)
   }
   formResetCallback() {
     this.#selection = ''

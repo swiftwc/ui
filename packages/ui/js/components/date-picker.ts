@@ -531,7 +531,7 @@ export class DatePicker extends FormAssociatedBase {
     this.#sendValueToForm(false)
   }
   formDisabledCallback(disabled: boolean) {
-    for (const input of this.#inputs) input.toggleAttribute('disabled', !disabled)
+    for (const input of this.#inputs) input.toggleAttribute('disabled', disabled)
   }
   formResetCallback() {
     this.#selectedDate = {

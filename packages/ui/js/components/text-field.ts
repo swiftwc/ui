@@ -585,7 +585,7 @@ export class TextField extends FormAssociatedBase {
     this.#sendValueToForm(false)
   }
   formDisabledCallback(disabled: boolean) {
-    for (const el of this.#shadowRoot.querySelectorAll('input')) el.toggleAttribute('disabled', !disabled)
+    for (const el of this.#shadowRoot.querySelectorAll('input')) el.toggleAttribute('disabled', disabled)
   }
   formResetCallback() {
     this.text = ''

@@ -113,10 +113,6 @@ export class DatePicker extends FormAssociatedBase {
         queryMorph('[slot=label]', html`<label-view slot="label" foreground="secondary">${newValue ? html`<span>${newValue}</span>` : null}</label-view>`, this)
 
         break
-      case 'disabled':
-        for (const input of this.#inputs) input.toggleAttribute('disabled', !newValue)
-
-        break
     }
   }
 

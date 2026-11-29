@@ -176,10 +176,6 @@ export class TextField extends FormAssociatedBase {
         queryMorph('[slot=label]', html`<label-view slot="label" foreground="secondary">${newValue ? html`<span>${newValue}</span>` : null}</label-view>`, this)
 
         break
-      case 'disabled':
-        for (const el of this.#shadowRoot.querySelectorAll('input')) el.toggleAttribute('disabled', !newValue)
-
-        break
     }
 
     // render pattern

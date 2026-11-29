@@ -1,6 +1,7 @@
 import { debug } from '../internal/utils/index.ts'
 
 /**
+ * @summary A view that fills the detail screen of a navigation split view until the user picks something.
  *
  * @slot — The default slot
  */

@@ -80,6 +80,7 @@ function isIntersectingWithContainer(el: HTMLElement, container: HTMLElement, ro
 }
 
 /**
+ * @summary A view that renders a large title. Use it with the scroll view's navigation-inline-title attribute, which takes over once this one scrolls off screen.
  *
  * @attr {boolean} padding
  * @attr {boolean} navigation-bar-auto-hide

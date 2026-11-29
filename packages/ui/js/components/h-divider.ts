@@ -1,5 +1,8 @@
 import { debug } from '../internal/utils/index.ts'
 
+/**
+ * @summary A thin line that separates content stacked one on top of the other.
+ */
 export class HDivider extends HTMLElement {
   connectedCallback() {
     debug(`${HDivider.name} ⚡️ connect`)

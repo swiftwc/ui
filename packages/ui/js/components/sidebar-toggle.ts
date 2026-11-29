@@ -29,8 +29,7 @@ export class SidebarToggle extends HTMLElement {
 
     observers.observe(this, debounce(SidebarToggle.#handleMeasure, 100, true))
 
-    // @ts-expect-error
-    SidebarToggle.#handleMeasure([entry])
+    SidebarToggle.#handleMeasure(entry)
   }
 
   private static query(target?: HTMLElement) {
@@ -41,7 +40,7 @@ export class SidebarToggle extends HTMLElement {
   }
 
   // This triggers on show/hide of any of sidebar-toggle elements
-  static #handleMeasure(entry?: ResizeObserverEntry) {
+  static #handleMeasure(entry?: Pick<ResizeObserverEntry, 'target'>) {
     debug(`${SidebarToggle.name} ⚡️ measure`)
 
     const { target } = entry ?? {}

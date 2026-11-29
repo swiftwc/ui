@@ -1,5 +1,8 @@
 import { debug } from '../internal/utils/index.ts'
 
+/**
+ * @summary A thin line that separates content placed side by side.
+ */
 export class VDivider extends HTMLElement {
   connectedCallback() {
     debug(`${VDivider.name} ⚡️ connect`)

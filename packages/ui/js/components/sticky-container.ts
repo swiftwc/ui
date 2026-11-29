@@ -1,6 +1,11 @@
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { debug, onoff } from '../internal/utils/index.ts'
 
+/**
+ * @summary A container view that stays pinned to the top while its screen scrolls. It gets a stuck attribute while pinned.
+ *
+ * @slot — The default slot
+ */
 export class StickyContainer extends HTMLElement {
   disconnectedCallback() {
     debug(`${StickyContainer.name} ⚡️ disconnect`)

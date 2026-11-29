@@ -25,25 +25,6 @@ export class MutationObserverSingleton {
   }
 
   /** Observes automatically all elements using a Set provided by outside. Calls renderCallback on EVERY change. */
-  // shortcur fot this
-  // #trackedElements = new Set<Element>()
-  // for (const el of this.#trackedElements)
-  //   if (!assigned.includes(el)) {
-  //     observers.unobserve(el)
-  //     this.#trackedElements.delete(el)
-  //   }
-  // for (const el of assigned) {
-  //   if (!this.#trackedElements.has(el))
-  //     observers.observe(el, this.#handleTagMutation, {
-  //       attributes: true,
-  //       characterData: true,
-  //       subtree: true,
-  //       childList: true,
-  //       // attributeFilter: ['value', 'label'],
-  //     })
-
-  //   this.#trackedElements.add(el)
-  // }
   public async syncObservations(set: Set<Element>, nodes: Element[], renderCallback: () => void, attributeFilter?: string[]) {
     const next = new Set(nodes)
 
@@ -63,24 +44,6 @@ export class MutationObserverSingleton {
 
       set.add(el)
     }
-    // for (const el of set)
-    //   if (!nodes.includes(el)) {
-    //     this.unobserve(el)
-    //     set.delete(el)
-    //   }
-
-    // for (const el of nodes) {
-    //   if (!set.has(el))
-    //     this.observe(el, renderCallback, {
-    //       attributes: true,
-    //       characterData: true,
-    //       subtree: true,
-    //       childList: true,
-    //       ...(attributeFilter && { attributeFilter }),
-    //     })
-
-    //   set.add(el)
-    // }
   }
 
   public async clearObservationsSet(set: Set<Element>) {

@@ -24,7 +24,6 @@ export class ColorScheme extends HTMLElement {
   attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null) {
     debug(`${ColorScheme.name} ⚡️ attr-change [${name}]`)
 
-    // self.CSS.registerProperty({ name: '--canvas', syntax: '<color>', inherits: false, initialValue: 'oklch(100% 0 0deg)' })
     if (newValue) self.CSS.registerProperty({ name: '--canvas', syntax: '<color>', inherits: false, initialValue: 'oklch(0% 0 0deg)' })
     // @property --canvas {
     //   syntax: "<color>";
@@ -50,8 +49,6 @@ export class ColorScheme extends HTMLElement {
     //     inherits: false;
     //   }
     // }
-    // if (CSS.supports('interpolate-size', 'allow-keywords')) {
-    // self.CSS.registerProperty({ name: '--background', syntax: '<color>', inherits: false, initialValue: 'oklch(100% 0 0deg)' })
     if (null !== newValue) self.CSS.registerProperty({ name: '--background', syntax: '<color>', inherits: false, initialValue: 'oklch(0% 0 0deg)' })
   }
 }

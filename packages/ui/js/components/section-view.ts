@@ -27,7 +27,6 @@ export class SectionView extends HTMLElement {
           <slot name="footer"></slot>
         </div>`
     )
-    // <div class="sticky-sentinel" style="grid-area:sentinel;inline-size:100%;block-size:0.1px;pointer-events:none;"></div>
   }
 
   @shadowRoot({ template: true }) readonly #shadowRoot: ShadowRoot = undefined!

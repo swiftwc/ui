@@ -4,7 +4,7 @@ import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { FormAssociatedBase } from '../internal/class/form-associated-base.ts'
 import { MutationObserverSet } from '../internal/class/mutation-observer-set.ts'
 import { internals, shadowRoot, template } from '../internal/decorators/index.ts'
-import { $, compareBigDecimals, debug, kebabCase, onoff, set } from '../internal/utils/index.ts'
+import { $, compareBigDecimals, debug, onoff, set } from '../internal/utils/index.ts'
 import { queryMorph } from '../morphdom/index.ts'
 import { html } from '../tpl/index.ts'
 
@@ -144,12 +144,11 @@ export class TextField extends FormAssociatedBase {
 
         break
       case 'text':
-        // if (this.#input) this.#input.value = newValue ?? ''
-        // nothing happens //this.text = newValue ?? ''
+        // nothing happens
 
         break
       case 'required':
-        this.#input?.setAttribute(name, newValue ?? '') // else this.#input?.removeAttribute(name)
+        this.#input?.setAttribute(name, newValue ?? '')
         this.#sendValueToForm()
 
         break
@@ -160,7 +159,7 @@ export class TextField extends FormAssociatedBase {
 
         break
       case 'prompt':
-        this.#input?.setAttribute('placeholder', newValue ?? '') // else this.#input?.removeAttribute(name)
+        this.#input?.setAttribute('placeholder', newValue ?? '')
 
         break
       case 'min-length':
@@ -175,8 +174,6 @@ export class TextField extends FormAssociatedBase {
         break
       case 'label':
         queryMorph('[slot=label]', html`<label-view slot="label" foreground="secondary">${newValue ? html`<span>${newValue}</span>` : null}</label-view>`, this)
-
-        // this.#sendValueToForm()
 
         break
       case 'disabled':
@@ -255,7 +252,7 @@ export class TextField extends FormAssociatedBase {
     // finally
     if (!this.hasAttribute('text')) return
 
-    this.text = this.getAttribute('text') ?? '' // this.#input.value = this.getAttribute('text') ?? ''
+    this.text = this.getAttribute('text') ?? ''
 
     this.#sendValueToForm(false)
   }
@@ -280,7 +277,7 @@ export class TextField extends FormAssociatedBase {
     if (document.activeElement !== this && 0 < this.#input.value.length) {
       const finalText = this.value.replace(/[.,]/g, I18n.decimalSeparator)
 
-      set(this.#input, 'value', finalText) // if (this.text !== finalText) this.#input.value = finalText
+      set(this.#input, 'value', finalText)
     }
   }
 
@@ -291,7 +288,6 @@ export class TextField extends FormAssociatedBase {
 
     this.#validityObservers.syncObservations(slot.assignedElements(), ['value', 'label'])
 
-    // if (0 < assigned.length)
     this.#renderValidityMsgs([])
   }
 
@@ -305,7 +301,6 @@ export class TextField extends FormAssociatedBase {
     // input.value has already been updated/synced !!
     if (this.matches(':disabled')) return this.setValidity({})
 
-    // if (this.hasAttribute('required')) {
     if (this.#input?.matches(':invalid')) {
       this.setValidity(this.#input?.validity, this.#input?.validationMessage)
     } else if (['number-pad', 'decimal-pad'].includes(this.keyboardType) && (this.hasAttribute('minimum') || this.hasAttribute('maximum'))) {
@@ -338,7 +333,7 @@ export class TextField extends FormAssociatedBase {
 
     const data = this.#identity(evt.clipboardData?.getData('text') ?? '') // number is now sanitized but contains edge cases like '+' and also global one separator that could be wither dot or decimal.
 
-    if (0 === data.length) return this.shake() //.then(this.reportValidity) // nothing to paste
+    if (0 === data.length) return this.shake() // nothing to paste
 
     const start = input.selectionStart ?? 0,
       end = input.selectionEnd ?? 0,
@@ -346,7 +341,7 @@ export class TextField extends FormAssociatedBase {
       after = input.value.slice(end),
       newText = `${before}${data}${after}`
 
-    if (-1 < input.maxLength && input.maxLength < newText.length) return this.shake() //.then(this.reportValidity) // exceeding maxlength
+    if (-1 < input.maxLength && input.maxLength < newText.length) return this.shake() // exceeding maxlength
 
     input.value = newText
 
@@ -375,7 +370,6 @@ export class TextField extends FormAssociatedBase {
     switch (this.keyboardType) {
       case 'decimal-pad': // allow only ^+- and then only one instance of ., finally remove all non digit rest appearances
         let seenDot = false
-        // return [...`${str.trim()}`].reduce((acc, ch, i) => {
         return Iterator.from(str.trim()).reduce((acc, ch, i) => {
           // +- signs are allowed
           if (this.negativeNumbersAllowed)
@@ -392,7 +386,6 @@ export class TextField extends FormAssociatedBase {
         }, '')
 
       case 'number-pad': // allow only ^+- finally remove all non digit rest appearances
-        // return [...`${str.trim()}`].reduce((acc, ch, i) => {
         return Iterator.from(str.trim()).reduce((acc, ch, i) => {
           // +- signs are allowed
           if (this.negativeNumbersAllowed)
@@ -462,7 +455,7 @@ export class TextField extends FormAssociatedBase {
     if (-1 < input.maxLength && 0 === data.length) {
       evt.preventDefault()
 
-      return this.shake() //.then(this.reportValidity)
+      return this.shake()
     } // nothing to add
 
     const start = input.selectionStart ?? 0,
@@ -475,28 +468,18 @@ export class TextField extends FormAssociatedBase {
 
     switch (input.getAttribute('inputmode')) {
       case 'decimal':
-        // const allowedSignsRegex2 = /^[+-]?$|^[+-]?(\d+([.,]\d*)?|[.,]\d*)$/, // allow single '+' or '-', then allow only one ',' or '.' and finally only digits
-        //   digitsDecimalsOnlyRegex = /^(\d+([.,]\d*)?|[.,]\d*)?$/ // allow only one ',' or '.' and finally only digits
-
-        // if ((this.min < 0 ? allowedSignsRegex2 : digitsDecimalsOnlyRegex).test(newText)) break
         if (this.#patternTest(newText)) break
 
         evt.preventDefault()
 
-        return this.shake() //.then(this.reportValidity)
+        return this.shake()
 
       case 'numeric':
-        // const allowedSignsRegex = /^([+-]|\d+|[+-]\d+)?$/, // allow single '+' or '-', then allow only digits
-        //   digitsOnlyRegex = /^(\d+)?$/ // allow only digits
-
-        // if ((this.min < 0 ? allowedSignsRegex : digitsOnlyRegex).test(newText)) break
         if (this.#patternTest(newText)) break
 
         evt.preventDefault()
 
-        return this.shake() //.then(this.reportValidity)
-
-      // this.setValidity(prevValidity, prevValiditationMessage) // restore
+        return this.shake()
     }
   }
 
@@ -583,41 +566,11 @@ export class TextField extends FormAssociatedBase {
   }
 
   setValidity = (flags?: ValidityStateFlags, message?: string, anchor?: HTMLElement) => {
-    // let msg
-
-    // if (message)
-    for (const k in flags) {
-      const key = k as keyof ValidityStateFlags // ✅ type-safe cast
-      if (true !== flags[key]) continue
-
-      for (const el of this.#shadowRoot.querySelector<HTMLSlotElement>(`slot[name="validity-options"]`)?.assignedElements({ flatten: true }) ?? []) {
-        if (!el.matches('option')) continue
-
-        const { label, value } = el as HTMLOptionElement
-
-        if (`${kebabCase(key)}` === value) {
-          message = label
-          break
-        } else if (`${kebabCase(key)}:${message}` === value) {
-          message = label
-          break
-        }
-      }
-    }
-
-    if (!message)
-      for (const k in flags) {
-        const key = k as keyof ValidityStateFlags // ✅ type-safe cast
-        if (true !== flags[key]) continue
-
-        message = kebabCase(key)
-
-        break
-      }
-
     debug(`${TextField.name} ⚡️ validity-change`)
 
-    return this.#internals.setValidity(flags, this.#customValidity || message, anchor ?? this.#input)
+    const options = this.#shadowRoot.querySelector<HTMLSlotElement>('slot[name="validity-options"]')
+
+    return this.#internals.setValidity(flags, this.#customValidity || this.validityMessage(flags, message, options), anchor ?? this.#input)
   }
   setCustomValidity = (message: string) => {
     this.#customValidity = message

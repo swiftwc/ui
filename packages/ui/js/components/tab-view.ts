@@ -75,7 +75,7 @@ export class TabView extends HTMLElement {
 
     this.#cssStyleObserver.observe(this, this.#handleStyleChange)
 
-    Snapshot.waitReady.then(() => self.requestAnimationFrame(this.#handleStyleChange)) // Snapshot.waitReady.then(this.#handleStyleChange)
+    Snapshot.waitReady.then(() => self.requestAnimationFrame(this.#handleStyleChange))
 
     CleanupRegistry.register(
       this,
@@ -221,8 +221,6 @@ export class TabView extends HTMLElement {
   #addAnimations = ({ detail }: CustomEvent<TabBeforeDetail>) => {
     this.setAttribute('js-aftertabreveal', '')
 
-    // const ms = cssTime(`${this.computedStyleMap().get(`--tabbar-after-tabreveal-duration`)}`)
-
     this.#afterTabRevealDelay.next(() => {
       this.removeAttribute('js-aftertabreveal')
     }, detail.ms)
@@ -251,23 +249,13 @@ export class TabView extends HTMLElement {
         .filter((item) => item.component?.matches(':not(dialog)'))
         .map((item) => item.body)
         .filter(Boolean)
-        .at(-1) //queryBodyAll(tab).at(-1)
+        .at(-1)
 
     if (!sv) return
 
-    // const style = self.getComputedStyle(sv),
-    //   hostStyle = self.getComputedStyle(document.documentElement)
-    // console.log(999, tab, style.getPropertyValue('--face'), hostStyle.getPropertyValue('--face'))
-
     if (!sv.style.getPropertyValue('--face')) return document.body.style.removeProperty('--face')
 
-    // if (style.getPropertyValue('--face') === hostStyle.getPropertyValue('--face'))
-
     document.body.style.setProperty('--face', sv.style.getPropertyValue('--face'))
-
-    // if (tab?.matches('tab-view>navigation-stack>:scope')) return document.body.style.setProperty('--face', style.getPropertyValue('--face'))
-
-    // if (tab?.matches('tab-view>:scope')) return document.body.style.setProperty('--face', style.getPropertyValue('--face'))
   }
 }
 

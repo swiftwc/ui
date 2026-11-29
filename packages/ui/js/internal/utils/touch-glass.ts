@@ -1,6 +1,5 @@
 const makePointerdownHandler = (target: HTMLElement, targetCallback: (target: HTMLElement) => HTMLElement, checkCallback: (evt: PointerEvent) => boolean) => {
     return function (evt: PointerEvent) {
-      // if (event.pointerType !== 'touch')  return
       if (!checkCallback(evt)) return
 
       targetCallback(target).toggleAttribute('touch-glass', true)

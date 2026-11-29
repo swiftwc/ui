@@ -31,8 +31,6 @@ export class DisclosureGroup extends DetailsBase {
 
   override attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null) {
     debug(`${DisclosureGroup.name} ⚡️ attr-change [${name}]`)
-
-    // if (CSS.supports('interpolate-size', 'allow-keywords')) return
   }
 
   static override polyfillDisconnectedCallback(el: DisclosureGroup) {

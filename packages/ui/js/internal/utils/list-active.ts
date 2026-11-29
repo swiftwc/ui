@@ -43,7 +43,6 @@ function onLeave({ target }: PointerEvent) {
 
   el.addEventListener('pointerover', onOver, { once: true, passive: true })
 
-  // self.requestAnimationFrame(() => {
   el.removeEventListener('pointerleave', onLeave)
 
   el.closest<HTMLElement>('scroll-view')?.removeEventListener('scroll', onScroll)
@@ -51,7 +50,6 @@ function onLeave({ target }: PointerEvent) {
   el.classList.remove('active')
   if (touchList.has(el)) clearTimeout(touchList.get(el))
   touchList.delete(el)
-  // })
 }
 
 function onCancel({ target }: PointerEvent) {
@@ -60,7 +58,6 @@ function onCancel({ target }: PointerEvent) {
   const el = target.closest<HTMLElement>('button,summary')
   if (!el) return
 
-  // self.requestAnimationFrame(() => {
   el.removeEventListener('pointerleave', onLeave)
   el.removeEventListener('pointerover', onOver)
 
@@ -69,7 +66,6 @@ function onCancel({ target }: PointerEvent) {
   el.classList.remove('active')
   if (touchList.has(el)) clearTimeout(touchList.get(el))
   touchList.delete(el)
-  // })
 }
 
 function onScroll({ target }: Event) {

@@ -55,7 +55,7 @@ export class ToolBar extends HTMLElement {
   @shadowRoot({ template: true }) readonly #shadowRoot: ShadowRoot = undefined!
 
   get #scrollView() {
-    return this.parentElement?.querySelector<HTMLElement>(':scope>scroll-view') ?? undefined //this.previousElementSibling ?? undefined
+    return this.parentElement?.querySelector<HTMLElement>(':scope>scroll-view') ?? undefined
   }
 
   connectedCallback() {
@@ -102,7 +102,7 @@ export class ToolBar extends HTMLElement {
 
     const prop = `--${parentMap[parentPart]}-padding-${side}`
 
-    this.#scrollView?.style?.setProperty(prop, `${Math.round(width)}px`) // $.prop(prop, `${Math.round(width)}px`, this.#scrollView) //
+    this.#scrollView?.style?.setProperty(prop, `${Math.round(width)}px`)
   }
 }
 

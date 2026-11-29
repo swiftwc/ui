@@ -83,8 +83,8 @@ export class MenuView extends HTMLElement {
     const summaryPart = this.#shadowRoot.querySelector<HTMLElement>('[part*=menu-summary]'),
       dialogPart = this.#shadowRoot.querySelector<HTMLElement>('[part*=menu-dialog]')
 
-    summaryPart?.style.removeProperty('anchor-name') //$.prop('anchor-name', null, summaryPart)
-    dialogPart?.style.removeProperty('position-anchor') //$.prop('position-anchor', null, dialogPart)
+    summaryPart?.style.removeProperty('anchor-name')
+    dialogPart?.style.removeProperty('position-anchor')
 
     CleanupRegistry.unregister(this)
   }
@@ -135,7 +135,7 @@ export class MenuView extends HTMLElement {
       dialogPart = this.#shadowRoot.querySelector<HTMLElement>('[part*=menu-dialog]')
 
     summaryPart?.style.setProperty('anchor-name', newAnchorName, 'important') // override unset:all // $.prop('anchor-name', newAnchorName, summaryPart, 'important') //
-    dialogPart?.style.setProperty('position-anchor', newAnchorName) // $.prop('position-anchor', newAnchorName, dialogPart) //
+    dialogPart?.style.setProperty('position-anchor', newAnchorName)
   }
 
   #handleDialogClick: EventListener = ({ type, target }: Event) => {

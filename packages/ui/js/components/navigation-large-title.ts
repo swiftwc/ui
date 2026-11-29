@@ -123,9 +123,7 @@ export class NavigationLargeTitle extends HTMLElement {
       this.#styleObserver = new CSSStyleObserver()
       this.#styleObserver.observe(this, this.#handleStyleChange)
 
-      Snapshot.waitReady.then(() => self.requestAnimationFrame(this.#handleStyleChange)) //Snapshot.waitReady.then(this.#handleStyleChange)
-
-      // this.#observer?.observe(this)
+      Snapshot.waitReady.then(() => self.requestAnimationFrame(this.#handleStyleChange))
 
       CleanupRegistry.register(
         this,
@@ -156,7 +154,6 @@ export class NavigationLargeTitle extends HTMLElement {
 
     const blockSizeProp = style.getPropertyValue('--navigation-bar-block-size') || '0', //`${document.documentElement.computedStyleMap().get(`--navigation-bar-block-size`) ?? '0'}`, //
       blockSize = parseFloat(blockSizeProp) * (blockSizeProp.endsWith('rem') ? parseFloat(style.getPropertyValue('--root-font-size')) || 16 : 1)
-    // blockSize = parseFloat(blockSizeProp) * (blockSizeProp.endsWith('rem') ? parseFloat(self.getComputedStyle(document.documentElement).fontSize) : 1)
 
     const rootMarginTop = `${blockSize}px`
 
@@ -197,37 +194,18 @@ export class NavigationLargeTitle extends HTMLElement {
     this.#clearScrollState()
   }
 
-  // #handleResizeend: EventListener = (evt: Event) => {
-  //   const root = evt.target as HTMLElement
-
-  //   const isIntersecting = isIntersectingWithContainer(this, root, `${this.#rootMarginTop} 0px 0px 0px`)
-
-  //   this.#applySlowness(root, isIntersecting)
-  // }
-
   #handleIntersect = (entries: IntersectionObserverEntry[], { root }: IntersectionObserver) => {
     debug(`${NavigationLargeTitle.name} ⚡️ intersect (${entries?.at(0)?.isIntersecting})`)
 
     if (!(root instanceof HTMLElement)) return
 
     for (const { isIntersecting } of entries) this.#applySlowness(root, isIntersecting)
-    // for (const { isIntersecting } of entries) {
-    //   const value = isIntersecting ? 'large' : 'inline'
-
-    //   if (value === root?.getAttribute('navigation-bar-title-display-mode')) continue
-
-    //   root?.setAttribute('navigation-bar-title-display-mode', value)
-
-    //   if (this.closest('[hidden]')) continue // if (0 === this.offsetHeight + this.offsetWidth) continue
-
-    //   if (this.hasAttribute('navigation-bar-auto-hide')) slowHideShow(isIntersecting ? 'show' : 'hide', this)
-    // }
   }
 
   #applySlowness = (root: HTMLElement, isIntersecting: boolean) => {
     const value = isIntersecting ? 'large' : 'inline'
 
-    if (this.closest('[hidden]')) return // if (0 === this.offsetHeight + this.offsetWidth) continue
+    if (this.closest('[hidden]')) return
 
     if (value === root?.getAttribute('navigation-bar-title-display-mode')) return
 

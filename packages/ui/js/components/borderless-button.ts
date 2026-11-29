@@ -60,7 +60,5 @@ export class BorderlessButton extends ButtonBase {
     }
   }
 
-  static #handleClick = async (evt: Event) => {
-    // alert(99)
-  }
+  static #handleClick = async (evt: Event) => {}
 }

@@ -57,42 +57,15 @@ export const startViewTransition = async (target: HTMLElement, type: TransitionT
   if ('forwards' === type) {
     await updateCallback() // updatetheDOMSomehow
 
-    // Snapshot.getSnapshot(from)
-
-    // const root = getRootViewController(from)
-
-    // const oldPath = new NavigationPath(from)
-
     const root = [from, ...from.parents()]
       .map((item) => item.component)
       .filter(Boolean)
       .at(-1)
 
-    // const { toolBarConfig: oldToolbars } = getComputedView(from) // const { toolBarConfig: oldToolbars, slot: oldSLot, page: oldPage } = getComputedView(from) //
-    // console.log(88, oldPage, oldPath.page, oldSLot, oldPath.slot, oldToolbars, oldPath.toolBarConfig)
-    // const oldToolbars = Snapshot.toolbarItems
-    // const { toolBarConfig: oldToolbars, host: oldHost } = getComputedView(from)
-
-    const tos = options.tos?.() ?? [...from.children()].map((item) => item?.hydrate()), //queryBodyAll(oldSLot), //[...oldPath.children()].map((item) => item.body).filter(Boolean),//
+    const tos = options.tos?.() ?? [...from.children()].map((item) => item?.hydrate()),
       to = tos.at(-1),
-      // to = newPath?.body, //tos.slice(-1)?.pop?.(), //Snapshot.leaf, //
-      // newHost = newPath?.component, //{ host: newHost } = getComputedView(to),
       newToolbars = tos.flatMap((item) => item.toolBarConfig ?? []).filter((item): item is NavigationToolbarConfiguration => !!item),
-      // .map((item) => item.toolBarConfig)
-      // .flat()
-      // .filter(Boolean), //queryToolbarConfigAll(oldSLot),
-      modalViews = tos.map((item) => item.component).filter((item): item is NavigationHost => !!item && item.matches('dialog')) //[...queryHostAll(oldPage)].filter?.((item) => item?.matches('dialog'))
-
-    // toFrame = Snapshot.leafContainer, //queryHostAll(from).slice(-1)?.pop?.(),
-    // toToolbars = Snapshot.leafToolbarItems
-    // dialogFrames = [toFrame, ...(Snapshot.leaveFrames ?? [])].filter((item): item is HTMLDialogElement => item instanceof HTMLDialogElement) //[toFrame, ...(Snapshot.leaveFrames ?? [])].filter((item) => item?.matches('dialog'))
-    // if ('DIALOG' === newHost?.tagName) {
-    //   ;(newHost as HTMLDialogElement).showModal()
-    //   debug(`⚡️ view-transition-start (${type})`)
-    //   await Promise.allSettled(newHost.getAnimations().map(({ finished }) => finished))
-    //   debug(`⚡️ view-transition-end (${type})`)
-    //   return
-    // }
+      modalViews = tos.map((item) => item.component).filter((item): item is NavigationHost => !!item && item.matches('dialog'))
 
     // purge
     cleanup(root, 'backwards')
@@ -114,7 +87,7 @@ export const startViewTransition = async (target: HTMLElement, type: TransitionT
     for (const bti of newToolbars?.filter?.(toolbarExclusion) ?? []) bti.classList.add('fwnn') // for (const ti of newToolbars ?? []) ti.classList.add('fwnn') //
 
     for (const bt of tos?.filter?.(bodyExclusion) ?? []) {
-      bt.body?.classList.add('fwdd') //to?.classList.add('fwdd')
+      bt.body?.classList.add('fwdd')
       bt.body?.dispatchEvent(new CustomEvent<PageRevealSwapDetail>('pagereveal', { detail: { page: bt.body }, bubbles: true, composed: true }))
     }
 
@@ -138,16 +111,10 @@ export const startViewTransition = async (target: HTMLElement, type: TransitionT
 
     cleanup(root)
   } else {
-    // Snapshot.getSnapshot(from)
-
-    // const oldPath = new NavigationPath(from)
-
     const root = [from, ...from.parents()]
       .map((item) => item.component)
       .filter(Boolean)
-      .at(-1) // const root = getRootViewController(from)
-
-    //const { toolBarConfig: oldToolbars, host: oldHost, page: oldPage, slot: oldSlot } = getComputedView(from)
+      .at(-1)
 
     const froms = [...from.children()].map((item) => item?.hydrate())
 
@@ -167,7 +134,7 @@ export const startViewTransition = async (target: HTMLElement, type: TransitionT
       return // just close modal
     }
 
-    const to = [...from.parents()].at(0)?.hydrate() //closestBody(oldPath.component?.parentElement ?? undefined)
+    const to = [...from.parents()].at(0)?.hydrate()
 
     if (!to) return console.debug('Can not go backwards.') // nothing to go back to
 
@@ -196,7 +163,7 @@ export const startViewTransition = async (target: HTMLElement, type: TransitionT
     for (const ti of [...(from.toolBarConfig ?? []), ...(oldToolbars?.filter?.(toolbarExclusion) ?? [])]) ti.classList.add('bwn')
 
     for (const nn of [from.body, ...oldBodies?.filter?.(bodyExclusion)]) {
-      nn?.classList.add('bwd') //from?.classList.add('bwd')
+      nn?.classList.add('bwd')
       nn?.dispatchEvent(new CustomEvent<PageRevealSwapDetail>('pageswap', { detail: { page: nn }, bubbles: true, composed: true }))
     }
 

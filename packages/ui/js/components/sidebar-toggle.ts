@@ -31,7 +31,7 @@ export class SidebarToggle extends HTMLElement {
       target: this,
     }
 
-    observers.observe(this, debounce(SidebarToggle.#handleMeasure, 100, true)) //this.#ro?.observe(this)
+    observers.observe(this, debounce(SidebarToggle.#handleMeasure, 100, true))
 
     // @ts-expect-error
     SidebarToggle.#handleMeasure([entry])
@@ -53,19 +53,16 @@ export class SidebarToggle extends HTMLElement {
 
     // set/remove css var/prop to parent based on shown/hidden
     const tv = target.parentElement
-    // inlineSize = entry.borderBoxSize?.at(0)?.inlineSize ?? entry.contentRect?.width ?? 0,
-    // blockSize = entry.borderBoxSize?.at(0)?.blockSize ?? entry.contentRect?.height ?? 0
 
     self.requestAnimationFrame(() => {
       const inlineSize = target.offsetWidth ?? 0
 
-      if (0 < inlineSize)
-        tv?.style?.setProperty?.('--sidebar-toggle-padding-inline-start', `${inlineSize}px`) //$.prop('--sidebar-toggle-padding-inline-start', `${inlineSize}px`, tv) //
-      else tv?.style?.removeProperty?.('--sidebar-toggle-padding-inline-start') //$.prop('--sidebar-toggle-padding-inline-start', null, tv) //
+      if (0 < inlineSize) tv?.style?.setProperty?.('--sidebar-toggle-padding-inline-start', `${inlineSize}px`)
+      else tv?.style?.removeProperty?.('--sidebar-toggle-padding-inline-start')
     })
 
     // auto close IF open
-    const { container, sideBar } = SidebarToggle.query(target) //target?.closest('navigation-split-view,tab-view')
+    const { container, sideBar } = SidebarToggle.query(target)
 
     if (!sideBar?.open) return
 

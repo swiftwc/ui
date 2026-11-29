@@ -77,9 +77,6 @@ function parse(input: string) {
     f = f.slice(move)
     const remaining = exp - move
     if (remaining > 0) i += '0'.repeat(remaining)
-    // const move = Math.min(exp, f.length)
-    // i += f.slice(0, move)
-    // f = f.slice(move) + '0'.repeat(exp - move)
   } else if (exp < 0) {
     const move = Math.min(-exp, i.length)
     f = i.slice(i.length - move) + f

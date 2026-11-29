@@ -157,11 +157,6 @@ const handleHelp = ({ target, relatedTarget }: PointerEvent) => {
     tooltip.style.setProperty('position-anchor', newAnchorName)
 
     document.body.insertAdjacentElement('beforeend', tooltip)
-
-    // setInterval(() => {
-    //   trigger.setAttribute('help', trigger.getAttribute('help') + 'h')
-    // }, 2000)
-    // console.log(999, trigger)
   },
   handleDone = ({ target, relatedTarget }: PointerEvent) => {
     if (!(target instanceof HTMLElement)) return
@@ -178,20 +173,11 @@ const handleHelp = ({ target, relatedTarget }: PointerEvent) => {
       }
     ).anchorName
     if (!anchorName.startsWith('--help-')) return
-    // for (const el of document.querySelectorAll<HTMLElement>(`[style*="--help-${CSS.escape(anchorName)}"][help]`)) el.style.removeProperty('anchor-name') //trigger.style.removeProperty('anchor-name')
-    // for (const el of document.querySelectorAll(`[style*="${CSS.escape(anchorName)}"]:not([help])`)) el.remove()
-    //   return
-    // }
 
     const tooltip = document.querySelector<HTMLElement>(`[style*="${CSS.escape(anchorName)}"]:not([help])`)
     if (!tooltip) return
-    // for (const el of document.querySelectorAll<HTMLElement>(`[style*="--help-${CSS.escape(anchorName)}"][help]`)) el.style.removeProperty('anchor-name') //trigger.style.removeProperty('anchor-name')
-    // for (const el of document.querySelectorAll(`[style*="${CSS.escape(anchorName)}"]:not([help])`)) el.remove()
-    //   return
-    // }
-    // trigger.style.removeProperty('anchor-name')
 
-    tooltip.hidePopover() // tooltip.remove?.()
+    tooltip.hidePopover()
   }
 
 const mediaQueryList = matchMedia(`(pointer: fine)`)
@@ -252,7 +238,6 @@ export const alert = (
   const dismiss = (reason?: unknown) => {
     off?.()
     dialog?.close()
-    // dialog?.remove()
     reason === undefined ? resolve(undefined) : reject(Error.isError(reason) ? reason : new DOMException('Alert dismissed', 'AbortError'))
   }
 
@@ -314,7 +299,6 @@ export const confirmationDialog = async (
     label?: string
     image?: string
     role?: string
-    // action?: () => void | Promise<void>
   }[],
   options?: { controller?: AbortController; titleVisibility?: boolean }
 ) => {
@@ -323,8 +307,8 @@ export const confirmationDialog = async (
   const dialog = $<HTMLDialogElement>(html`<dialog is="confirmation-dialog"></dialog>`, '>1'),
     vStack = dialog.querySelector(':scope>v-stack') ?? dialog.appendChild($(html`<v-stack spacing="1" alignment="fill"></v-stack>`, '>1'))
 
-  trigger.style.setProperty('anchor-name', newAnchorName, 'important') //$.prop('anchor-name', newAnchorName, trigger, 'important')
-  dialog.style.setProperty('position-anchor', newAnchorName) //$.prop('position-anchor', newAnchorName, dialog)
+  trigger.style.setProperty('anchor-name', newAnchorName, 'important')
+  dialog.style.setProperty('position-anchor', newAnchorName)
 
   if (title && false !== options?.titleVisibility) {
     const label = $(html`<label-view font="headline"></label-view>`, '>1')
@@ -354,7 +338,7 @@ export const confirmationDialog = async (
     dialog.insertAdjacentElement('beforeend', btn)
   }
 
-  trigger.closest('content-view,dialog,navigation-stack,navigation-split-view')?.insertAdjacentElement('beforeend', dialog) // dialog.showModal()
+  trigger.closest('content-view,dialog,navigation-stack,navigation-split-view')?.insertAdjacentElement('beforeend', dialog)
 
   const { promise, resolve } = Promise.withResolvers<string>(),
     off = onoff(

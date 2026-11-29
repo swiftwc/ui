@@ -107,7 +107,6 @@ export class TableView extends HTMLElement {
 
     this.#observers.syncObservations(slot.assignedElements())
 
-    // if (0 < assigned.length)
     this.#renderColumns([])
   }
 

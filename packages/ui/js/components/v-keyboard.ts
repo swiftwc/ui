@@ -93,9 +93,9 @@ export class VKeyboard extends HTMLElement {
       isOpen = 30 < diff,
       height = `${isOpen ? dvh : fullLvh}px`
 
-    prop('--100lvh', height, document.documentElement) //document.documentElement.style.setProperty('--100lvh', 30 < diff ? `${dvh}px` : `${fullLvh}px`)
-    prop('--keyboard-inset-top', height, document.documentElement) //document.documentElement.style.setProperty('--keyboard-inset-top', 30 < diff ? `${dvh}px` : `${fullLvh}px`)
-    prop('--keyboard-inset-height', isOpen ? `${diff}px` : '0px', document.documentElement) //document.documentElement.style.setProperty('--keyboard-inset-height', 30 < diff ? `${diff}px` : `0px`)
+    prop('--100lvh', height, document.documentElement)
+    prop('--keyboard-inset-top', height, document.documentElement)
+    prop('--keyboard-inset-height', isOpen ? `${diff}px` : '0px', document.documentElement)
 
     self.scrollTo(0, 0)
   }
@@ -103,7 +103,7 @@ export class VKeyboard extends HTMLElement {
   #handleWindowOrientationchange = async () => {
     debug(`${VKeyboard.name} ⚡️ orientationchange`)
 
-    if (!(await frame(this))) return //self.requestAnimationFrame(this.#ifKeyboardScrollIntoActiveElement)
+    if (!(await frame(this))) return
 
     this.#ifKeyboardScrollIntoActiveElement()
   }
@@ -111,7 +111,7 @@ export class VKeyboard extends HTMLElement {
   #handleBodyFocusin = async () => {
     debug(`${VKeyboard.name} ⚡️ focusin`)
 
-    await sleep(100) // self.setTimeout(this.#ifKeyboardScrollIntoActiveElement, 100)
+    await sleep(100)
 
     if (!this.isConnected) return
 

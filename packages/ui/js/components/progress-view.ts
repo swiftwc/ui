@@ -35,7 +35,6 @@ export class ProgressView extends HTMLElement {
 
   @templateBy((el: ProgressView) => el.progressViewStyle)
   get #template(): DocumentFragment {
-    // return ProgressView.#templates.getOrInsertComputed(this.progressViewStyle, () => {
     switch (this.progressViewStyle) {
       case 'linear':
         return $(html`
@@ -61,7 +60,6 @@ export class ProgressView extends HTMLElement {
           <slot name="current-value"></slot>
         `)
     }
-    // })
   }
 
   attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null) {

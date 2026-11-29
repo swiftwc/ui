@@ -1,7 +1,5 @@
 export { default as adaptiveSlot } from './adaptive-slot.ts'
 export * from './adaptive-slot.ts'
-export { default as customElement } from './custom-element.ts'
-export * from './custom-element.ts'
 export { default as internals } from './internals.ts'
 export * from './internals.ts'
 export { default as microtaskOnConnected } from './microtask-on-connected.ts'

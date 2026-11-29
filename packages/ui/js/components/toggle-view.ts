@@ -3,7 +3,7 @@ import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { FormAssociatedBase } from '../internal/class/form-associated-base.ts'
 import { MutationObserverSet } from '../internal/class/mutation-observer-set.ts'
 import { internals, shadowRoot, template } from '../internal/decorators/index.ts'
-import { $, debug, kebabCase, onoff, touchGlass } from '../internal/utils/index.ts'
+import { $, debug, onoff, touchGlass } from '../internal/utils/index.ts'
 import { queryMorph } from '../morphdom/index.ts'
 import { html } from '../tpl/index.ts'
 
@@ -111,20 +111,18 @@ export class ToggleView extends FormAssociatedBase {
 
     switch (name) {
       case 'value':
-        this.value = String(newValue) // this.#input?.setAttribute('checked', newValue ?? '')
+        this.value = String(newValue)
 
         this.#sendValueToForm(false)
 
         break
       case 'is-on':
-        this.isOn = newValue !== null // this.#input?.setAttribute('checked', newValue ?? '')
+        this.isOn = newValue !== null
 
         this.#sendValueToForm(false)
 
         break
       case 'required':
-        // this.#input?.setAttribute(name, newValue ?? '')
-
         this.#sendValueToForm(false)
 
         break
@@ -430,41 +428,11 @@ export class ToggleView extends FormAssociatedBase {
   }
 
   setValidity = (flags?: ValidityStateFlags, message?: string, anchor?: HTMLElement) => {
-    // let msg
-
-    // if (message)
-    for (const k in flags) {
-      const key = k as keyof ValidityStateFlags // ✅ type-safe cast
-      if (true !== flags[key]) continue
-
-      for (const el of this.#shadowRoot.querySelector<HTMLSlotElement>(`slot[name="validity-options"]`)?.assignedElements({ flatten: true }) ?? []) {
-        if (!el.matches('option')) continue
-
-        const { label, value } = el as HTMLOptionElement
-
-        if (`${kebabCase(key)}` === value) {
-          message = label
-          break
-        } else if (`${kebabCase(key)}:${message}` === value) {
-          message = label
-          break
-        }
-      }
-    }
-
-    if (!message)
-      for (const k in flags) {
-        const key = k as keyof ValidityStateFlags // ✅ type-safe cast
-        if (true !== flags[key]) continue
-
-        message = kebabCase(key)
-
-        break
-      }
-
     debug(`${ToggleView.name} ⚡️ validity-change`)
 
-    return this.#internals.setValidity(flags, this.#customValidity || message, anchor ?? this.#track)
+    const options = this.#shadowRoot.querySelector<HTMLSlotElement>('slot[name="validity-options"]')
+
+    return this.#internals.setValidity(flags, this.#customValidity || this.validityMessage(flags, message, options), anchor ?? this.#track)
   }
   setCustomValidity = (message: string) => {
     this.#customValidity = message

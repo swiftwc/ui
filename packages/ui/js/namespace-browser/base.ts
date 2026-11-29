@@ -2,7 +2,7 @@ export abstract class DialogBase extends HTMLDialogElement {
   static polyfillExtends = 'dialog' as const
   static polyfillConnectedCallback(el: HTMLDialogElement) {}
   static polyfillDisconnectedCallback(el: HTMLDialogElement) {}
-  static polyfillAttributeChangedCallback(entries: Pick<MutationRecord, 'attributeName' | 'oldValue' | 'target'>[]) {} //MutationRecord[]) {}
+  static polyfillAttributeChangedCallback(entries: Pick<MutationRecord, 'attributeName' | 'oldValue' | 'target'>[]) {}
 
   attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null) {
     const ctor = this.constructor as typeof DialogBase
@@ -33,7 +33,7 @@ export abstract class InputBase extends HTMLInputElement {
   static polyfillExtends = 'input' as const
   static polyfillConnectedCallback(el: HTMLInputElement) {}
   static polyfillDisconnectedCallback(el: HTMLInputElement) {}
-  static polyfillAttributeChangedCallback(entries: Pick<MutationRecord, 'attributeName' | 'oldValue' | 'target'>[]) {} //MutationRecord[]) {}
+  static polyfillAttributeChangedCallback(entries: Pick<MutationRecord, 'attributeName' | 'oldValue' | 'target'>[]) {}
 
   attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null) {
     const ctor = this.constructor as typeof InputBase
@@ -64,7 +64,7 @@ export abstract class ButtonBase extends HTMLButtonElement {
   static polyfillExtends = 'button' as const
   static polyfillConnectedCallback(el: HTMLButtonElement) {}
   static polyfillDisconnectedCallback(el: HTMLButtonElement) {}
-  static polyfillAttributeChangedCallback(entries: Pick<MutationRecord, 'attributeName' | 'oldValue' | 'target'>[]) {} //MutationRecord[]) {}
+  static polyfillAttributeChangedCallback(entries: Pick<MutationRecord, 'attributeName' | 'oldValue' | 'target'>[]) {}
 
   attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null) {
     const ctor = this.constructor as typeof ButtonBase
@@ -95,7 +95,7 @@ export abstract class DetailsBase extends HTMLDetailsElement {
   static polyfillExtends = 'details' as const
   static polyfillConnectedCallback(el: HTMLDetailsElement) {}
   static polyfillDisconnectedCallback(el: HTMLDetailsElement) {}
-  static polyfillAttributeChangedCallback(entries: Pick<MutationRecord, 'attributeName' | 'oldValue' | 'target'>[]) {} //MutationRecord[]) {}
+  static polyfillAttributeChangedCallback(entries: Pick<MutationRecord, 'attributeName' | 'oldValue' | 'target'>[]) {}
 
   attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null) {
     const ctor = this.constructor as typeof DetailsBase
@@ -126,7 +126,7 @@ export abstract class FormBase extends HTMLFormElement {
   static polyfillExtends = 'form' as const
   static polyfillConnectedCallback(el: HTMLFormElement) {}
   static polyfillDisconnectedCallback(el: HTMLFormElement) {}
-  static polyfillAttributeChangedCallback(entries: Pick<MutationRecord, 'attributeName' | 'oldValue' | 'target'>[]) {} //MutationRecord[]) {}
+  static polyfillAttributeChangedCallback(entries: Pick<MutationRecord, 'attributeName' | 'oldValue' | 'target'>[]) {}
 
   attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null) {
     const ctor = this.constructor as typeof FormBase

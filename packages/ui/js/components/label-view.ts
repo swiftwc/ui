@@ -40,25 +40,14 @@ export class LabelView extends HTMLElement {
       <slot name="icon"></slot>
       <slot></slot>
     `)
-    //     String.raw`
-    // <div part="root label-image-stack">
-    //   <slot name="image"></slot>
-    // </div>
-    // <div part="root label-title-stack">
-    //   <slot></slot>
-    // </div>`
   }
 
   @shadowRoot({ template: true }) readonly #shadowRoot: ShadowRoot = undefined!
-
-  // #reflectScheduled = false
 
   attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null) {
     debug(`${LabelView.name} ⚡️ attr-change [${name}] ("${oldValue}" → "${newValue}")`)
 
     if (oldValue === newValue) return
-
-    // this.#scheduleReflect()
 
     switch (name) {
       // case 'system-image':
@@ -89,19 +78,4 @@ export class LabelView extends HTMLElement {
   connectedCallback() {
     debug(`${LabelView.name} ⚡️ connect`)
   }
-
-  // #scheduleReflect = () => {
-  //   if (this.#reflectScheduled) return
-  //   this.#reflectScheduled = true
-
-  //   self.queueMicrotask(() => {
-  //     this.#reflectScheduled = false
-  //     this.#reflectAll()
-  //   })
-  // }
-
-  // #reflectAll = () => {
-  //   renderLabelIcon(this, this.getAttribute('title'))
-  //   renderLabelTitle(this, this.getAttribute('system-image'))
-  // }
 }

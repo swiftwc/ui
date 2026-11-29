@@ -16,5 +16,5 @@ export default function (to: 'show' | 'hide', el?: HTMLElement) {
 
   frame(el).then(() => {
     el?.setAttribute('slow', to)
-  }) //self.requestAnimationFrame(() => el?.setAttribute('slow', to))
+  })
 }

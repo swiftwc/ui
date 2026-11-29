@@ -68,10 +68,6 @@ export class TabItem extends ButtonBase {
     const tv = btn?.closest<TabView>('tab-view')
     if (!tv) return
 
-    // if (evt.detail?.tag !== btn.value) return
-
-    // await Snapshot.waitReady
-
     const isSelected = tv.selectedTab.map(({ id }) => id).includes(btn.value) //'tabreveal' === evt?.type
 
     if (`${isSelected}` !== btn.ariaSelected) btn.ariaSelected = `${isSelected}`
@@ -94,20 +90,13 @@ export class TabItem extends ButtonBase {
 
     if (!(btn instanceof HTMLElement)) return
 
-    // const tag = btn.getAttribute('value')
-    // if (!tag) return // sidebartoggle > tab-item //throw new DOMException(`Attribute "tag" is set but invalid`, 'InvalidStateError')
-
     const tv = btn.closest<TabView>('tab-view')
     if (!tv) throw new Error('TabView not found')
 
     const newTab = tv?.querySelector<NavigationStack | NavigationSplitView>(`#${btn.getAttribute('value')}`)
     if (!newTab) return
 
-    // console.log(99, TabView.gatherTab(newTab))
-
-    // const possibleParentNs = newTab?.parentElement?.closest<NavigationStack | NavigationSplitView>('navigation-stack,navigation-split-view')
-
-    const tabs = TabView.gatherTab(newTab) //[possibleParentNs, newTab].filter(Boolean) as (NavigationStack | NavigationSplitView)[]
+    const tabs = TabView.gatherTab(newTab)
 
     // if (possibleParentNs) tabs.unshift(possibleParentNs)
 

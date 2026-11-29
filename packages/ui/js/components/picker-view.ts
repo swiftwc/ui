@@ -7,7 +7,7 @@ import { MutationObserverSet } from '../internal/class/mutation-observer-set.ts'
 import { NavigationPath } from '../internal/class/navigation-path.ts'
 import { internals, shadowRoot, templateBy } from '../internal/decorators/index.ts'
 import { queryInsertPosition, startViewTransition } from '../internal/privateNamespace.ts'
-import { $, ancestors, debug, kebabCase, onoff } from '../internal/utils/index.ts'
+import { $, ancestors, debug, onoff } from '../internal/utils/index.ts'
 import { queryMorph } from '../morphdom/index.ts'
 import { html, render } from '../tpl/index.ts'
 import type { LabelView } from './label-view.ts'
@@ -27,7 +27,6 @@ const update = (path: NavigationPath, node: Element, overwrite = true) => {
   if (!component) return
 
   const position = queryInsertPosition(component) //'afterend'
-  // const lookFor = 'beforebegin' === position ? 'previousElementSibling' : 'nextElementSibling'
 
   if (page) page.insertAdjacentElement(position, node)
 }
@@ -336,12 +335,6 @@ export class PickerView extends FormAssociatedBase {
         // current value label only
         const currentValueLabel = this.querySelector<LabelView>(':scope>label-view:not([slot])') ?? this.appendChild<LabelView>($(html`<label-view></label-view>`, '>1'))
 
-        // reset state
-        // if (currentValueLabel) {
-        //   renderLabelIcon(currentValueLabel, 'dots-three') // overwritten
-        //   renderLabelTitle(currentValueLabel, this.#currentValueLabel) // overwritten
-        // }
-
         // clear all siblings
         for (const el of this.querySelectorAll(':scope>:not([slot])')) if (currentValueLabel !== el) el.remove()
 
@@ -406,9 +399,6 @@ export class PickerView extends FormAssociatedBase {
         // capture
         // const stack = this.querySelector<HTMLElement>(':scope>v-stack:not([slot])') ?? this.appendChild<HTMLElement>($(html`<v-stack></v-stack>`, '>1'))
 
-        // reset state
-        // stack.innerHTML = ''
-
         // clear all siblings
         for (const el of this.querySelectorAll(':scope>:not([slot])')) el.remove()
 
@@ -444,7 +434,6 @@ export class PickerView extends FormAssociatedBase {
           )
 
           queryMorph('label-view:nth-child(2)', html`<label-view>${value ? html`<span>${value}</span>` : null}</label-view>`, hStack)
-          // if (label) renderLabelTitle(label, value) //label.setAttribute('title', value)
 
           section.insertAdjacentElement('beforeend', hStack)
         }
@@ -460,16 +449,10 @@ export class PickerView extends FormAssociatedBase {
     this.#reflectSelectionOnCurrentValueLabel()
   }
 
-  // #renderDictionary = (dictionary: Dictionary) => {
-  //   debug(`${PickerView.name} ⚡️ mutation`)
-
-  //   this.#renderButtons({ mode: 'dictionary', source: dictionary })
-  // }
-
   #renderSlotted = (entries: MutationRecord[]) => {
     debug(`${PickerView.name} ⚡️ mutation`)
 
-    this.#renderButtons(this.#resolveSource()) //this.#renderButtons({ mode: 'list', source: this.#slots?.get('list')?.assignedElements({ flatten: true }) ?? [] })
+    this.#renderButtons(this.#resolveSource())
   }
 
   #renderValidityMsgs = (entries: MutationRecord[]) => {
@@ -524,7 +507,6 @@ export class PickerView extends FormAssociatedBase {
 
   @templateBy((el: PickerView) => el.pickerStyle)
   get template(): DocumentFragment {
-    // return PickerView.#templates.getOrInsertComputed(this.pickerStyle, () => {
     switch (this.pickerStyle) {
       case 'sheet':
       case 'navigation-link':
@@ -571,54 +553,6 @@ export class PickerView extends FormAssociatedBase {
           </div>
         `)
 
-      //   break
-      // case 'compact':
-      //   PickerView.#templates.set(
-      //     style,
-      //     Object.assign(document.createElement('template'), {
-      //       innerHTML: String.raw`
-      //     <label part="compact-picker">
-      //       <input type="text" part="compact-input">
-      //     </label>
-      //   `,
-      //     })
-      //   )
-
-      //   break
-      // case 'fancy':
-      //   PickerView.#templates.set(
-      //     style,
-      //     Object.assign(document.createElement('template'), {
-      //       innerHTML: String.raw`
-      //     <div part="fancy-picker">
-      //       <span>Fancy Picker</span>
-      //       <input type="text" part="fancy-input">
-      //     </div>
-      //   `,
-      //     })
-      //   )
-
-      //   case 'gg':
-      //     PickerView.#templates.set(
-      //       style,
-      //       Object.assign(document.createElement('template'), {
-      //         innerHTML: String.raw`
-      // <label part="root text-field-stack">
-      // <div part="root text-field-label-stack">
-      //   <slot name="label"></slot>
-      // </div>
-      // <div part="root text-field-input-stack">
-      //   <input type="text" part="root input text-field-form-input" list="tickmarks">
-      //   <datalist id="tickmarks">
-      //     <option value="0" label="0%"></option>
-      //   </datalist>
-      // </div>
-      // <slot name="list" hidden></slot>
-      // </label>`,
-      //       })
-      //     )
-
-      //     break
       case 'inline':
       default:
         return $(
@@ -634,28 +568,21 @@ export class PickerView extends FormAssociatedBase {
           </label>`
         )
     }
-    // })
   }
 
   attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null) {
     debug(`${PickerView.name} ⚡️ attr-change [${name}] ("${oldValue}" → "${newValue}")`)
 
     switch (name) {
-      // case 'horizontal-radio-group-layout':
-      //   if (oldValue === newValue) break
-      //   this.#renderSlotted([])
-      // break
       case 'prompt':
       case 'prompt-icon':
         if (oldValue === newValue) break
 
-        this.#reflectSelectionOnCurrentValueLabel() //this.#reflectPlaceholder(newValue)
+        this.#reflectSelectionOnCurrentValueLabel()
 
         break
       case 'label':
         this.#reflectLabel(newValue)
-
-        // this.#sendValueToForm()
 
         break
       case 'picker-style':
@@ -672,14 +599,10 @@ export class PickerView extends FormAssociatedBase {
         break
       case 'current-value-label':
       case 'current-value-icon':
-        // if (oldValue === newValue) break
-
         this.#reflectSelectionOnCurrentValueLabel()
 
         break
       case 'help':
-        // if (oldValue === newValue) break
-
         this.#reflectTriggerHelp()
 
         break
@@ -736,7 +659,6 @@ export class PickerView extends FormAssociatedBase {
 
     CleanupRegistry.register(this, onoff('input', this.#handleInput, this).on())
 
-    // if (!this.hasAttribute('picker-style')) this.#render() // skip if already rendered by attr-change during upgrade!
     this.#render() // unconditional; guard skips it on first connect, because attr-change already rendered
 
     // finally
@@ -762,7 +684,6 @@ export class PickerView extends FormAssociatedBase {
   #render() {
     debug(`${PickerView.name} ⚡️ #render (${this.pickerStyle})`)
 
-    // const style = this.getAttribute('picker-style')
     if (this.#lastRenderedStyle === this.pickerStyle) return // skip if already applied
     this.#lastRenderedStyle = this.pickerStyle
 
@@ -776,7 +697,7 @@ export class PickerView extends FormAssociatedBase {
       'validities'
     )
 
-    CleanupRegistry.unregister(this, 'datalist') //off1()
+    CleanupRegistry.unregister(this, 'datalist')
     CleanupRegistry.register(this, onoff('slotchange', this.#handleListSlotchange, this.#shadowRoot.querySelector<HTMLSlotElement>(`slot[name="list"]`) ?? undefined).on(), 'datalist')
 
     // #renderSlotted should run automatically now by slotchange initial event
@@ -817,13 +738,7 @@ export class PickerView extends FormAssociatedBase {
 
     const source = this.#resolveSource()
 
-    const level0 = this.#spawnPage(
-      source, // this.hasAttribute('dictionary') ? parseDictionary(this.getAttribute('dictionary')) : (this.#slots?.get('list')?.assignedElements() ?? []),
-      'sheet' === this.pickerStyle ? 'sheet-view' : 'content-view',
-      undefined,
-      this.hasAttribute('searchable'),
-      this.getAttribute('label')
-    )
+    const level0 = this.#spawnPage(source, 'sheet' === this.pickerStyle ? 'sheet-view' : 'content-view', undefined, this.hasAttribute('searchable'), this.getAttribute('label'))
     if (!level0) return
 
     const path = new NavigationPath(target)?.hydrate()
@@ -845,9 +760,6 @@ export class PickerView extends FormAssociatedBase {
 
     const { currentTarget: btn } = evt
     if (!(btn instanceof HTMLElement)) return
-
-    // const btn = target.closest('button')
-    // if (!btn) return
 
     const proceed = () => {
       this.#spawn?.remove()
@@ -920,7 +832,6 @@ export class PickerView extends FormAssociatedBase {
 
     this.#validityObservers.syncObservations(assigned, ['value', 'label'])
 
-    // if (0 < assigned.length)
     this.#renderValidityMsgs([])
   }
 
@@ -933,7 +844,6 @@ export class PickerView extends FormAssociatedBase {
 
     this.#observers.syncObservations(assigned)
 
-    // if (0 < assigned.length)
     this.#renderSlotted([])
   }
 
@@ -1164,15 +1074,6 @@ export class PickerView extends FormAssociatedBase {
     }
   }
 
-  // #reflectPlaceholder(value: string | null) {
-  //   debug(`#reflectPlaceholder`)
-  // const input = this.#shadowRoot.querySelector('input')
-  // if (input) {
-  //   if (value) input.setAttribute('prompt', value)
-  //   else input.removeAttribute('prompt')
-  // }
-  // }
-
   #reflectLabel(value: string | null) {
     debug(`${PickerView.name} #reflectLabel`)
 
@@ -1193,7 +1094,6 @@ export class PickerView extends FormAssociatedBase {
         syncButtons = (root: Element | HTMLElement) => {
           // 1. plain value buttons
           for (const el of root.querySelectorAll<HTMLButtonElement>('button[value]:not([slot])'))
-            // $.prop('visibility', el.getAttribute('value') === this.#selection ? 'visible' : 'hidden', el.querySelector<HTMLElement>('label-view[data-role="check"]'))
             el.querySelector<HTMLElement>('label-view[data-role="check"]')?.style.setProperty('visibility', el.getAttribute('value') === this.#selection ? 'visible' : 'hidden')
 
           // 2. details/optgroups
@@ -1250,9 +1150,6 @@ export class PickerView extends FormAssociatedBase {
           const currentValueLabel = this.querySelector<LabelView>(':scope>label-view:not([slot])')
           if (!currentValueLabel) break
 
-          // if (!cvl) currentValueLabel.setAttribute('foreground', 'secondary')
-          // else currentValueLabel.removeAttribute('foreground')
-
           const title = this.#currentValueLabel || this.#selection || this.getAttribute('prompt'),
             systemImage = this.#currentValueIcon || this.getAttribute('prompt-icon')
 
@@ -1270,9 +1167,6 @@ export class PickerView extends FormAssociatedBase {
         case 'menu': {
           const currentValueLabel = this.querySelector<LabelView>(':scope>menu-view:not([slot])>label-view[slot=label]')
           if (!currentValueLabel) break
-
-          // if (!cvl) currentValueLabel.setAttribute('foreground', 'secondary')
-          // else currentValueLabel.removeAttribute('foreground')
 
           const title = this.#currentValueLabel || this.#selection || this.getAttribute('prompt'),
             systemImage = this.#currentValueIcon || this.getAttribute('prompt-icon')
@@ -1333,41 +1227,11 @@ export class PickerView extends FormAssociatedBase {
     return this.getAttribute('name') ?? this.getAttribute('label') ?? this.querySelector(':scope>[slot=label]')?.textContent ?? ''
   }
   setValidity = (flags?: ValidityStateFlags, message?: string, anchor?: HTMLElement) => {
-    // let msg
-
-    // if (message)
-    for (const k in flags) {
-      const key = k as keyof ValidityStateFlags // ✅ type-safe cast
-      if (true !== flags[key]) continue
-
-      for (const el of this.#shadowRoot.querySelector<HTMLSlotElement>(`slot[name="validity-options"]`)?.assignedElements({ flatten: true }) ?? []) {
-        if (!el.matches('option')) continue
-
-        const { label, value } = el as HTMLOptionElement
-
-        if (`${kebabCase(key)}` === value) {
-          message = label
-          break
-        } else if (`${kebabCase(key)}:${message}` === value) {
-          message = label
-          break
-        }
-      }
-    }
-
-    if (!message)
-      for (const k in flags) {
-        const key = k as keyof ValidityStateFlags // ✅ type-safe cast
-        if (true !== flags[key]) continue
-
-        message = kebabCase(key)
-
-        break
-      }
-
     debug(`${PickerView.name} ⚡️ validity-change`)
 
-    return this.#internals.setValidity(flags, this.#customValidity || message, anchor)
+    const options = this.#shadowRoot.querySelector<HTMLSlotElement>('slot[name="validity-options"]')
+
+    return this.#internals.setValidity(flags, this.#customValidity || this.validityMessage(flags, message, options), anchor)
   }
   setCustomValidity = (message: string) => {
     this.#customValidity = message

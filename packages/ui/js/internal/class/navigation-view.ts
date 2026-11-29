@@ -84,12 +84,4 @@ export class NavigationView extends HTMLElement {
       this.#recentBefore = undefined
     }) // auto-expire after current task
   }
-
-  // #handleTabReveal = (event: CustomEvent<TabDetail>) => {
-  //   debug(`${NavigationView.name} ⚡️ ${event?.type}`)
-
-  //   if (this === event.target) return
-
-  //   this.hidden = false
-  // }
 }

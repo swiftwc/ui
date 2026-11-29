@@ -21,7 +21,5 @@ export class PlainButton extends ButtonBase {
     CleanupRegistry.register(el, onoff('click', PlainButton.#handleClick, el).on())
   }
 
-  static #handleClick = async (evt: Event) => {
-    // alert(99)
-  }
+  static #handleClick = async (evt: Event) => {}
 }

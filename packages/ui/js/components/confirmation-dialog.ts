@@ -21,8 +21,8 @@ export class ConfirmationDialog extends DialogBase {
 
     const positionAnchor = el.style.getPropertyValue('position-anchor')
 
-    document.querySelector<HTMLElement>(`[style*="${positionAnchor}"]`)?.style.removeProperty('anchor-name') //$.prop('anchor-name', null, document.querySelector<HTMLElement>(`[style*="${positionAnchor}"]`))
-    el.style.removeProperty('position-anchor') //$.prop('position-anchor', null, el)
+    document.querySelector<HTMLElement>(`[style*="${positionAnchor}"]`)?.style.removeProperty('anchor-name')
+    el.style.removeProperty('position-anchor')
 
     CleanupRegistry.unregister(el)
 
@@ -60,7 +60,6 @@ export class ConfirmationDialog extends DialogBase {
             if (!(target instanceof HTMLElement)) return true
 
             if (target.matches('[is=confirmation-dialog]')) return false
-            // if (!(event.target as HTMLElement).closest('menu-view[open]')) return false
 
             return true
           }
@@ -85,16 +84,8 @@ export class ConfirmationDialog extends DialogBase {
   static override polyfillAttributeChangedCallback([{ attributeName, target, oldValue }]: Pick<MutationRecord, 'attributeName' | 'oldValue' | 'target'>[]) {
     debug(`${ConfirmationDialog.name} ⚡️ attr-change [${attributeName}] ("${oldValue}" → "${(target as HTMLElement).getAttribute(attributeName ?? '')}")`)
 
-    // const newValue = (target as HTMLElement).getAttribute(attributeName ?? '')
-
     switch (attributeName) {
       case 'label':
-        // let label = this.querySelector(':scope>[slot=label]')
-        // if (newValue) {
-        //   label ??= this.appendChild($(`<label-view slot="label"></label-view>`))
-        //   label.setAttribute('title', newValue)
-        // } else label?.remove()
-
         break
     }
   }

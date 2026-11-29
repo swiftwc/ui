@@ -4,6 +4,15 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import * as prettier from 'prettier'
 
+// Every value set (Font, Spacing, …) as a TypeScript type. Each signature block compiles these above a hidden
+// `// ---cut---` line, so Twoslash can show the values when hovering a type name like `PickerStyle`.
+const valueSetTypes = webData.valueSets
+  .map(
+    ({ name, values }) =>
+      `/** One of the ${name} values. [See all values](/installation/html-data.json) */\ntype ${name} = ${values.map((v) => JSON.stringify(v.name)).join(' | ')}`
+  )
+  .join('\n')
+
 for (const dir of ['../generated', '../web-components']) {
   await rm(resolve(import.meta.dirname, dir), { recursive: true, force: true })
   await mkdir(resolve(import.meta.dirname, dir), { recursive: true })
@@ -32,8 +41,11 @@ for (const [i, mod] of data.modules.entries()) {
 
 ###### ${dec.description}${dec.description && !dec.description.endsWith('.') ? '.' : ''}
 
-\`\`\`ts
-${declaration}
+\`\`\`ts twoslash
+// @noErrors
+${valueSetTypes}
+// ---cut---
+${declaration?.trim()}
 \`\`\`
 
 <!-- #endregion pre -->\n${partial}\n<!-- #region post -->
@@ -77,7 +89,7 @@ ${(
 
 <div class="relative max-h-40 overflow-hidden peer-checked:max-h-none">
 
-\n\n\`\`\`ts no-links\n${await prettier.format(
+\n\n\`\`\`ts\n${await prettier.format(
         `enum ${item.name} {
 ${item.values
   .map((item, index) => {

@@ -13,7 +13,6 @@ import { defineConfig } from 'vitepress'
 import { groupIconMdPlugin, groupIconVitePlugin } from 'vitepress-plugin-group-icons'
 import { tabsMarkdownPlugin } from 'vitepress-plugin-tabs'
 import data from '../../../packages/ui/custom-elements/en.json' with { type: 'json' }
-import webData from '../../../packages/ui/html-data/en.json' with { type: 'json' }
 import pkg from '../../../packages/ui/package.json' with { type: 'json' }
 
 interface SidebarItem {
@@ -79,10 +78,6 @@ const installationsSidebar = sidebarWithSubpages('Installation', [
     { text: 'for EmberJS', link: '/installation/editor-setup/emberjs' },
   ])
 
-// Type names in code blocks (Font, Spacing, …) link to the page that lists their values
-const valueSetNames = new Set(webData.valueSets.map(({ name }) => name)),
-  valueSetLink = '/installation/html-data.json'
-
 // Dev only: point the CDN URLs in public/ files at the local package build (packages/ui/generated).
 // public/ files bypass Vite's transforms, so resolve.alias can't reach them — rewrite them as they're served.
 const localSwiftwcPlugin = (): Plugin => {
@@ -132,32 +127,7 @@ export default defineConfig({
     pageData.frontmatter.version = pkg.version
   },
   markdown: {
-    codeTransformers: [
-      transformerTwoslash(),
-      {
-        name: 'link-urls',
-        span(node) {
-          if (this.options.meta?.__raw?.includes('no-links')) return // e.g. the value sets on the html-data.json page itself
-
-          const child = node.children[0]
-          if (node.children.length !== 1 || child.type !== 'text') return
-          if (!valueSetNames.has(child.value.trim())) return
-          const href = valueSetLink
-
-          const [, lead, word, trail] = child.value.match(/^(\s*)(.*?)(\s*)$/s)!
-          node.children = [
-            ...(lead ? [{ type: 'text' as const, value: lead }] : []),
-            {
-              type: 'element' as const,
-              tagName: 'a',
-              properties: { href },
-              children: [{ type: 'text' as const, value: word }],
-            },
-            ...(trail ? [{ type: 'text' as const, value: trail }] : []),
-          ]
-        },
-      },
-    ],
+    codeTransformers: [transformerTwoslash()],
     config: (md) => {
       md.use(align)
       md.use(icon)

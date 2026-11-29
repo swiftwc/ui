@@ -5,7 +5,7 @@
 
 <div class="relative max-h-40 overflow-hidden peer-checked:max-h-none">
 
-```ts no-links
+```ts
 enum Font {
   footnote, // The font used in footnotes
   caption2, // The font used the caption2 size
@@ -38,7 +38,7 @@ enum Font {
 
 <div class="relative max-h-40 overflow-hidden peer-checked:max-h-none">
 
-```ts no-links
+```ts
 enum Spacing {
   '0', // 0rem
   '1', // 0.1rem
@@ -109,7 +109,7 @@ enum Spacing {
 
 <div class="relative max-h-40 overflow-hidden peer-checked:max-h-none">
 
-```ts no-links
+```ts
 enum Tint {
   gray, // Like secondary, like disabled
   blue, // System `blue` color
@@ -135,7 +135,7 @@ enum Tint {
 
 <div class="relative max-h-40 overflow-hidden peer-checked:max-h-none">
 
-```ts no-links
+```ts
 enum Foreground {
   black, // Applies the system black color (`--black`)
   white, // Applies the system white color (`--white`)
@@ -184,7 +184,7 @@ enum Foreground {
 
 <div class="relative max-h-40 overflow-hidden peer-checked:max-h-none">
 
-```ts no-links
+```ts
 enum InlineAlignment {
   leading, // Applies `justify-items: start; justify-content: start;` rules
   'leading-fill', // Applies `justify-items: start; justify-content: stretch;` rules
@@ -210,7 +210,7 @@ enum InlineAlignment {
 
 <div class="relative max-h-40 overflow-hidden peer-checked:max-h-none">
 
-```ts no-links
+```ts
 enum BlockAlignment {
   leading, // Applies `align-items: start; align-content: start;` rules
   'leading-fill', // Applies `align-items: start; align-content: stretch;` rules
@@ -236,7 +236,7 @@ enum BlockAlignment {
 
 <div class="relative max-h-40 overflow-hidden peer-checked:max-h-none">
 
-```ts no-links
+```ts
 enum InlinePlacement {
   fill, // Applies `place-items: stretch; place-content: stretch;` rules
   'leading fill', // Applies `place-items: stretch start; place-content: stretch start;` rules
@@ -260,7 +260,7 @@ enum InlinePlacement {
 
 <div class="relative max-h-40 overflow-hidden peer-checked:max-h-none">
 
-```ts no-links
+```ts
 enum BlockPlacement {
   fill, // Applies `place-items: stretch; place-content: stretch;` rules
   'leading fill', // Applies `place-items: start stretch; place-content: start stretch;` rules
@@ -284,7 +284,7 @@ enum BlockPlacement {
 
 <div class="relative max-h-40 overflow-hidden peer-checked:max-h-none">
 
-```ts no-links
+```ts
 enum PickerStyle {
   menu,
   inline,
@@ -311,7 +311,7 @@ enum PickerStyle {
 
 <div class="relative max-h-40 overflow-hidden peer-checked:max-h-none">
 
-```ts no-links
+```ts
 enum LabelStyle {
   'icon-only',
   'title-only',
@@ -334,7 +334,7 @@ enum LabelStyle {
 
 <div class="relative max-h-40 overflow-hidden peer-checked:max-h-none">
 
-```ts no-links
+```ts
 enum ListStyle {
   inset,
   'inset-grouped',
@@ -357,7 +357,7 @@ enum ListStyle {
 
 <div class="relative max-h-40 overflow-hidden peer-checked:max-h-none">
 
-```ts no-links
+```ts
 enum FormStyle {
   inset,
   'inset-grouped',
@@ -380,7 +380,7 @@ enum FormStyle {
 
 <div class="relative max-h-40 overflow-hidden peer-checked:max-h-none">
 
-```ts no-links
+```ts
 enum TableStyle {
   inset,
 }
@@ -401,7 +401,7 @@ enum TableStyle {
 
 <div class="relative max-h-40 overflow-hidden peer-checked:max-h-none">
 
-```ts no-links
+```ts
 enum ControlSize {
   mini, // A control version that is minimally sized
   regular, // A control version that is the regular size
@@ -425,7 +425,7 @@ enum ControlSize {
 
 <div class="relative max-h-40 overflow-hidden peer-checked:max-h-none">
 
-```ts no-links
+```ts
 enum Template {
   spacer, // Applies a `minmax(0, 1fr)` grid-template to the main-axis
   'repeat(1,spacer)', // Applies a `repeat(1, minmax(0, 1fr))` grid-template to the main-axis
@@ -493,7 +493,7 @@ enum Template {
 
 <div class="relative max-h-40 overflow-hidden peer-checked:max-h-none">
 
-```ts no-links
+```ts
 enum FrameInlineLength {
   infinity, // 100%
   '0', // 0rem
@@ -716,7 +716,7 @@ enum FrameInlineLength {
 
 <div class="relative max-h-40 overflow-hidden peer-checked:max-h-none">
 
-```ts no-links
+```ts
 enum BackgroundStyle {
   initial, // Reverts any background styles applied to this element, usually by context-aware rules like for example the inset-grouped-list styling applied to all descendants of current view
 }

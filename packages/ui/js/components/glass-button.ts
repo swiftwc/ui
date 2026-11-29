@@ -1,7 +1,7 @@
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { debug, ensurePlaceholder, onoff, touchGlassListeners } from '../internal/utils/index.ts'
-import { ButtonBase, type AttributeRecord } from '../namespace-browser/base.ts'
-import { Snapshot } from '../snapshot/index.ts'
+import { ButtonBase, type AttributeRecord } from '../internal/polyfill/base.ts'
+import { Snapshot } from '../internal/snapshot/index.ts'
 
 /**
  * @summary A control that starts an action. Styled with a glass border, adapting to the button’s surroundings.

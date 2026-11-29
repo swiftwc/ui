@@ -4,8 +4,7 @@ import { FormAssociatedBase } from '../internal/class/form-associated-base.ts'
 import { MutationObserverSet } from '../internal/class/mutation-observer-set.ts'
 import { internals, shadowRoot, template } from '../internal/decorators/index.ts'
 import { $, debug, onoff, touchGlassListeners } from '../internal/utils/index.ts'
-import { queryMorph } from '../morphdom/index.ts'
-import { html } from '../tpl/index.ts'
+import { html, queryMorph } from '../internal/template/index.ts'
 
 const toggleStyles = ['switch', 'button'] as const
 

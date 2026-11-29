@@ -1,8 +1,7 @@
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { shadowRoot, template } from '../internal/decorators/index.ts'
 import { $, debug, onoff, safeMatchMedia, touchGlassListeners } from '../internal/utils/index.ts'
-import { queryMorph } from '../morphdom/index.ts'
-import { html } from '../tpl/index.ts'
+import { html, queryMorph } from '../internal/template/index.ts'
 
 /**
  * @summary A control that opens a menu of actions.

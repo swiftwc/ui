@@ -1,6 +1,6 @@
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { debug, onoff, touchGlassListeners } from '../internal/utils/index.ts'
-import { InputBase, type AttributeRecord } from '../namespace-browser/base.ts'
+import { InputBase, type AttributeRecord } from '../internal/polyfill/base.ts'
 
 export class SearchView extends InputBase {
   static override polyfillDisconnectedCallback(el: InputBase) {

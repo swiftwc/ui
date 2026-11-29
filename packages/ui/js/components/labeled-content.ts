@@ -1,7 +1,6 @@
 import { shadowRoot, template } from '../internal/decorators/index.ts'
 import { $, debug } from '../internal/utils/index.ts'
-import { queryMorph } from '../morphdom/index.ts'
-import { html } from '../tpl/index.ts'
+import { html, queryMorph } from '../internal/template/index.ts'
 
 // curency:el-GR-u-cu-eur-cf-account
 interface ParsedFormat {

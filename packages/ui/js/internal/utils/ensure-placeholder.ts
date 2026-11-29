@@ -1,6 +1,5 @@
 import { I18n } from '../../i18n/index.ts'
-import { queryMorph } from '../../morphdom/index.ts'
-import { html } from '../../tpl/index.ts'
+import { html, queryMorph } from '../template/index.ts'
 
 export default function (target: HTMLElement | null, role: string | null, titleKey?: string | null, config?: Record<string, string>) {
   if (!target) return

@@ -1,4 +1,4 @@
-import { alertDialog, confirmationDialog as confirmationDialogBus, lifecycleObserver } from '../buses/index.ts'
+import { alertDialogBus, confirmationDialogBus, lifecycleObserver } from '../buses/index.ts'
 import * as Components from '../components/index.ts'
 import type { AlertReturnEvent, ConfirmationReturnEvent } from '../events/index.ts'
 import { I18n } from '../i18n/index.ts'
@@ -6,9 +6,9 @@ import { NavigationPath } from '../internal/class/navigation-path.ts'
 import devFlags from '../internal/dev-flags.ts'
 import { type NavigationHost, queryInsertPosition, startViewTransition } from '../internal/privateNamespace.ts'
 import { $, debug, kebabCase, onoff, safeMatchMedia } from '../internal/utils/index.ts'
-import { type WebComponentCtor } from '../namespace-browser/index.ts'
-import { Snapshot } from '../snapshot/index.ts'
-import { html, render } from '../tpl/index.ts'
+import { type WebComponentCtor } from '../internal/polyfill/index.ts'
+import { Snapshot } from '../internal/snapshot/index.ts'
+import { html, render } from '../internal/template/index.ts'
 
 debug(devFlags)
 
@@ -283,7 +283,7 @@ export const alert = (
           off?.()
           resolve(detail.returnValue)
         },
-        alertDialog,
+        alertDialogBus,
         { once: true }
       ).on()
 

@@ -4,8 +4,7 @@ import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { ResizeObserverSingleton } from '../internal/class/resize-observer-singleton.ts'
 import { shadowRoot, template } from '../internal/decorators/index.ts'
 import { $, debug, fadeShowHide, nextFrame, onoff, safeMatchMedia } from '../internal/utils/index.ts'
-import { queryMorph } from '../morphdom/index.ts'
-import { html } from '../tpl/index.ts'
+import { html, queryMorph } from '../internal/template/index.ts'
 import { type TabView } from './tab-view.ts'
 
 const observers = new ResizeObserverSingleton()

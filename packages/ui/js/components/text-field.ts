@@ -5,8 +5,7 @@ import { FormAssociatedBase } from '../internal/class/form-associated-base.ts'
 import { MutationObserverSet } from '../internal/class/mutation-observer-set.ts'
 import { internals, shadowRoot, template } from '../internal/decorators/index.ts'
 import { $, compareBigDecimals, debug, onoff, setIfChanged } from '../internal/utils/index.ts'
-import { queryMorph } from '../morphdom/index.ts'
-import { html } from '../tpl/index.ts'
+import { html, queryMorph } from '../internal/template/index.ts'
 
 const keyboardTypes = ['decimal-pad', 'number-pad', 'default'] as const
 export type KeyboardType = (typeof keyboardTypes)[number] // 'decimal-pad' | 'number-pad' | 'default'

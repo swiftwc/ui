@@ -1,8 +1,8 @@
-import { confirmationDialog } from '../buses/index.ts'
+import { confirmationDialogBus } from '../buses/index.ts'
 import { type ConfirmationReturnDetail } from '../events/index.ts'
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { debug, isPointInRect, onoff, safeMatchMedia, touchGlassListeners } from '../internal/utils/index.ts'
-import { DialogBase, type AttributeRecord } from '../namespace-browser/base.ts'
+import { DialogBase, type AttributeRecord } from '../internal/polyfill/base.ts'
 
 /**
  * @summary A dialog that asks the user to confirm an action. Use it from the client module like `await confirmationDialog(trigger, 'Permanently erase the items in the Trash?')`.
@@ -22,7 +22,7 @@ export class ConfirmationDialog extends DialogBase {
 
     CleanupRegistry.unregister(el)
 
-    confirmationDialog.dispatchEvent(
+    confirmationDialogBus.dispatchEvent(
       new CustomEvent<ConfirmationReturnDetail>('confirmation:return', {
         detail: { returnValue: el.returnValue, positionAnchor },
         bubbles: true,

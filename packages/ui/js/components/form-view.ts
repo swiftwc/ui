@@ -1,6 +1,6 @@
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { debug, onoff, pressedStateListeners } from '../internal/utils/index.ts'
-import { FormBase } from '../namespace-browser/base.ts'
+import { FormBase } from '../internal/polyfill/base.ts'
 
 /**
  * @summary A container view that groups controls together for entering data, like a settings screen.

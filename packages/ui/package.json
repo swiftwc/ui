@@ -49,6 +49,10 @@
       "types": "./generated/events/index.d.ts",
       "default": "./generated/events/index.js"
     },
+    "./buses": {
+      "types": "./generated/buses/index.d.ts",
+      "default": "./generated/buses/index.js"
+    },
     "./css": {
       "types": "./generated/css/index.d.ts",
       "default": "./generated/css/index.css"
@@ -74,13 +78,12 @@
     "clean": "rm -rf generated",
     "codegen": "npm run codegen:manifest && npm run barrelize",
     "codegen:manifest": "node scripts/make-manifest.mts && prettier --write ./custom-elements/en.json ./html-data/en.json ./css-data/en.json",
-    "barrelize": "npm run barrelize:components && npm run barrelize:events && npm run barrelize:buses && npm run barrelize:i18n && npm run barrelize:tpl && npm run barrelize:morphdom && npm run barrelize:decorators && npm run barrelize:utils",
+    "barrelize": "npm run barrelize:components && npm run barrelize:events && npm run barrelize:buses && npm run barrelize:i18n && npm run barrelize:template && npm run barrelize:decorators && npm run barrelize:utils",
     "barrelize:components": "node scripts/barrelize.mts js/components",
     "barrelize:events": "node scripts/barrelize.mts js/events",
     "barrelize:buses": "node scripts/barrelize.mts js/buses --exportDefault",
     "barrelize:i18n": "node scripts/barrelize.mts js/i18n/locales --exportDefault --fullPathname",
-    "barrelize:tpl": "node scripts/barrelize.mts js/tpl --exportDefault",
-    "barrelize:morphdom": "node scripts/barrelize.mts js/morphdom --exportDefault",
+    "barrelize:template": "node scripts/barrelize.mts js/internal/template --exportDefault",
     "barrelize:decorators": "node scripts/barrelize.mts js/internal/decorators --exportDefault",
     "barrelize:utils": "node scripts/barrelize.mts js/internal/utils --exportDefault",
     "verify": "npm run codegen && npm run lint && npm run test && npm run build",

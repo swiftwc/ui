@@ -1,5 +1,5 @@
-import { $ } from '../internal/utils/index.ts'
-import type { TemplateResult } from '../tpl/index.ts'
+import { $ } from '../utils/index.ts'
+import type { TemplateResult } from './html.ts'
 import morph from './morph.ts'
 
 export default function (scopedSelector: string, template: TemplateResult, container?: Element, options?: { cb?: () => boolean; removeIf?: boolean }): void {

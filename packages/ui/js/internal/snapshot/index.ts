@@ -1,4 +1,4 @@
-import { debug, onoff, safeMatchMedia } from '../internal/utils/index.ts'
+import { debug, onoff, safeMatchMedia } from '../utils/index.ts'
 
 const loaded = 'complete' === document.readyState ? Promise.resolve() : new Promise<void>((r) => self.addEventListener('load', () => r(), { once: true }))
 

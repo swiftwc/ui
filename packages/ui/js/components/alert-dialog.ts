@@ -1,8 +1,8 @@
-import { alertDialog } from '../buses/index.ts'
+import { alertDialogBus } from '../buses/index.ts'
 import type { AlertReturnDetail } from '../events/index.ts'
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { debug, onoff, safeMatchMedia, touchGlassListeners } from '../internal/utils/index.ts'
-import { DialogBase, type AttributeRecord } from '../namespace-browser/base.ts'
+import { DialogBase, type AttributeRecord } from '../internal/polyfill/base.ts'
 
 /**
  * @summary A dialog that shows a message. Use it from the client module like `void alert('Save failed.')`.
@@ -13,7 +13,7 @@ export class AlertDialog extends DialogBase {
 
     CleanupRegistry.unregister(el)
 
-    alertDialog.dispatchEvent(
+    alertDialogBus.dispatchEvent(
       new CustomEvent<AlertReturnDetail>('alert:return', {
         detail: { returnValue: el.returnValue },
         bubbles: true,

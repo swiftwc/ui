@@ -2,11 +2,10 @@
 
 import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
-import { Snapshot } from '../client/index.ts'
+import { alert, confirmationDialog, NavigationPath, Snapshot } from './index.ts'
 import { ScrollView } from '../components/index.ts'
 import { $ } from '../internal/utils/index.ts'
-import { html } from '../tpl/index.ts'
-import { NavigationPath, alert, confirmationDialog } from './index.ts'
+import { html } from '../internal/template/index.ts'
 
 beforeEach(() => document.body.replaceChildren())
 

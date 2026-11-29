@@ -1,4 +1,4 @@
-import { Snapshot } from '../../snapshot/index.ts'
+import { Snapshot } from '../snapshot/index.ts'
 import { CleanupRegistry } from '../class/cleanup-registry.ts'
 import { debug, onoff, safeMatchMedia } from '../utils/index.ts'
 

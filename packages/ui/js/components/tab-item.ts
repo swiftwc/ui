@@ -1,7 +1,7 @@
 import type { TabDetail, TabViewAdaptableTabBarPlacementChangeEvent, TabViewAdaptableTabBarPlacementDetail } from '../events/index.ts'
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { debug, onoff, safeMatchMedia } from '../internal/utils/index.ts'
-import { ButtonBase } from '../namespace-browser/base.ts'
+import { ButtonBase } from '../internal/polyfill/base.ts'
 import { type NavigationSplitView } from './navigation-split-view.ts'
 import { type NavigationStack } from './navigation-stack.ts'
 import { TabView } from './tab-view.ts'

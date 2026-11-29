@@ -1,4 +1,4 @@
-import { Snapshot } from '../../snapshot/index.ts'
+import { Snapshot } from '../snapshot/index.ts'
 
 export class MutationObserverSet {
   #observers = new Map<Element, MutationObserver>()

@@ -1,6 +1,6 @@
 import { lifecycleObserver } from '../../buses/index.ts'
 import type { TabBeforeDetail, TabDetail } from '../../events/index.ts'
-import { CleanupRegistry } from '../../internal/class/cleanup-registry.ts'
+import { CleanupRegistry } from './cleanup-registry.ts'
 import { debug, nextFrame, onoff } from '../utils/index.ts'
 
 export class NavigationView extends HTMLElement {

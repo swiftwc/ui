@@ -3,9 +3,8 @@ import { CSSStyleObserver } from '../internal/class/css-style-observer.ts'
 import { MutationObserverSet } from '../internal/class/mutation-observer-set.ts'
 import { shadowRoot, template } from '../internal/decorators/index.ts'
 import { $, debug, onoff, pressedStateListeners } from '../internal/utils/index.ts'
-import { queryMorph } from '../morphdom/index.ts'
-import { Snapshot } from '../snapshot/index.ts'
-import { html } from '../tpl/index.ts'
+import { html, queryMorph } from '../internal/template/index.ts'
+import { Snapshot } from '../internal/snapshot/index.ts'
 import type { LabelView } from './label-view.ts'
 
 /**

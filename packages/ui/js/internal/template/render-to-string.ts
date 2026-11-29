@@ -1,4 +1,5 @@
-import { isTemplateResult, type TemplateResult } from '../tpl/index.ts'
+import type { TemplateResult } from './html.ts'
+import isTemplateResult from './is-template-result.ts'
 
 // morph.ts and queryMorph.ts only need something with `.toString()` that
 // yields a safe, escaped HTML string — this is that, built on top of the

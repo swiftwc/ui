@@ -1,4 +1,4 @@
-import { debug, onoff } from '../../internal/utils/index.ts'
+import { debug, onoff } from '../utils/index.ts'
 
 export class CSSStyleObserver {
   #cleanups?: () => void

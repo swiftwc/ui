@@ -1,6 +1,6 @@
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { debug, onoff, touchGlassListeners } from '../internal/utils/index.ts'
-import { DialogBase } from '../namespace-browser/base.ts'
+import { DialogBase } from '../internal/polyfill/base.ts'
 
 /**
  * @summary A container view that groups tab-items together along the top or bottom of the screen.

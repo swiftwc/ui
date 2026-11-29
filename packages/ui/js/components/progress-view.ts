@@ -2,9 +2,8 @@ import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { CSSStyleObserver } from '../internal/class/css-style-observer.ts'
 import { shadowRoot, templateBy } from '../internal/decorators/index.ts'
 import { $, debug } from '../internal/utils/index.ts'
-import { queryMorph } from '../morphdom/index.ts'
-import { Snapshot } from '../snapshot/index.ts'
-import { html } from '../tpl/index.ts'
+import { html, queryMorph } from '../internal/template/index.ts'
+import { Snapshot } from '../internal/snapshot/index.ts'
 
 const progressViewStyles = ['circular', 'linear'] as const
 

@@ -3,7 +3,7 @@ import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { CSSStyleObserver } from '../internal/class/css-style-observer.ts'
 import { NavigationPath } from '../internal/class/navigation-path.ts'
 import { cssTimeToMs, debounce, debug, nextFrame, onoff, restartableTimeout, setStyle, siblings } from '../internal/utils/index.ts'
-import { Snapshot } from '../snapshot/index.ts'
+import { Snapshot } from '../internal/snapshot/index.ts'
 import { type NavigationSplitView } from './navigation-split-view.ts'
 import { type NavigationStack } from './navigation-stack.ts'
 

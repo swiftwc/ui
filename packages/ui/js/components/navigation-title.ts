@@ -1,7 +1,6 @@
 import { microtaskOnConnected } from '../internal/decorators/index.ts'
 import { debug } from '../internal/utils/index.ts'
-import { queryMorph } from '../morphdom/index.ts'
-import { html } from '../tpl/index.ts'
+import { html, queryMorph } from '../internal/template/index.ts'
 import type { ScrollView } from './scroll-view.ts'
 
 /**

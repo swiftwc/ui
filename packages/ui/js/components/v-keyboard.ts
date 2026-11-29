@@ -1,6 +1,6 @@
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { debug, nextFrame, onoff, setStyle, sleep } from '../internal/utils/index.ts'
-import { Snapshot } from '../snapshot/index.ts'
+import { Snapshot } from '../internal/snapshot/index.ts'
 import { type ScrollView } from './scroll-view.ts'
 
 const NO_KEYBOARD_INPUT_TYPES = new Set(['button', 'checkbox', 'color', 'date', 'datetime-local', 'file', 'hidden', 'image', 'month', 'radio', 'range', 'reset', 'submit', 'time', 'week'])

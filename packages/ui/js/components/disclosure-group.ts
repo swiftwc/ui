@@ -1,6 +1,6 @@
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { cssTimeToMs, debug, onoff, restartableTimeout } from '../internal/utils/index.ts'
-import { DetailsBase } from '../namespace-browser/base.ts'
+import { DetailsBase } from '../internal/polyfill/base.ts'
 
 const toggleTimers = new WeakMap<HTMLDetailsElement, ReturnType<typeof restartableTimeout>>()
 

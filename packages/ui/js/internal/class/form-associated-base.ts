@@ -1,4 +1,4 @@
-import { debug, kebabCase } from '../../internal/utils/index.ts'
+import { debug, kebabCase } from '../utils/index.ts'
 import { internals } from '../decorators/index.ts'
 import { CleanupRegistry } from './cleanup-registry.ts'
 

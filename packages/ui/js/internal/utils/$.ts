@@ -1,5 +1,4 @@
-import { renderToString } from '../../morphdom/index.ts'
-import { type TemplateResult } from '../../tpl/index.ts'
+import { renderToString, type TemplateResult } from '../template/index.ts'
 
 const DEFAULT = '>1' as const
 

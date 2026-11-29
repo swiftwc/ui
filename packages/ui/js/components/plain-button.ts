@@ -1,6 +1,6 @@
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { debug } from '../internal/utils/index.ts'
-import { ButtonBase } from '../namespace-browser/base.ts'
+import { ButtonBase } from '../internal/polyfill/base.ts'
 
 export class PlainButton extends ButtonBase {
   static override polyfillDisconnectedCallback(el: PlainButton) {

@@ -1,7 +1,7 @@
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { CSSStyleObserver } from '../internal/class/css-style-observer.ts'
 import { addIfMissing, debug, fadeShowHide, nextFrame, onoff, restartableTimeout } from '../internal/utils/index.ts'
-import { Snapshot } from '../snapshot/index.ts'
+import { Snapshot } from '../internal/snapshot/index.ts'
 import { type ScrollView } from './scroll-view.ts'
 
 const observing = new WeakSet()

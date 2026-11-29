@@ -1,5 +1,5 @@
-import morphdom from '../internal/vendor/morphdom.ts'
-import type { TemplateResult } from '../tpl/index.ts'
+import morphdom from '../vendor/morphdom.ts'
+import type { TemplateResult } from './html.ts'
 import renderToString from './render-to-string.ts'
 
 export default function (markup: TemplateResult, fromEl?: Element, options?: { cb: () => void }): void {

@@ -25,7 +25,7 @@ const cleanup = (lm?: Element, type?: TransitionType) => {
 
   if (['backwards', 'forwards'].includes(type ?? '')) for (let i = arr.length - 1; i >= 0; i--) if (arr[i].startsWith('backwards' === type ? 'fw' : 'bw')) arr.splice(i, 1)
 
-  for (const el of [...(lm?.querySelectorAll(arr.map((v) => `.${v}`).join(',')) ?? [])]) el.classList.remove(...arr)
+  for (const el of lm?.querySelectorAll(arr.map((v) => `.${v}`).join(',')) ?? []) el.classList.remove(...arr)
 }
 
 type UpdateCallback = () => void | Promise<void>
@@ -52,7 +52,7 @@ export const startViewTransition = async (target: HTMLElement, type: TransitionT
 
   await Snapshot.waitReady
 
-  const from = new NavigationPath(target) //const from = closestBody(target) //event.target as HTMLElement)
+  const from = new NavigationPath(target)
 
   if ('forwards' === type) {
     await updateCallback() // updatetheDOMSomehow
@@ -62,7 +62,7 @@ export const startViewTransition = async (target: HTMLElement, type: TransitionT
       .filter(Boolean)
       .at(-1)
 
-    const tos = options.tos?.() ?? [...from.children()].map((item) => item?.hydrate()),
+    const tos = options.tos?.() ?? [...from.children()].map((item) => item.hydrate()),
       to = tos.at(-1),
       newToolbars = tos.flatMap((item) => item.toolBarConfig ?? []).filter((item): item is NavigationToolbarConfiguration => !!item),
       modalViews = tos.map((item) => item.component).filter((item): item is NavigationHost => !!item && item.matches('dialog'))
@@ -84,9 +84,9 @@ export const startViewTransition = async (target: HTMLElement, type: TransitionT
       bodyExclusion =
         0 < modalViews.length ? (item: NavigationPath) => item.body?.matches('scroll-view:not(dialog scroll-view)') : (value: NavigationPath, index: number, array: NavigationPath[]) => value
 
-    for (const bti of newToolbars?.filter?.(toolbarExclusion) ?? []) bti.classList.add('fwnn') // for (const ti of newToolbars ?? []) ti.classList.add('fwnn') //
+    for (const bti of newToolbars.filter(toolbarExclusion)) bti.classList.add('fwnn')
 
-    for (const bt of tos?.filter?.(bodyExclusion) ?? []) {
+    for (const bt of tos.filter(bodyExclusion)) {
       bt.body?.classList.add('fwdd')
       bt.body?.dispatchEvent(new CustomEvent<PageRevealSwapDetail>('pagereveal', { detail: { page: bt.body }, bubbles: true, composed: true }))
     }
@@ -96,7 +96,7 @@ export const startViewTransition = async (target: HTMLElement, type: TransitionT
 
       debug(`⚡️ view-dialog-transition-start (${type})`)
 
-      await Promise.allSettled((modalViews?.[0].getAnimations?.() ?? []).map(({ finished }) => finished)) // vitest is missing some parts, more safe-guards
+      await Promise.allSettled(modalViews[0].getAnimations().map(({ finished }) => finished))
 
       debug(`⚡️ view-dialog-transition-end (${type})`)
     } else {
@@ -116,11 +116,10 @@ export const startViewTransition = async (target: HTMLElement, type: TransitionT
       .filter(Boolean)
       .at(-1)
 
-    const froms = [...from.children()].map((item) => item?.hydrate())
+    const froms = [...from.children()].map((item) => item.hydrate())
 
     const oldToolbars = froms.flatMap((item) => item.toolBarConfig ?? []).filter((item): item is NavigationToolbarConfiguration => !!item),
       oldBodies = froms.map((item) => item.body).filter((item) => !!item)
-    // console.log(99, queryToolbarConfigAll(oldSlot), oldToolbars)
 
     // if most-top effect is closing a modal, skip everything
     if ('DIALOG' === from.component?.tagName) {
@@ -151,16 +150,16 @@ export const startViewTransition = async (target: HTMLElement, type: TransitionT
     to.body?.dispatchEvent(new CustomEvent<PageRevealSwapDetail>('pagereveal', { detail: { page: to.body }, bubbles: true, composed: true }))
 
     // prepare old
-    const inbetweenModals = froms.map((item) => item.component).filter((item): item is NavigationHost => !!item && item.matches('dialog[open]')), //queryHostAll(oldPage).filter?.((item) => item.matches('dialog[open]')) ?? [], // FIXME: TEst this, added oldHost too
+    const inbetweenModals = froms.map((item) => item.component).filter((item): item is NavigationHost => !!item && item.matches('dialog[open]')), // FIXME: TEst this, added oldHost too
       toolbarExclusion =
         0 < inbetweenModals.length
           ? (value: Element, index: number, array: Element[]) => value.parentElement?.matches('tool-bar:not(dialog tool-bar)')
           : (value: Element, index: number, array: Element[]) => value,
-      bodyExclusion = 0 < inbetweenModals.length ? (item: HTMLElement) => item?.matches('scroll-view:not(dialog scroll-view)') : (item: HTMLElement) => item
+      bodyExclusion = 0 < inbetweenModals.length ? (item: HTMLElement) => item.matches('scroll-view:not(dialog scroll-view)') : (item: HTMLElement) => item
 
-    for (const ti of [...(from.toolBarConfig ?? []), ...(oldToolbars?.filter?.(toolbarExclusion) ?? [])]) ti.classList.add('bwn')
+    for (const ti of [...(from.toolBarConfig ?? []), ...oldToolbars.filter(toolbarExclusion)]) ti.classList.add('bwn')
 
-    for (const nn of [from.body, ...oldBodies?.filter?.(bodyExclusion)]) {
+    for (const nn of [from.body, ...oldBodies.filter(bodyExclusion)]) {
       nn?.classList.add('bwd')
       nn?.dispatchEvent(new CustomEvent<PageRevealSwapDetail>('pageswap', { detail: { page: nn }, bubbles: true, composed: true }))
     }

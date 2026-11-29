@@ -76,7 +76,11 @@ if (0 < polyfills.size) {
     unobserve = (el: HTMLElement) => {
       handlers.delete(el)
     },
-    polyfillTagNamesCacheSelector = [...polyfillTagNamesCache.values()].map((v) => `${v}`.toLowerCase()).join(','),
+    polyfillTagNamesCacheSelector = polyfillTagNamesCache
+      .values()
+      .map((v) => v.toLowerCase())
+      .toArray()
+      .join(','),
     flatten = (node: HTMLElement) => [node, ...(node.querySelectorAll?.(polyfillTagNamesCacheSelector) ?? [])]
 
   debug(polyfillTagNamesCache, polyfillTagNamesCacheSelector)

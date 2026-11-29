@@ -144,12 +144,8 @@ export class I18n {
     try {
       const df = new Intl.DateTimeFormat(this.#locale)
       const parts = df.formatToParts(new Date(2000, 11, 31))
-      this.#dateOrder = parts.filter(({ type }) => type !== 'literal').map(({ type }) => type) ?? ['month', 'day', 'year']
-      this.#dateSeparator =
-        parts
-          .filter(({ type }) => type === 'literal')
-          .map(({ value }) => value)
-          .at(0) ?? '/'
+      this.#dateOrder = parts.filter(({ type }) => type !== 'literal').map(({ type }) => type)
+      this.#dateSeparator = parts.find(({ type }) => type === 'literal')?.value ?? '/'
     } catch {
       this.#dateOrder = ['month', 'day', 'year']
       this.#dateSeparator = '/'

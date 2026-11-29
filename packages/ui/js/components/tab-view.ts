@@ -2,7 +2,7 @@ import type { PagerevealEvent, TabBeforeDetail, TabViewAdaptableTabBarPlacementC
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { CSSStyleObserver } from '../internal/class/css-style-observer.ts'
 import { NavigationPath } from '../internal/class/navigation-path.ts'
-import { cssTime, debounce, debug, frame, onoff, siblings, timeout } from '../internal/utils/index.ts'
+import { cssTime, debounce, debug, frame, onoff, prop, siblings, timeout } from '../internal/utils/index.ts'
 import { Snapshot } from '../snapshot/index.ts'
 import { type NavigationSplitView } from './navigation-split-view.ts'
 import { type NavigationStack } from './navigation-stack.ts'
@@ -184,7 +184,7 @@ export class TabView extends HTMLElement {
   }
 
   set selectedTab(tabs) {
-    const valid = [...tabs].every((el, i, arr) => !i || arr[i - 1].contains(el))
+    const valid = tabs.every((el, i, arr) => !i || arr[i - 1].contains(el))
 
     if (0 === tabs.length) throw new Error('Element not found')
 
@@ -206,7 +206,7 @@ export class TabView extends HTMLElement {
         ns.hidden = true // triggers
       }
 
-    for (const selector of selectors.reverse())
+    for (const selector of selectors.toReversed())
       for (const ns of this.querySelectorAll<HTMLElement>(
         `navigation-stack[hidden]${selector.replace('{{tag}}', 'navigation-stack')},navigation-split-view[hidden]${selector.replace('{{tag}}', 'navigation-split-view')}`
       )) {
@@ -253,9 +253,7 @@ export class TabView extends HTMLElement {
 
     if (!sv) return
 
-    if (!sv.style.getPropertyValue('--face')) return document.body.style.removeProperty('--face')
-
-    document.body.style.setProperty('--face', sv.style.getPropertyValue('--face'))
+    prop('--face', sv.style.getPropertyValue('--face'), document.body)
   }
 }
 

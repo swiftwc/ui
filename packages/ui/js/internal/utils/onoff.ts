@@ -68,7 +68,9 @@ export default function (typesOrConfigs: string | EventConfig[], listenerOrT?: E
     const element = listenerOrT as EventTarget | undefined,
       results = typesOrConfigs.map((c) => single(c.types, c.listener, element, c.addOptions)) //, c.t ?? element, c.addOptions))
 
-    const off = () => results.forEach((r) => r.off()),
+    const off = () => {
+        for (const r of results) r.off()
+      },
       on = () => {
         for (const r of results) r.on()
 

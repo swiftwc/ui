@@ -137,7 +137,7 @@ export class TabItem extends ButtonBase {
               : '<->'
 
     if (['===', '↖'].includes(dir)) {
-      for (const tab of tabs.reverse())
+      for (const tab of tabs.toReversed())
         if (tv.selectedTab.includes(tab)) {
           const eventType = 'tabroot'
           debug(`${TabItem.name} 💡 ${eventType}`)

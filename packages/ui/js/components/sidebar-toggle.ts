@@ -1,6 +1,6 @@
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { ResizeObserverSingleton } from '../internal/class/resize-observer-singleton.ts'
-import { debounce, debug, onoff } from '../internal/utils/index.ts'
+import { debounce, debug, onoff, prop } from '../internal/utils/index.ts'
 
 const observers = new ResizeObserverSingleton()
 
@@ -57,8 +57,7 @@ export class SidebarToggle extends HTMLElement {
     self.requestAnimationFrame(() => {
       const inlineSize = target.offsetWidth ?? 0
 
-      if (0 < inlineSize) tv?.style?.setProperty?.('--sidebar-toggle-padding-inline-start', `${inlineSize}px`)
-      else tv?.style?.removeProperty?.('--sidebar-toggle-padding-inline-start')
+      prop('--sidebar-toggle-padding-inline-start', 0 < inlineSize ? `${inlineSize}px` : null, tv)
     })
 
     // auto close IF open

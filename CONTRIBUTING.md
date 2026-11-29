@@ -1,4 +1,3 @@
-
 > “Pass on what you have learned.”
 
 # Contributing
@@ -27,8 +26,10 @@ packages
 ├── ui
 │   ├── custom-elements
 │   ├── js
+│   │   ├── buses
 │   │   ├── client
-│   │   └── components
+│   │   ├── components
+│   │   └── events
 │   ├── scss
 │   │   └── components
 │   ├── html-data
@@ -36,12 +37,16 @@ packages
 └── eslint-plugin
 ```
 
-| Path                     | Description                              |
-| ------------------------ | ---------------------------------------- |
-| `apps/docs`              | The documentation website.               |
-| `apps/v1`                | The living standard app for development. |
-| `packages/ui`            | The `swiftwc` package.                   |
-| `packages/eslint-plugin` | The ESLint package.                      |
+| Path                        | Description                                                                                           |
+| --------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `apps/docs`                 | The documentation website.                                                                            |
+| `apps/v1`                   | The living standard app for development.                                                              |
+| `packages/ui`               | The `swiftwc` package.                                                                                |
+| `packages/ui/js/buses`      | Shared `EventTarget`s that components dispatch to and listen on (e.g. `lifecycleObserver`).           |
+| `packages/ui/js/client`     | Registers the components and exposes the client API (`alert`, `confirmationDialog`, …).               |
+| `packages/ui/js/components` | The web components, one file per element.                                                             |
+| `packages/ui/js/events`     | Types only: the `detail` shapes and event maps of the custom events. Nothing is dispatched from here. |
+| `packages/eslint-plugin`    | The ESLint package.                                                                                   |
 
 ## Development
 

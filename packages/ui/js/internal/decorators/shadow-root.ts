@@ -1,3 +1,12 @@
+/**
+ * Attaches a shadow root to the decorated field, optionally filled from the class's static `template`.
+ *
+ * @example
+ * @shadowRoot({ template: true }) readonly #shadowRoot: ShadowRoot = undefined!
+ *
+ * Declare the field as `= undefined!`: the decorator replaces that initial value, and `undefined!` only satisfies strict mode.
+ * (`#field!: T` would read better, but Babel's decorator transform in the Vite/Vitest setup rejects it.)
+ */
 export default function ({ mode = 'closed', template = false }: { mode?: ShadowRootMode; template?: boolean } = {}) {
   return function <T extends HTMLElement>(_value: undefined, context: ClassFieldDecoratorContext<T, ShadowRoot>) {
     if (context.static) throw new TypeError(`@shadowRoot cannot decorate static field "${String(context.name)}"`)

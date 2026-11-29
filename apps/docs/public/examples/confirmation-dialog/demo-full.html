@@ -16,16 +16,7 @@
 
         await self.customElements.whenDefined('glass-prominent-button')
 
-        await confirmationDialog(
-          evt.target,
-          'Permanently erase the items in the Trash?',
-          'Are you very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very sure?',
-          [
-            {
-              role: 'cancel',
-            },
-          ]
-        )
+        await confirmationDialog(evt.target, 'Permanently erase the items in the Trash?')
       })
     </script>
   </head>
@@ -36,7 +27,7 @@
       <scroll-view>
         <v-stack>
           <button is="glass-prominent-button" type="button" tint="red">
-            <label-view title="Delete item" system-image="trash"></label-view>
+            <label-view title="Empty trash" system-image="trash"></label-view>
           </button>
         </v-stack>
       </scroll-view>

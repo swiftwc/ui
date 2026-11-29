@@ -2,7 +2,7 @@
 
 # HDivider
 
-######
+###### A thin line that separates content stacked one on top of the other.
 
 ```ts
 interface HDividerSignature {}

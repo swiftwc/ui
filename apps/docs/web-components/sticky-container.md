@@ -2,10 +2,14 @@
 
 # StickyContainer
 
-######
+###### A container view that stays pinned to the top while its screen scrolls. It gets a stuck attribute while pinned.
 
 ```ts
-interface StickyContainerSignature {}
+interface StickyContainerSignature {
+  Slots: {
+    default: HTMLElement[] // The default slot
+  }
+}
 
 class StickyContainer extends HTMLElement<StickyContainerSignature> {}
 

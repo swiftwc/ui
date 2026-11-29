@@ -500,7 +500,7 @@
           "customElement": true,
           "name": "DetailPlaceholder",
           "tagName": "detail-placeholder",
-          "description": "",
+          "description": "A view that fills the detail screen of a navigation split view until the user picks something.",
           "superclass": {
             "name": "HTMLElement"
           },
@@ -781,7 +781,7 @@
           "customElement": true,
           "name": "HDivider",
           "tagName": "h-divider",
-          "description": "",
+          "description": "A thin line that separates content stacked one on top of the other.",
           "superclass": {
             "name": "HTMLElement"
           }
@@ -1188,7 +1188,7 @@
           "customElement": true,
           "name": "NavigationLargeTitle",
           "tagName": "navigation-large-title",
-          "description": "",
+          "description": "A view that renders a large title. Use it with the scroll view's navigation-inline-title attribute, which takes over once this one scrolls off screen.",
           "superclass": {
             "name": "HTMLElement"
           },
@@ -1912,10 +1912,16 @@
           "customElement": true,
           "name": "StickyContainer",
           "tagName": "sticky-container",
-          "description": "",
+          "description": "A container view that stays pinned to the top while its screen scrolls. It gets a stuck attribute while pinned.",
           "superclass": {
             "name": "HTMLElement"
-          }
+          },
+          "slots": [
+            {
+              "name": "",
+              "description": "The default slot"
+            }
+          ]
         }
       ],
       "exports": [
@@ -2348,10 +2354,16 @@
           "customElement": true,
           "name": "TextView",
           "tagName": "text-view",
-          "description": "",
+          "description": "A view that displays read-only text. Add prose for long-form content like articles, with spaced paragraphs and headings.",
           "superclass": {
             "name": "HTMLElement"
-          }
+          },
+          "slots": [
+            {
+              "name": "",
+              "description": "The default slot"
+            }
+          ]
         }
       ],
       "exports": [
@@ -2668,7 +2680,7 @@
           "customElement": true,
           "name": "VDivider",
           "tagName": "v-divider",
-          "description": "",
+          "description": "A thin line that separates content placed side by side.",
           "superclass": {
             "name": "HTMLElement"
           }

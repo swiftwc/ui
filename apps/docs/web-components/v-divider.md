@@ -2,7 +2,7 @@
 
 # VDivider
 
-######
+###### A thin line that separates content placed side by side.
 
 ```ts
 interface VDividerSignature {}

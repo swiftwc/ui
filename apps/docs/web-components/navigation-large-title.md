@@ -2,7 +2,7 @@
 
 # NavigationLargeTitle
 
-######
+###### A view that renders a large title. Use it with the scroll view's navigation-inline-title attribute, which takes over once this one scrolls off screen.
 
 ```ts
 interface NavigationLargeTitleSignature {

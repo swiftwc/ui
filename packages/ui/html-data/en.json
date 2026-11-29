@@ -114,7 +114,7 @@
           "name": "dark"
         }
       ],
-      "description": "undefined\n\n```ts\ninterface ColorSchemeSignature {\n  Attributes: {\n    dark?: string\n  }\n}\n\nclass ColorScheme extends HTMLElement<ColorSchemeSignature> {}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'color-scheme': ColorScheme // <color-scheme></color-scheme>\n  }\n}\n\n```\n"
+      "description": "```ts\ninterface ColorSchemeSignature {\n  Attributes: {\n    dark?: string\n  }\n}\n\nclass ColorScheme extends HTMLElement<ColorSchemeSignature> {}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'color-scheme': ColorScheme // <color-scheme></color-scheme>\n  }\n}\n\n```\n"
     },
     {
       "name": "confirmation-dialog",
@@ -223,7 +223,7 @@
           "url": "https://swiftwc.github.io/ui/web-components/detail-placeholder"
         }
       ],
-      "description": "undefined\n\n```ts\ninterface DetailPlaceholderSignature {\n  Slots: {\n    default: HTMLElement[] // The default slot\n  }\n}\n\nclass DetailPlaceholder extends HTMLElement<DetailPlaceholderSignature> {}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'detail-placeholder': DetailPlaceholder // <detail-placeholder></detail-placeholder>\n  }\n}\n\n```\n"
+      "description": "A view that fills the detail screen of a navigation split view until the user picks something.\n---\n\n```ts\ninterface DetailPlaceholderSignature {\n  Slots: {\n    default: HTMLElement[] // The default slot\n  }\n}\n\nclass DetailPlaceholder extends HTMLElement<DetailPlaceholderSignature> {}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'detail-placeholder': DetailPlaceholder // <detail-placeholder></detail-placeholder>\n  }\n}\n\n```\n"
     },
     {
       "name": "disclosure-group",
@@ -338,7 +338,13 @@
     },
     {
       "name": "h-divider",
-      "description": "undefined\n\n```ts\ninterface HDividerSignature {}\n\nclass HDivider extends HTMLElement<HDividerSignature> {}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'h-divider': HDivider // <h-divider></h-divider>\n  }\n}\n\n```\n"
+      "references": [
+        {
+          "name": "Documentation",
+          "url": "https://swiftwc.github.io/ui/web-components/h-divider"
+        }
+      ],
+      "description": "A thin line that separates content stacked one on top of the other.\n---\n\n```ts\ninterface HDividerSignature {}\n\nclass HDivider extends HTMLElement<HDividerSignature> {}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'h-divider': HDivider // <h-divider></h-divider>\n  }\n}\n\n```\n"
     },
     {
       "name": "h-flex-stack",
@@ -551,7 +557,7 @@
           "description": "Value Type: boolean"
         }
       ],
-      "description": "undefined\n\n```ts\ninterface NavigationLargeTitleSignature {\n  Attributes: {\n    padding?: boolean\n    'navigation-bar-auto-hide'?: boolean\n  }\n\n  Slots: {\n    default: HTMLElement[] // The default slot\n  }\n}\n\nclass NavigationLargeTitle extends HTMLElement<NavigationLargeTitleSignature> {}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'navigation-large-title': NavigationLargeTitle // <navigation-large-title></navigation-large-title>\n  }\n}\n\n```\n"
+      "description": "A view that renders a large title. Use it with the scroll view's navigation-inline-title attribute, which takes over once this one scrolls off screen.\n---\n\n```ts\ninterface NavigationLargeTitleSignature {\n  Attributes: {\n    padding?: boolean\n    'navigation-bar-auto-hide'?: boolean\n  }\n\n  Slots: {\n    default: HTMLElement[] // The default slot\n  }\n}\n\nclass NavigationLargeTitle extends HTMLElement<NavigationLargeTitleSignature> {}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'navigation-large-title': NavigationLargeTitle // <navigation-large-title></navigation-large-title>\n  }\n}\n\n```\n"
     },
     {
       "name": "navigation-split-view",
@@ -676,7 +682,7 @@
     },
     {
       "name": "plain-button",
-      "description": "undefined\n\n```ts\ninterface PlainButtonSignature {}\n\nclass PlainButton extends HTMLButtonElement<PlainButtonSignature> {}\n\ndeclare global {\n  interface HTMLButtonElement {\n    is: 'plain-button' // <button is=\"plain-button\"></button>\n  }\n}\n\n```\n"
+      "description": "```ts\ninterface PlainButtonSignature {}\n\nclass PlainButton extends HTMLButtonElement<PlainButtonSignature> {}\n\ndeclare global {\n  interface HTMLButtonElement {\n    is: 'plain-button' // <button is=\"plain-button\"></button>\n  }\n}\n\n```\n"
     },
     {
       "name": "progress-view",
@@ -739,7 +745,7 @@
     },
     {
       "name": "search-view",
-      "description": "undefined\n\n```ts\ninterface SearchViewSignature {}\n\nclass SearchView extends HTMLInputElement<SearchViewSignature> {}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'search-view': SearchView // <search-view></search-view>\n  }\n}\n\n```\n"
+      "description": "```ts\ninterface SearchViewSignature {}\n\nclass SearchView extends HTMLInputElement<SearchViewSignature> {}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'search-view': SearchView // <search-view></search-view>\n  }\n}\n\n```\n"
     },
     {
       "name": "section-view",
@@ -791,7 +797,13 @@
     },
     {
       "name": "sticky-container",
-      "description": "undefined\n\n```ts\ninterface StickyContainerSignature {}\n\nclass StickyContainer extends HTMLElement<StickyContainerSignature> {}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'sticky-container': StickyContainer // <sticky-container></sticky-container>\n  }\n}\n\n```\n"
+      "references": [
+        {
+          "name": "Documentation",
+          "url": "https://swiftwc.github.io/ui/web-components/sticky-container"
+        }
+      ],
+      "description": "A container view that stays pinned to the top while its screen scrolls. It gets a stuck attribute while pinned.\n---\n\n```ts\ninterface StickyContainerSignature {\n  Slots: {\n    default: HTMLElement[] // The default slot\n  }\n}\n\nclass StickyContainer extends HTMLElement<StickyContainerSignature> {}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'sticky-container': StickyContainer // <sticky-container></sticky-container>\n  }\n}\n\n```\n"
     },
     {
       "name": "tab-bar",
@@ -932,7 +944,13 @@
     },
     {
       "name": "text-view",
-      "description": "undefined\n\n```ts\ninterface TextViewSignature {}\n\nclass TextView extends HTMLElement<TextViewSignature> {}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'text-view': TextView // <text-view></text-view>\n  }\n}\n\n```\n"
+      "references": [
+        {
+          "name": "Documentation",
+          "url": "https://swiftwc.github.io/ui/web-components/text-view"
+        }
+      ],
+      "description": "A view that displays read-only text. Add prose for long-form content like articles, with spaced paragraphs and headings.\n---\n\n```ts\ninterface TextViewSignature {\n  Slots: {\n    default: HTMLElement[] // The default slot\n  }\n}\n\nclass TextView extends HTMLElement<TextViewSignature> {}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'text-view': TextView // <text-view></text-view>\n  }\n}\n\n```\n"
     },
     {
       "name": "toggle-view",
@@ -1016,7 +1034,13 @@
     },
     {
       "name": "v-divider",
-      "description": "undefined\n\n```ts\ninterface VDividerSignature {}\n\nclass VDivider extends HTMLElement<VDividerSignature> {}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'v-divider': VDivider // <v-divider></v-divider>\n  }\n}\n\n```\n"
+      "references": [
+        {
+          "name": "Documentation",
+          "url": "https://swiftwc.github.io/ui/web-components/v-divider"
+        }
+      ],
+      "description": "A thin line that separates content placed side by side.\n---\n\n```ts\ninterface VDividerSignature {}\n\nclass VDivider extends HTMLElement<VDividerSignature> {}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'v-divider': VDivider // <v-divider></v-divider>\n  }\n}\n\n```\n"
     },
     {
       "name": "v-flex-stack",

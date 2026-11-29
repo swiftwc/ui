@@ -3,7 +3,7 @@ import type { BeforetabswapEvent, PageShowHideDetail } from '../events/index.ts'
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { ResizeObserverSingleton } from '../internal/class/resize-observer-singleton.ts'
 import { shadowRoot, template } from '../internal/decorators/index.ts'
-import { $, debug, frame, matchMedia, onoff, slowHideShow } from '../internal/utils/index.ts'
+import { $, debug, fadeShowHide, nextFrame, onoff, safeMatchMedia } from '../internal/utils/index.ts'
 import { queryMorph } from '../morphdom/index.ts'
 import { html } from '../tpl/index.ts'
 import { type TabView } from './tab-view.ts'
@@ -90,7 +90,7 @@ export class ScrollView extends HTMLElement {
 
     observers.unobserve(this)
 
-    frame().then(() => lifecycleObserver.dispatchEvent(new CustomEvent<PageShowHideDetail>('pagehide', { detail: { page: this }, bubbles: true, composed: true })))
+    nextFrame().then(() => lifecycleObserver.dispatchEvent(new CustomEvent<PageShowHideDetail>('pagehide', { detail: { page: this }, bubbles: true, composed: true })))
   }
 
   connectedCallback() {
@@ -109,7 +109,7 @@ export class ScrollView extends HTMLElement {
       ).on()
     )
 
-    frame().then(() => lifecycleObserver.dispatchEvent(new CustomEvent<PageShowHideDetail>('pageshow', { detail: { page: this }, bubbles: true, composed: true })))
+    nextFrame().then(() => lifecycleObserver.dispatchEvent(new CustomEvent<PageShowHideDetail>('pageshow', { detail: { page: this }, bubbles: true, composed: true })))
 
     observers.observe(this, this.#handleMeasure)
   }
@@ -123,7 +123,7 @@ export class ScrollView extends HTMLElement {
 
     const title = this.#shadowRoot.querySelector<HTMLSlotElement>(`slot[name="top-bar-principal"]`)?.assignedElements({ flatten: true })?.at(0) as HTMLElement | undefined
 
-    slowHideShow('largeinline' === `${comp}` ? 'show' : 'hide', title)
+    fadeShowHide('largeinline' === `${comp}` ? 'show' : 'hide', title)
   }
 
   #handleScroll: EventListener = ({ target, type }: Event) => {
@@ -177,7 +177,7 @@ export class ScrollView extends HTMLElement {
 
     this.scrollTo({
       top,
-      behavior: matchMedia('(prefers-reduced-motion: no-preference)').matches ? 'smooth' : 'instant', // optional: smooth scroll
+      behavior: safeMatchMedia('(prefers-reduced-motion: no-preference)').matches ? 'smooth' : 'instant', // optional: smooth scroll
     })
   }
 

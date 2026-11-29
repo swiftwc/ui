@@ -1,4 +1,4 @@
-import frame from './frame.ts'
+import nextFrame from './next-frame.ts'
 
 export default function (to: 'show' | 'hide', el?: HTMLElement) {
   const transcleanup = ({ propertyName }: TransitionEvent) => {
@@ -14,7 +14,7 @@ export default function (to: 'show' | 'hide', el?: HTMLElement) {
 
   el?.setAttribute('slow', '')
 
-  frame(el).then(() => {
+  nextFrame(el).then(() => {
     el?.setAttribute('slow', to)
   })
 }

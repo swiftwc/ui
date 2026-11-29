@@ -1,7 +1,7 @@
 import { lifecycleObserver } from '../../buses/index.ts'
 import type { TabBeforeDetail, TabDetail } from '../../events/index.ts'
 import { CleanupRegistry } from '../../internal/class/cleanup-registry.ts'
-import { debug, frame, onoff } from '../utils/index.ts'
+import { debug, nextFrame, onoff } from '../utils/index.ts'
 
 export class NavigationView extends HTMLElement {
   static get observedAttributes() {
@@ -41,7 +41,7 @@ export class NavigationView extends HTMLElement {
 
         debug(`${NavigationView.name} 💡 ${eventType}`)
 
-        frame(this).then(() => target.dispatchEvent(new CustomEvent<TabDetail>(eventType, { detail: { tag: this.id }, bubbles: true, composed: true })))
+        nextFrame(this).then(() => target.dispatchEvent(new CustomEvent<TabDetail>(eventType, { detail: { tag: this.id }, bubbles: true, composed: true })))
 
         break
     }
@@ -55,7 +55,7 @@ export class NavigationView extends HTMLElement {
     // trigger hide on NEXT tick
     if (!this.closest('tab-view')) return
 
-    frame().then(() => lifecycleObserver.dispatchEvent(new CustomEvent<TabDetail>('tabhide', { detail: { tag: this.id }, bubbles: true, composed: true })))
+    nextFrame().then(() => lifecycleObserver.dispatchEvent(new CustomEvent<TabDetail>('tabhide', { detail: { tag: this.id }, bubbles: true, composed: true })))
   }
 
   connectedCallback() {
@@ -67,7 +67,7 @@ export class NavigationView extends HTMLElement {
     // trigger show on NEXT tick
     if (this.hasAttribute('hidden')) return // skip if already rendered by attr-change during upgrade!
 
-    frame(this).then(() => lifecycleObserver.dispatchEvent(new CustomEvent<TabDetail>('tabshow', { detail: { tag: this.id }, bubbles: true, composed: true })))
+    nextFrame(this).then(() => lifecycleObserver.dispatchEvent(new CustomEvent<TabDetail>('tabshow', { detail: { tag: this.id }, bubbles: true, composed: true })))
   }
 
   #handleBeforeTabRevealOrSwap = ({ type, detail }: CustomEvent<TabBeforeDetail>) => {

@@ -1,8 +1,8 @@
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
-import { cssTime, debug, onoff, timeout } from '../internal/utils/index.ts'
+import { cssTimeToMs, debug, onoff, restartableTimeout } from '../internal/utils/index.ts'
 import { DetailsBase } from '../namespace-browser/base.ts'
 
-const toggleTimers = new WeakMap<HTMLDetailsElement, ReturnType<typeof timeout>>()
+const toggleTimers = new WeakMap<HTMLDetailsElement, ReturnType<typeof restartableTimeout>>()
 
 /**
  * @summary A view that shows or hides another view when the user opens or closes it.
@@ -64,14 +64,14 @@ export class DisclosureGroup extends DetailsBase {
     if (newValue !== details.dataset.state) details.dataset.state = newValue
 
     toggleTimers
-      .getOrInsertComputed(details, () => timeout())
+      .getOrInsertComputed(details, () => restartableTimeout())
       .next(
         () => {
           details.dataset.state = details.open ? 'open' : 'closed'
 
           details?.dispatchEvent(new CustomEvent(`is-${details.open ? 'expanded' : 'collapsed'}`, { bubbles: true, composed: true }))
         },
-        cssTime(`${details.computedStyleMap().get('--disclosure-group-animation-duration')}`)
+        cssTimeToMs(`${details.computedStyleMap().get('--disclosure-group-animation-duration')}`)
       )
   }
 }

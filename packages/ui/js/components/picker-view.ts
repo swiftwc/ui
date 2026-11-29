@@ -7,7 +7,7 @@ import { MutationObserverSet } from '../internal/class/mutation-observer-set.ts'
 import { NavigationPath } from '../internal/class/navigation-path.ts'
 import { internals, shadowRoot, templateBy } from '../internal/decorators/index.ts'
 import { queryInsertPosition, startViewTransition } from '../internal/privateNamespace.ts'
-import { $, ancestors, debug, onoff, setStyle } from '../internal/utils/index.ts'
+import { $, closestAll, debug, onoff, setStyle } from '../internal/utils/index.ts'
 import { queryMorph } from '../morphdom/index.ts'
 import { html, render } from '../tpl/index.ts'
 import type { LabelView } from './label-view.ts'
@@ -297,7 +297,7 @@ export class PickerView extends FormAssociatedBase {
     const groupMap = Dictionary.index(fresh)
 
     for (const el of this.#spawn.querySelectorAll<HTMLElement>('content-view')) {
-      const depth = ancestors('content-view,[is=sheet-view]', el).indexOf(this.#spawn)
+      const depth = closestAll('content-view,[is=sheet-view]', el).indexOf(this.#spawn)
       if (0 >= depth) continue
 
       const groupId = el.dataset.groupId

@@ -1,7 +1,7 @@
 import { confirmationDialog } from '../buses/index.ts'
 import { type ConfirmationReturnDetail } from '../events/index.ts'
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
-import { debug, isInside, matchMedia, onoff, touchGlassListeners } from '../internal/utils/index.ts'
+import { debug, isPointInRect, onoff, safeMatchMedia, touchGlassListeners } from '../internal/utils/index.ts'
 import { DialogBase } from '../namespace-browser/base.ts'
 
 /**
@@ -99,13 +99,13 @@ export class ConfirmationDialog extends DialogBase {
 
     if (!(target instanceof HTMLElement)) return
 
-    if (target.matches('dialog') && !isInside(evt.clientX, evt.clientY, dialog.getBoundingClientRect())) return dialog.requestClose() // click outside
+    if (target.matches('dialog') && !isPointInRect(evt.clientX, evt.clientY, dialog.getBoundingClientRect())) return dialog.requestClose() // click outside
 
     const button = target.closest<HTMLButtonElement>('button')
     if (!button) return
 
     button.scrollIntoView({
-      behavior: matchMedia('(prefers-reduced-motion: no-preference)').matches ? 'smooth' : 'instant',
+      behavior: safeMatchMedia('(prefers-reduced-motion: no-preference)').matches ? 'smooth' : 'instant',
       block: 'nearest',
       inline: 'nearest',
     })

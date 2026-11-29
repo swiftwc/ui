@@ -1,7 +1,7 @@
-import timeout from './timeout.ts'
+import restartableTimeout from './restartable-timeout.ts'
 
 export default function <F extends (...args: any[]) => any>(fn: F, delay = 300, immediate = false): (...args: Parameters<F>) => void {
-  const { next, pending } = timeout()
+  const { next, pending } = restartableTimeout()
 
   return function (this: ThisParameterType<F>, ...args: Parameters<F>) {
     const callNow = immediate && !pending()

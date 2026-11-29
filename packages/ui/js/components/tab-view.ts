@@ -2,7 +2,7 @@ import type { PagerevealEvent, TabBeforeDetail, TabViewAdaptableTabBarPlacementC
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { CSSStyleObserver } from '../internal/class/css-style-observer.ts'
 import { NavigationPath } from '../internal/class/navigation-path.ts'
-import { cssTime, debounce, debug, frame, onoff, setStyle, siblings, timeout } from '../internal/utils/index.ts'
+import { cssTimeToMs, debounce, debug, nextFrame, onoff, restartableTimeout, setStyle, siblings } from '../internal/utils/index.ts'
 import { Snapshot } from '../snapshot/index.ts'
 import { type NavigationSplitView } from './navigation-split-view.ts'
 import { type NavigationStack } from './navigation-stack.ts'
@@ -28,7 +28,7 @@ export class TabView extends HTMLElement {
 
   #cssStyleObserver?: CSSStyleObserver
 
-  #afterTabRevealDelay = timeout()
+  #afterTabRevealDelay = restartableTimeout()
 
   #cachedAdaptableTabBarPlacement?: TabBarPlacement = 'bottom-bar'
 
@@ -109,7 +109,11 @@ export class TabView extends HTMLElement {
     if ('sidebar' !== style.getPropertyValue('--list-style')) return
 
     this.#addAnimations(
-      new CustomEvent<TabBeforeDetail>('beforetabreveal', { detail: { tag: '', ms: cssTime(`${this.computedStyleMap().get(`--tabbar-after-tabreveal-duration`)}`) }, bubbles: true, composed: true })
+      new CustomEvent<TabBeforeDetail>('beforetabreveal', {
+        detail: { tag: '', ms: cssTimeToMs(`${this.computedStyleMap().get(`--tabbar-after-tabreveal-duration`)}`) },
+        bubbles: true,
+        composed: true,
+      })
     )
   }
 
@@ -193,7 +197,7 @@ export class TabView extends HTMLElement {
     //
     const selectors = [':not(:is(:scope>{{tag}}))', ':is(:scope>{{tag}})'] // first nested ones, then root ones
 
-    const ms = cssTime(`${this.computedStyleMap().get(`--tabbar-after-tabreveal-duration`)}`)
+    const ms = cssTimeToMs(`${this.computedStyleMap().get(`--tabbar-after-tabreveal-duration`)}`)
 
     for (const selector of selectors)
       for (const ns of this.querySelectorAll<HTMLElement>(
@@ -241,7 +245,7 @@ export class TabView extends HTMLElement {
   }
 
   #syncBodyFace = async () => {
-    if (!(await frame(this))) return
+    if (!(await nextFrame(this))) return
 
     const tab = this.selectedTab.at(-1), //event.detail.selection.at(-1), //document.querySelector(`#${}`),
       path = new NavigationPath(tab),

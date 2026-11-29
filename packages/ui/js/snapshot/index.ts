@@ -1,4 +1,4 @@
-import { debug, matchMedia, onoff } from '../internal/utils/index.ts'
+import { debug, onoff, safeMatchMedia } from '../internal/utils/index.ts'
 
 const loaded = 'complete' === document.readyState ? Promise.resolve() : new Promise<void>((r) => self.addEventListener('load', () => r(), { once: true }))
 
@@ -52,7 +52,7 @@ export class Snapshot {
 
     this.#listeners = new Set()
 
-    const mediaQueryList = matchMedia(`(pointer: fine) and (min-width: ${this.#config!['ipad-sheet-view-inline-size']}) and (min-height: ${this.#config!['ipad-sheet-view-height']})`)
+    const mediaQueryList = safeMatchMedia(`(pointer: fine) and (min-width: ${this.#config!['ipad-sheet-view-inline-size']}) and (min-height: ${this.#config!['ipad-sheet-view-height']})`)
 
     this.#breakpoints = new Map([['fine_dialog_sheet', mediaQueryList.matches]])
 

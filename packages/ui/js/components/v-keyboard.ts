@@ -1,5 +1,5 @@
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
-import { debug, frame, onoff, setStyle, sleep } from '../internal/utils/index.ts'
+import { debug, nextFrame, onoff, setStyle, sleep } from '../internal/utils/index.ts'
 import { Snapshot } from '../snapshot/index.ts'
 import { type ScrollView } from './scroll-view.ts'
 
@@ -103,7 +103,7 @@ export class VKeyboard extends HTMLElement {
   #handleWindowOrientationchange = async () => {
     debug(`${VKeyboard.name} ⚡️ orientationchange`)
 
-    if (!(await frame(this))) return
+    if (!(await nextFrame(this))) return
 
     this.#ifKeyboardScrollIntoActiveElement()
   }

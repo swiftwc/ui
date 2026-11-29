@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import frame from './frame.ts'
+import nextFrame from './next-frame.ts'
 
 beforeEach(() => document.body.replaceChildren())
 
-describe('frame', () => {
+describe('nextFrame', () => {
   beforeEach(() => {
     let id = 0
     vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => {
@@ -17,7 +17,7 @@ describe('frame', () => {
   })
 
   it('resolves with a timestamp when no element is provided', async () => {
-    const t = await frame()
+    const t = await nextFrame()
     expect(typeof t).toBe('number')
     expect(t).toBeGreaterThan(0)
   })
@@ -25,7 +25,7 @@ describe('frame', () => {
   it('resolves with a timestamp when element is connected', async () => {
     const el = document.createElement('div')
     document.body.appendChild(el)
-    const t = await frame(el)
+    const t = await nextFrame(el)
     expect(typeof t).toBe('number')
     expect(t).toBeGreaterThan(0)
     el.remove()
@@ -33,20 +33,20 @@ describe('frame', () => {
 
   it('resolves with undefined when element is disconnected', async () => {
     const el = document.createElement('div') // not appended
-    const t = await frame(el)
+    const t = await nextFrame(el)
     expect(t).toBeUndefined()
   })
 
   it('is falsy when disconnected — early return pattern works', async () => {
     const el = document.createElement('div')
-    const t = await frame(el)
+    const t = await nextFrame(el)
     expect(t).toBeFalsy()
   })
 
   it('is truthy when connected — early return pattern works', async () => {
     const el = document.createElement('div')
     document.body.appendChild(el)
-    const t = await frame(el)
+    const t = await nextFrame(el)
     expect(t).toBeTruthy()
     el.remove()
   })
@@ -54,7 +54,7 @@ describe('frame', () => {
   it('.then callback does not fire when disconnected', async () => {
     const el = document.createElement('div')
     const cb = vi.fn()
-    await frame(el).then((t) => {
+    await nextFrame(el).then((t) => {
       if (t) cb()
     })
     expect(cb).not.toHaveBeenCalled()
@@ -64,7 +64,7 @@ describe('frame', () => {
     const el = document.createElement('div')
     document.body.appendChild(el)
     const cb = vi.fn()
-    await frame(el).then((t) => {
+    await nextFrame(el).then((t) => {
       if (t) cb()
     })
     expect(cb).toHaveBeenCalledOnce()
@@ -74,7 +74,7 @@ describe('frame', () => {
   it('always calls rAF exactly once', async () => {
     const spy = vi.spyOn(self, 'requestAnimationFrame')
     const el = document.createElement('div')
-    await frame(el)
+    await nextFrame(el)
     expect(spy).toHaveBeenCalledOnce()
     spy.mockRestore()
   })

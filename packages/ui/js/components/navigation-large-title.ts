@@ -1,6 +1,6 @@
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { CSSStyleObserver } from '../internal/class/css-style-observer.ts'
-import { addIfMissing, debug, frame, onoff, slowHideShow, timeout } from '../internal/utils/index.ts'
+import { addIfMissing, debug, fadeShowHide, nextFrame, onoff, restartableTimeout } from '../internal/utils/index.ts'
 import { Snapshot } from '../snapshot/index.ts'
 import { type ScrollView } from './scroll-view.ts'
 
@@ -90,7 +90,7 @@ export class NavigationLargeTitle extends HTMLElement {
   #styleObserver?: CSSStyleObserver
   #scrollObserver?: IntersectionObserver
 
-  #scrollSafetyTimer = timeout()
+  #scrollSafetyTimer = restartableTimeout()
 
   #rootMarginTop = '0px'
 
@@ -117,7 +117,7 @@ export class NavigationLargeTitle extends HTMLElement {
 
     if (!root?.hasAttribute('navigation-bar-title-display-mode')) root?.setAttribute('navigation-bar-title-display-mode', 'large')
 
-    frame(this).then(() => {
+    nextFrame(this).then(() => {
       // if (!r) return // NOTE: Required or BREAKS transitions  // self.requestAnimationFrame(() => {
 
       this.#styleObserver = new CSSStyleObserver()
@@ -211,7 +211,7 @@ export class NavigationLargeTitle extends HTMLElement {
 
     root?.setAttribute('navigation-bar-title-display-mode', value)
 
-    if (this.hasAttribute('navigation-bar-auto-hide')) slowHideShow(isIntersecting ? 'show' : 'hide', this)
+    if (this.hasAttribute('navigation-bar-auto-hide')) fadeShowHide(isIntersecting ? 'show' : 'hide', this)
   }
 }
 

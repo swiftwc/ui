@@ -4,36 +4,25 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import * as prettier from 'prettier'
 
-await rm(resolve(import.meta.dirname, `../generated`), { recursive: true, force: true })
-await mkdir(resolve(import.meta.dirname, `../generated`), { recursive: true })
+for (const dir of ['../generated', '../web-components']) {
+  await rm(resolve(import.meta.dirname, dir), { recursive: true, force: true })
+  await mkdir(resolve(import.meta.dirname, dir), { recursive: true })
+}
 
-await rm(resolve(import.meta.dirname, `../web-components`), { recursive: true, force: true })
-await mkdir(resolve(import.meta.dirname, `../web-components`), { recursive: true })
-
-for await (const [i, mod] of data.modules.entries()) {
-  for await (const dec of mod.declarations) {
-    let reflections = ''
-
-    const desc = webData.tags.find((item) => item?.name === dec.tagName)?.description ?? '',
-      topicsMd = -1 < desc.indexOf('### **Examples:**') ? desc.slice(desc.indexOf('### **Examples:**')).replaceAll('### **Examples:**', '## Topics') : ''
-
-    // const attrs = webData.tags.find((item) => item?.name === dec.tagName)?.attributes
-
-    // try {
-    //   reflections = `\n## Parameters\n\n${await readFile(resolve(import.meta.dirname, `../reflections/${dec.tagName}.md`), "utf8")}\n`;
-    // } catch {
-    //   //
-    // }
+for (const [i, mod] of data.modules.entries()) {
+  for (const dec of mod.declarations) {
+    const desc = webData.tags.find((item) => item.name === dec.tagName)?.description ?? '',
+      examplesAt = desc.indexOf('### **Examples:**'),
+      topicsMd = -1 < examplesAt ? desc.slice(examplesAt).replaceAll('### **Examples:**', '## Topics') : '',
+      declaration = desc.match(/```ts([\s\S]*?)```/)?.[1]
 
     let partial = ''
 
     try {
       partial = `\n${await readFile(resolve(import.meta.dirname, `../partials/${dec.tagName}.md`), 'utf8')}\n`
     } catch {
-      //
+      // no partial for this component
     }
-
-    const declaration = webData.tags.find((item) => item?.name === dec.tagName)?.description?.match(/```ts([\s\S]*?)```/)?.[1]
 
     await writeFile(
       resolve(import.meta.dirname, `../web-components/${dec.tagName}.md`),
@@ -48,18 +37,14 @@ ${declaration}
 \`\`\`
 
 <!-- #endregion pre -->\n${partial}\n<!-- #region post -->
-${reflections}
+
 ${topicsMd}
 
 <!-- #endregion post -->`
     )
   }
 }
-// ## Relationships
-// ### Conforms To
-// \`${dec.superclass.name}\`
-
-// create barrel file from all the files
+// index page linking every component
 await writeFile(
   resolve(import.meta.dirname, `../web-components/index.md`),
   `---
@@ -72,13 +57,13 @@ outline: false
 
 <div class="@container"><div class="grid gap-x-6 gap-y-3 grid-cols-2 @2xl:grid-cols-3 *:m-0!">
 
-${(await Promise.all(data.modules.map((item, index) => `#### [${item.declarations[0].name}](/web-components/${item.declarations[0].tagName}.md) {#no-anchor${index}}`))).join(`\n\n`)}
+${data.modules.map((item, index) => `#### [${item.declarations[0].name}](/web-components/${item.declarations[0].tagName}.md) {#no-anchor${index}}`).join(`\n\n`)}
 
 </div></div>
 `
 )
 
-// create barrel file from all the files
+// one TypeScript enum per value set (Font, Spacing, …), shown collapsed with a "Show more" toggle
 await writeFile(
   resolve(import.meta.dirname, `../generated/html-data-value-sets.md`),
   `<!-- !! AUTO GENERATED DON’T TOUCH !! -->

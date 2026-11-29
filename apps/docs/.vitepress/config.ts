@@ -13,6 +13,7 @@ import { defineConfig } from 'vitepress'
 import { groupIconMdPlugin, groupIconVitePlugin } from 'vitepress-plugin-group-icons'
 import { tabsMarkdownPlugin } from 'vitepress-plugin-tabs'
 import data from '../../../packages/ui/custom-elements/en.json' with { type: 'json' }
+import webData from '../../../packages/ui/html-data/en.json' with { type: 'json' }
 import pkg from '../../../packages/ui/package.json' with { type: 'json' }
 
 interface SidebarItem {
@@ -37,12 +38,10 @@ const defaultSidebar: SidebarGroup[] = [
   },
   {
     text: 'Web Components',
-    items: await Promise.all(
-      (await Promise.all(data.modules)).map(async (item) => ({
-        text: item.declarations[0].name ?? '',
-        link: `/web-components/${item.declarations[0].tagName}`,
-      }))
-    ),
+    items: data.modules.map((item) => ({
+      text: item.declarations[0].name ?? '',
+      link: `/web-components/${item.declarations[0].tagName}`,
+    })),
   },
   {
     text: 'Get Started',
@@ -64,53 +63,25 @@ const defaultSidebar: SidebarGroup[] = [
   },
 ]
 
-const installationsSidebar: SidebarGroup[] = structuredClone(defaultSidebar)
+/** The default sidebar, with sub-pages nested under one of the "Get Started" items */
+const sidebarWithSubpages = (itemText: string, subpages: SidebarItem[]): SidebarGroup[] =>
+  defaultSidebar.map((group) =>
+    'Get Started' !== group.text ? group : { ...group, items: group.items.map((item) => (itemText === item.text ? { ...item, items: subpages } : item)) }
+  )
 
-const getStartedGroup = installationsSidebar.find((g) => g.text === 'Get Started')
-if (!getStartedGroup) throw new Error("Sidebar: 'Get Started' group not found")
+const installationsSidebar = sidebarWithSubpages('Installation', [
+    { text: 'for Vite', link: '/installation/frameworks/vite' },
+    { text: 'for Angular', link: '/installation/frameworks/angular' },
+    { text: 'for EmberJS', link: '/installation/frameworks/emberjs' },
+  ]),
+  editorSetupSidebar = sidebarWithSubpages('Editor Setup', [
+    { text: 'for Typescript', link: '/installation/editor-setup/manual' },
+    { text: 'for EmberJS', link: '/installation/editor-setup/emberjs' },
+  ])
 
-const installationItem = getStartedGroup.items.find((i) => i.text === 'Installation')
-if (!installationItem) throw new Error("Sidebar: 'Installation' item not found in 'Get Started'")
-
-const installationsSidebar2: SidebarGroup[] = structuredClone(defaultSidebar)
-
-const getStartedGroup2 = installationsSidebar2.find((g) => g.text === 'Get Started')
-if (!getStartedGroup2) throw new Error("Sidebar: 'Get Started' group not found")
-
-const editorSetupItem = getStartedGroup2.items.find((i) => i.text === 'Editor Setup')
-if (!editorSetupItem) throw new Error("Sidebar: 'Editor Setup' item not found in 'Get Started'")
-//
-;(installationItem.items ??= []).push(
-  { text: 'for Vite', link: '/installation/frameworks/vite' },
-  { text: 'for Angular', link: '/installation/frameworks/angular' },
-  { text: 'for EmberJS', link: '/installation/frameworks/emberjs' }
-  // { text: "Manual", link: "/installation/frameworks/manual" },
-)
-//
-;(editorSetupItem.items ??= []).push(
-  { text: 'for Typescript', link: '/installation/editor-setup/manual' },
-  { text: 'for EmberJS', link: '/installation/editor-setup/emberjs' }
-)
-
-const links: Record<string, string> = {
-  Font: '/installation/html-data.json',
-  FrameInlineLength: '/installation/html-data.json',
-  Tint: '/installation/html-data.json',
-  Template: '/installation/html-data.json',
-  Spacing: '/installation/html-data.json',
-  InlineAlignment: '/installation/html-data.json',
-  BlockAlignment: '/installation/html-data.json',
-  BlockPlacement: '/installation/html-data.json',
-  InlinePlacement: '/installation/html-data.json',
-  Foreground: '/installation/html-data.json',
-  BackgroundStyle: '/installation/html-data.json',
-  ControlSize: '/installation/html-data.json',
-  PickerStyle: '/installation/html-data.json',
-  LabelStyle: '/installation/html-data.json',
-  ListStyle: '/installation/html-data.json',
-  FormStyle: '/installation/html-data.json',
-  TableStyle: '/installation/html-data.json',
-}
+// Type names in code blocks (Font, Spacing, …) link to the page that lists their values
+const valueSetNames = new Set(webData.valueSets.map(({ name }) => name)),
+  valueSetLink = '/installation/html-data.json'
 
 // Dev only: point the CDN URLs in public/ files at the local package build (packages/ui/generated).
 // public/ files bypass Vite's transforms, so resolve.alias can't reach them — rewrite them as they're served.
@@ -168,8 +139,8 @@ export default defineConfig({
         span(node) {
           const child = node.children[0]
           if (node.children.length !== 1 || child.type !== 'text') return
-          if (!Object.hasOwn(links, child.value.trim())) return
-          const href = links[child.value.trim()]
+          if (!valueSetNames.has(child.value.trim())) return
+          const href = valueSetLink
 
           const [, lead, word, trail] = child.value.match(/^(\s*)(.*?)(\s*)$/s)!
           node.children = [
@@ -290,7 +261,7 @@ export default defineConfig({
     sidebar: {
       '/changelog/': [{ text: '<-- Back', link: '/' }],
       '/installation/frameworks/': installationsSidebar,
-      '/installation/editor-setup/': installationsSidebar2,
+      '/installation/editor-setup/': editorSetupSidebar,
       '/': defaultSidebar,
     },
 

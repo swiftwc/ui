@@ -1,6 +1,6 @@
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { CSSStyleObserver } from '../internal/class/css-style-observer.ts'
-import { add, debug, frame, onoff, slowHideShow, timeout } from '../internal/utils/index.ts'
+import { addIfMissing, debug, frame, onoff, slowHideShow, timeout } from '../internal/utils/index.ts'
 import { Snapshot } from '../snapshot/index.ts'
 import { type ScrollView } from './scroll-view.ts'
 
@@ -185,7 +185,7 @@ export class NavigationLargeTitle extends HTMLElement {
   }
 
   #handleScroll: EventListener = (evt: Event) => {
-    if (add(observing, this)) this.#scrollObserver?.observe(this)
+    if (addIfMissing(observing, this)) this.#scrollObserver?.observe(this)
 
     this.#scrollSafetyTimer.next(() => this.#clearScrollState(), 2000) // reset watchdog every scroll event
   }

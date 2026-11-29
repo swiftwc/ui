@@ -1,5 +1,5 @@
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
-import { debug, onoff, touchGlass } from '../internal/utils/index.ts'
+import { debug, onoff, touchGlassListeners } from '../internal/utils/index.ts'
 import { DialogBase } from '../namespace-browser/base.ts'
 
 /**
@@ -24,7 +24,7 @@ export class SidebarView extends DialogBase {
     CleanupRegistry.register(
       el,
       onoff(
-        touchGlass(
+        touchGlassListeners(
           el,
           (t) => t,
           ({ target }: PointerEvent) => {

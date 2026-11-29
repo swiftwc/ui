@@ -1,5 +1,5 @@
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
-import { debug, frame, onoff, prop, sleep } from '../internal/utils/index.ts'
+import { debug, frame, onoff, setStyle, sleep } from '../internal/utils/index.ts'
 import { Snapshot } from '../snapshot/index.ts'
 import { type ScrollView } from './scroll-view.ts'
 
@@ -72,7 +72,7 @@ export class VKeyboard extends HTMLElement {
   }
 
   #syncRootFontSize() {
-    prop('--root-font-size', parseFloat(self.getComputedStyle(document.documentElement).fontSize).toFixed(5), document.documentElement)
+    setStyle('--root-font-size', parseFloat(self.getComputedStyle(document.documentElement).fontSize).toFixed(5), document.documentElement)
   }
 
   #handleDocumentTransitionrun = (evt: TransitionEvent) => {
@@ -93,9 +93,9 @@ export class VKeyboard extends HTMLElement {
       isOpen = 30 < diff,
       height = `${isOpen ? dvh : fullLvh}px`
 
-    prop('--100lvh', height, document.documentElement)
-    prop('--keyboard-inset-top', height, document.documentElement)
-    prop('--keyboard-inset-height', isOpen ? `${diff}px` : '0px', document.documentElement)
+    setStyle('--100lvh', height, document.documentElement)
+    setStyle('--keyboard-inset-top', height, document.documentElement)
+    setStyle('--keyboard-inset-height', isOpen ? `${diff}px` : '0px', document.documentElement)
 
     self.scrollTo(0, 0)
   }

@@ -1,6 +1,6 @@
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { shadowRoot, template } from '../internal/decorators/index.ts'
-import { $, debug, matchMedia, onoff, touchGlass } from '../internal/utils/index.ts'
+import { $, debug, matchMedia, onoff, touchGlassListeners } from '../internal/utils/index.ts'
 import { queryMorph } from '../morphdom/index.ts'
 import { html } from '../tpl/index.ts'
 
@@ -113,7 +113,7 @@ export class MenuView extends HTMLElement {
     CleanupRegistry.register(
       this,
       onoff(
-        touchGlass(
+        touchGlassListeners(
           this,
           (t) => t,
           ({ target }: PointerEvent) => {

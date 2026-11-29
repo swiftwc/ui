@@ -1,5 +1,5 @@
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
-import { debug, listActive, onoff } from '../internal/utils/index.ts'
+import { debug, onoff, pressedStateListeners } from '../internal/utils/index.ts'
 
 /**
  * @summary A container view that arranges rows of data in a single column, optionally letting the user select one or more of them.
@@ -27,7 +27,7 @@ export class ListView extends HTMLElement {
   connectedCallback() {
     debug(`${ListView.name} ⚡️ connect`)
 
-    CleanupRegistry.register(this, onoff(listActive(), this).on())
+    CleanupRegistry.register(this, onoff(pressedStateListeners(), this).on())
   }
 }
 

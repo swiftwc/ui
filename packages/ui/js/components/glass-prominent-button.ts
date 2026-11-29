@@ -1,5 +1,5 @@
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
-import { debug, ensurePlaceholder, onoff, touchGlass } from '../internal/utils/index.ts'
+import { debug, ensurePlaceholder, onoff, touchGlassListeners } from '../internal/utils/index.ts'
 import { ButtonBase } from '../namespace-browser/base.ts'
 import { Snapshot } from '../snapshot/index.ts'
 
@@ -41,7 +41,7 @@ export class GlassProminentButton extends ButtonBase {
     CleanupRegistry.register(
       el,
       onoff(
-        touchGlass(
+        touchGlassListeners(
           el,
           (t) => t,
           () => true

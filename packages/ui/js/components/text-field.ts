@@ -4,7 +4,7 @@ import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { FormAssociatedBase } from '../internal/class/form-associated-base.ts'
 import { MutationObserverSet } from '../internal/class/mutation-observer-set.ts'
 import { internals, shadowRoot, template } from '../internal/decorators/index.ts'
-import { $, compareBigDecimals, debug, onoff, set } from '../internal/utils/index.ts'
+import { $, compareBigDecimals, debug, onoff, setIfChanged } from '../internal/utils/index.ts'
 import { queryMorph } from '../morphdom/index.ts'
 import { html } from '../tpl/index.ts'
 
@@ -270,14 +270,14 @@ export class TextField extends FormAssociatedBase {
 
     const nv = this.#patternTest(v) ? v : ''
 
-    set(this.#input, 'value', nv)
+    setIfChanged(this.#input, 'value', nv)
 
     // this.text AND this.value have NOW been updated to new values
     // if user is NOT interacting replace new-text/input.value with the formatted version of the new-text/input.value!
     if (document.activeElement !== this && 0 < this.#input.value.length) {
       const finalText = this.value.replace(/[.,]/g, I18n.decimalSeparator)
 
-      set(this.#input, 'value', finalText)
+      setIfChanged(this.#input, 'value', finalText)
     }
   }
 
@@ -492,7 +492,7 @@ export class TextField extends FormAssociatedBase {
 
     const finalText = this.value.replace(/[.,]/g, I18n.decimalSeparator)
 
-    if (!set(input, 'value', finalText)) return
+    if (!setIfChanged(input, 'value', finalText)) return
 
     this.#sendValueToForm()
   }

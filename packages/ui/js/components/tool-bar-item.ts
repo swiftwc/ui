@@ -1,6 +1,6 @@
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { adaptiveSlot } from '../internal/decorators/index.ts'
-import { debug, ensurePlaceholder, onoff, touchGlass } from '../internal/utils/index.ts'
+import { debug, ensurePlaceholder, onoff, touchGlassListeners } from '../internal/utils/index.ts'
 import { Snapshot } from '../snapshot/index.ts'
 
 /**
@@ -65,7 +65,7 @@ export class ToolBarItem extends HTMLElement {
     CleanupRegistry.register(
       this,
       onoff(
-        touchGlass(
+        touchGlassListeners(
           this,
           (t) => t.closest('tool-bar-item-group') ?? t,
           ({ target }: Event) => {

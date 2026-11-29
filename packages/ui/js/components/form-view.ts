@@ -1,5 +1,5 @@
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
-import { debug, listActive, onoff } from '../internal/utils/index.ts'
+import { debug, onoff, pressedStateListeners } from '../internal/utils/index.ts'
 import { FormBase } from '../namespace-browser/base.ts'
 
 /**
@@ -33,7 +33,7 @@ export class FormView extends FormBase {
       el.noValidate = true
     }
 
-    CleanupRegistry.register(el, onoff(listActive(), el).on())
+    CleanupRegistry.register(el, onoff(pressedStateListeners(), el).on())
   }
 }
 

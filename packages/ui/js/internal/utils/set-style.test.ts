@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { default as prop } from './prop.ts'
+import { default as setStyle } from './set-style.ts'
 
 beforeEach(() => document.body.replaceChildren())
 
-describe('prop', () => {
+describe('setStyle', () => {
   let el: HTMLDivElement
 
   beforeEach(() => {
@@ -27,7 +27,7 @@ describe('prop', () => {
       if (pre) el.setAttribute('style', pre)
 
       // @ts-expect-error
-      prop(p, what!, el, imp)
+      setStyle(p, what!, el, imp)
 
       expect(el.getAttribute('style')).toBe(toBe)
     })

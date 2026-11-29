@@ -3,7 +3,7 @@ import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { FormAssociatedBase } from '../internal/class/form-associated-base.ts'
 import { MutationObserverSet } from '../internal/class/mutation-observer-set.ts'
 import { internals, shadowRoot, template } from '../internal/decorators/index.ts'
-import { $, debug, onoff, touchGlass } from '../internal/utils/index.ts'
+import { $, debug, onoff, touchGlassListeners } from '../internal/utils/index.ts'
 import { queryMorph } from '../morphdom/index.ts'
 import { html } from '../tpl/index.ts'
 
@@ -200,7 +200,7 @@ export class ToggleView extends FormAssociatedBase {
     CleanupRegistry.register(
       this,
       onoff(
-        touchGlass(
+        touchGlassListeners(
           this,
           (t) => t,
           ({ clientX, clientY }) => this.#measurePointerIsOverDot(clientX, clientY) ?? false

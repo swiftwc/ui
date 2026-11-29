@@ -2,7 +2,7 @@ import type { PagerevealEvent, TabBeforeDetail, TabViewAdaptableTabBarPlacementC
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { CSSStyleObserver } from '../internal/class/css-style-observer.ts'
 import { NavigationPath } from '../internal/class/navigation-path.ts'
-import { cssTime, debounce, debug, frame, onoff, prop, siblings, timeout } from '../internal/utils/index.ts'
+import { cssTime, debounce, debug, frame, onoff, setStyle, siblings, timeout } from '../internal/utils/index.ts'
 import { Snapshot } from '../snapshot/index.ts'
 import { type NavigationSplitView } from './navigation-split-view.ts'
 import { type NavigationStack } from './navigation-stack.ts'
@@ -253,7 +253,7 @@ export class TabView extends HTMLElement {
 
     if (!sv) return
 
-    prop('--face', sv.style.getPropertyValue('--face'), document.body)
+    setStyle('--face', sv.style.getPropertyValue('--face'), document.body)
   }
 }
 

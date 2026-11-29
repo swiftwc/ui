@@ -2,7 +2,7 @@ import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { CSSStyleObserver } from '../internal/class/css-style-observer.ts'
 import { MutationObserverSet } from '../internal/class/mutation-observer-set.ts'
 import { shadowRoot, template } from '../internal/decorators/index.ts'
-import { $, debug, listActive, onoff } from '../internal/utils/index.ts'
+import { $, debug, onoff, pressedStateListeners } from '../internal/utils/index.ts'
 import { queryMorph } from '../morphdom/index.ts'
 import { Snapshot } from '../snapshot/index.ts'
 import { html } from '../tpl/index.ts'
@@ -85,7 +85,7 @@ export class TableView extends HTMLElement {
   connectedCallback() {
     debug(`${TableView.name} ⚡️ connect`)
 
-    CleanupRegistry.register(this, onoff(listActive(), this).on())
+    CleanupRegistry.register(this, onoff(pressedStateListeners(), this).on())
 
     this.#observers.syncObservations(this.#shadowRoot.querySelector<HTMLSlotElement>('slot[name="column"]')?.assignedElements() ?? [])
     this.#renderColumns([])

@@ -7,7 +7,7 @@ import { MutationObserverSet } from '../internal/class/mutation-observer-set.ts'
 import { NavigationPath } from '../internal/class/navigation-path.ts'
 import { internals, shadowRoot, templateBy } from '../internal/decorators/index.ts'
 import { queryInsertPosition, startViewTransition } from '../internal/privateNamespace.ts'
-import { $, ancestors, debug, onoff, prop } from '../internal/utils/index.ts'
+import { $, ancestors, debug, onoff, setStyle } from '../internal/utils/index.ts'
 import { queryMorph } from '../morphdom/index.ts'
 import { html, render } from '../tpl/index.ts'
 import type { LabelView } from './label-view.ts'
@@ -68,7 +68,7 @@ const reflectSpawnedPage = (current?: HTMLElement, source?: HTMLElement) => {
   oldSv?.setAttribute('navigation-inline-title', newSv?.getAttribute('navigation-inline-title') ?? '')
 
   // replace search (if exists)
-  prop('--list--sticky-block-size', newList?.style.getPropertyValue('--list--sticky-block-size'), oldList)
+  setStyle('--list--sticky-block-size', newList?.style.getPropertyValue('--list--sticky-block-size'), oldList)
 
   // replace search (if exists)
   const oldSearch = oldSv?.querySelector<HTMLElement>('sticky-container'),

@@ -4,7 +4,7 @@ import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { FormAssociatedBase } from '../internal/class/form-associated-base.ts'
 import { MutationObserverSet } from '../internal/class/mutation-observer-set.ts'
 import { internals, shadowRoot, templateBy } from '../internal/decorators/index.ts'
-import { $, clamp, debug, onoff, set } from '../internal/utils/index.ts'
+import { $, clamp, debug, onoff, setIfChanged } from '../internal/utils/index.ts'
 import { queryMorph } from '../morphdom/index.ts'
 import { html } from '../tpl/index.ts'
 
@@ -408,7 +408,7 @@ export class DatePicker extends FormAssociatedBase {
 
     const finalText = `${clamp(this.value[input.name] ?? '0', DatePicker.#min(input), DatePicker.#max(input))}`.padStart(parseInt(input.getAttribute('maxlength') ?? '0'), '0')
 
-    if (!set(input, 'value', finalText)) return
+    if (!setIfChanged(input, 'value', finalText)) return
 
     this.#sendValueToForm()
   }

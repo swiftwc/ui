@@ -1,7 +1,7 @@
 import { alertDialog } from '../buses/index.ts'
 import type { AlertReturnDetail } from '../events/index.ts'
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
-import { debug, matchMedia, onoff, touchGlass } from '../internal/utils/index.ts'
+import { debug, matchMedia, onoff, touchGlassListeners } from '../internal/utils/index.ts'
 import { DialogBase } from '../namespace-browser/base.ts'
 
 /**
@@ -44,7 +44,7 @@ export class AlertDialog extends DialogBase {
     CleanupRegistry.register(
       el,
       onoff(
-        touchGlass(
+        touchGlassListeners(
           el,
           (t) => t,
           ({ target }: PointerEvent) => {

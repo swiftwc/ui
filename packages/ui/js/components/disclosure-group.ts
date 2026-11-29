@@ -50,7 +50,7 @@ export class DisclosureGroup extends DetailsBase {
     })
   }
 
-  static #handleToggle = async ({ type, currentTarget: details }: Event) => {
+  static #handleToggle = ({ type, currentTarget: details }: Event) => {
     debug(`${DisclosureGroup.name} ⚡️ ${type}`)
 
     if (!(details instanceof HTMLDetailsElement)) return

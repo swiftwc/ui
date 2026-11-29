@@ -38,7 +38,7 @@ export class SidebarView extends DialogBase {
   }
 
   // Autoclose on click outside.
-  static #handleClick = async ({ target, type }: Event) => {
+  static #handleClick = ({ target, type }: Event) => {
     debug(`${SidebarView.name} ⚡️ ${type}`)
 
     if (!(target instanceof HTMLElement)) return

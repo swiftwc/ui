@@ -323,7 +323,7 @@ export class ToggleView extends FormAssociatedBase {
     this.#settle()
   }
 
-  #handleWindowFocus = async () => {
+  #handleWindowFocus = () => {
     this.toggleAttribute('js-window-inactive', false)
   }
 

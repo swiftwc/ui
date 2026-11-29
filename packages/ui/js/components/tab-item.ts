@@ -41,13 +41,13 @@ export class TabItem extends ButtonBase {
     self.customElements.whenDefined('tab-view').then(() => {
       if (!btn.isConnected) return
 
-      if (tv?.selectedTab?.map(({ id }) => id)?.includes(btn.value)) void this.#handleTabRevealOrSwap(btn, new CustomEvent<TabDetail>('tabreveal', { detail: { tag: btn.value } }))
+      if (tv?.selectedTab?.map(({ id }) => id)?.includes(btn.value)) this.#handleTabRevealOrSwap(btn, new CustomEvent<TabDetail>('tabreveal', { detail: { tag: btn.value } }))
 
       if (tv?.moreTab) this.#handleTabMoreStackAllowance(btn, new CustomEvent<TabViewAdaptableTabBarPlacementDetail>('tab-view:adaptable-tab-bar-placement-change'))
     })
   }
 
-  static #handleTabMoreStackAllowance = async (btn: HTMLButtonElement, evt: TabViewAdaptableTabBarPlacementChangeEvent) => {
+  static #handleTabMoreStackAllowance = (btn: HTMLButtonElement, evt: TabViewAdaptableTabBarPlacementChangeEvent) => {
     debug(`${TabItem.name} ⚡️ ${evt?.type}`)
 
     const tv = btn.closest<TabView>('tab-view')
@@ -58,7 +58,7 @@ export class TabItem extends ButtonBase {
     btn.hidden = 'bottom-bar' !== tv.tabBarPlacement
   }
 
-  static #handleTabRevealOrSwap = async (btn: HTMLButtonElement, evt: CustomEvent<TabDetail>) => {
+  static #handleTabRevealOrSwap = (btn: HTMLButtonElement, evt: CustomEvent<TabDetail>) => {
     debug(`${TabItem.name} ⚡️ ${evt?.type}`)
 
     const tv = btn?.closest<TabView>('tab-view')
@@ -81,7 +81,7 @@ export class TabItem extends ButtonBase {
     }, 100)
   }
 
-  static #handleClick = async ({ type, currentTarget: btn }: Event) => {
+  static #handleClick = ({ type, currentTarget: btn }: Event) => {
     debug(`${TabItem.name} ⚡️ ${type}`)
 
     if (!(btn instanceof HTMLElement)) return

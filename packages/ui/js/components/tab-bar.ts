@@ -41,7 +41,7 @@ export class TabBar extends DialogBase {
     )
   }
 
-  static #handleClick = async ({ target, type }: Event) => {
+  static #handleClick = ({ target, type }: Event) => {
     debug(`${TabBar.name} ⚡️ ${type}`)
 
     if (!(target instanceof HTMLElement)) return

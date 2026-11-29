@@ -3,7 +3,7 @@ import { Snapshot } from '../../snapshot/index.ts'
 export class ResizeObserverSingleton {
   #observers = new WeakMap<Element, (entry: ResizeObserverEntry) => void>()
 
-  public readonly observer: Promise<ResizeObserver>
+  readonly observer: Promise<ResizeObserver>
 
   constructor() {
     this.observer = Snapshot.waitReady.then(
@@ -14,7 +14,7 @@ export class ResizeObserverSingleton {
     )
   }
 
-  public observe(target: Element, callback: (entry: ResizeObserverEntry) => void) {
+  observe(target: Element, callback: (entry: ResizeObserverEntry) => void) {
     this.#observers.set(target, callback)
 
     void this.observer.then((o) => {
@@ -22,7 +22,7 @@ export class ResizeObserverSingleton {
     })
   }
 
-  public unobserve(target: Element) {
+  unobserve(target: Element) {
     this.#observers.delete(target)
 
     void this.observer.then((o) => o.unobserve(target))

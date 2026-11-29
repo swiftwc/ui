@@ -13,13 +13,13 @@ export class CSSStyleObserver {
     this.#options = options
   }
 
-  public async observe(target: Node, callback: (evt: TransitionEvent) => void) {
+  observe(target: Node, callback: (evt: TransitionEvent) => void) {
     const listener = (evt: TransitionEvent) => this.#handleTransitionrun(callback, evt)
 
     this.#cleanups = onoff('transitionrun', listener, target).on()
   }
 
-  public async disconnect() {
+  disconnect() {
     this.#cleanups?.()
   }
 

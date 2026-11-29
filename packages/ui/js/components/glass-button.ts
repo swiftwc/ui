@@ -1,6 +1,6 @@
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { debug, ensurePlaceholder, onoff, touchGlassListeners } from '../internal/utils/index.ts'
-import { ButtonBase } from '../namespace-browser/base.ts'
+import { ButtonBase, type AttributeRecord } from '../namespace-browser/base.ts'
 import { Snapshot } from '../snapshot/index.ts'
 
 /**
@@ -49,7 +49,7 @@ export class GlassButton extends ButtonBase {
     el.tabIndex = 0
   }
 
-  static override polyfillAttributeChangedCallback([{ attributeName, target, oldValue }]: Pick<MutationRecord, 'attributeName' | 'oldValue' | 'target'>[]) {
+  static override polyfillAttributeChangedCallback([{ attributeName, target, oldValue }]: AttributeRecord[]) {
     debug(`${GlassButton.name} ⚡️ attr-change [${attributeName}] ("${oldValue}" → "${(target as HTMLElement).getAttribute(attributeName ?? '')}")`)
 
     if (!(target instanceof HTMLButtonElement)) return

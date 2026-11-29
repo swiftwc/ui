@@ -2,7 +2,7 @@ import { confirmationDialog } from '../buses/index.ts'
 import { type ConfirmationReturnDetail } from '../events/index.ts'
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { debug, isPointInRect, onoff, safeMatchMedia, touchGlassListeners } from '../internal/utils/index.ts'
-import { DialogBase } from '../namespace-browser/base.ts'
+import { DialogBase, type AttributeRecord } from '../namespace-browser/base.ts'
 
 /**
  * @summary A dialog that asks the user to confirm an action. Use it from the client module like `await confirmationDialog(trigger, 'Permanently erase the items in the Trash?')`.
@@ -77,7 +77,7 @@ export class ConfirmationDialog extends DialogBase {
     el.showModal()
   }
 
-  static override polyfillAttributeChangedCallback([{ attributeName, target, oldValue }]: Pick<MutationRecord, 'attributeName' | 'oldValue' | 'target'>[]) {
+  static override polyfillAttributeChangedCallback([{ attributeName, target, oldValue }]: AttributeRecord[]) {
     debug(`${ConfirmationDialog.name} ⚡️ attr-change [${attributeName}] ("${oldValue}" → "${(target as HTMLElement).getAttribute(attributeName ?? '')}")`)
 
     switch (attributeName) {

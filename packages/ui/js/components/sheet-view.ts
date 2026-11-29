@@ -1,6 +1,6 @@
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { debug, onoff } from '../internal/utils/index.ts'
-import { DialogBase } from '../namespace-browser/base.ts'
+import { DialogBase, type AttributeRecord } from '../namespace-browser/base.ts'
 
 /**
  * @summary A dialog that slides up over the current screen.
@@ -31,7 +31,7 @@ export class SheetView extends DialogBase {
     el.autofocus = true
   }
 
-  static override polyfillAttributeChangedCallback([{ attributeName, target, oldValue }]: Pick<MutationRecord, 'attributeName' | 'oldValue' | 'target'>[]) {
+  static override polyfillAttributeChangedCallback([{ attributeName, target, oldValue }]: AttributeRecord[]) {
     debug(`${SheetView.name} ⚡️ attr-change [${attributeName}] ("${oldValue}" → "${(target as HTMLElement).getAttribute(attributeName ?? '')}")`)
   }
 

@@ -1,6 +1,6 @@
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { debug, onoff, touchGlassListeners } from '../internal/utils/index.ts'
-import { InputBase } from '../namespace-browser/base.ts'
+import { InputBase, type AttributeRecord } from '../namespace-browser/base.ts'
 
 export class SearchView extends InputBase {
   static override polyfillDisconnectedCallback(el: InputBase) {
@@ -27,7 +27,7 @@ export class SearchView extends InputBase {
     el.type = 'search'
   }
 
-  static override polyfillAttributeChangedCallback([{ attributeName, target, oldValue }]: Pick<MutationRecord, 'attributeName' | 'oldValue' | 'target'>[]) {
+  static override polyfillAttributeChangedCallback([{ attributeName, target, oldValue }]: AttributeRecord[]) {
     debug(`${SearchView.name} ⚡️ attr-change [${attributeName}] ("${oldValue}" → "${(target as HTMLElement).getAttribute(attributeName ?? '')}")`)
 
     if (!(target instanceof HTMLInputElement)) return

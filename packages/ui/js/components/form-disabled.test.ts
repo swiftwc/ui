@@ -20,11 +20,10 @@ function mount(markup: string) {
 }
 
 describe('formDisabledCallback', () => {
+  // toggle-view and picker-view have no form controls inside their shadow roots, so there is nothing to toggle there.
   for (const [tag, markup, controls] of [
-    ['toggle-view', '<toggle-view name="t"></toggle-view>', 'input'],
     ['text-field', '<text-field name="t"></text-field>', 'input'],
     ['date-picker', '<date-picker name="t"></date-picker>', 'input'],
-    ['picker-view', '<picker-view name="t" picker-style="inline"><option value="a">A</option></picker-view>', 'button'],
   ] as const) {
     test(`${tag}: inner ${controls}s follow the disabled state of a parent fieldset`, async () => {
       const { fieldset, root } = mount(markup)

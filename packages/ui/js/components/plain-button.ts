@@ -1,5 +1,5 @@
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
-import { debug, onoff } from '../internal/utils/index.ts'
+import { debug } from '../internal/utils/index.ts'
 import { ButtonBase } from '../namespace-browser/base.ts'
 
 export class PlainButton extends ButtonBase {
@@ -17,9 +17,5 @@ export class PlainButton extends ButtonBase {
     debug(`${PlainButton.name} ⚡️ connect`)
 
     el.tabIndex = 0
-
-    CleanupRegistry.register(el, onoff('click', PlainButton.#handleClick, el).on())
   }
-
-  static #handleClick = async (evt: Event) => {}
 }

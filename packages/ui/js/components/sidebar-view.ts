@@ -13,8 +13,6 @@ export class SidebarView extends DialogBase {
   }
 
   static override polyfillDisconnectedCallback(el: HTMLDialogElement) {
-    el.removeEventListener('click', SidebarView.#handleClick)
-
     CleanupRegistry.unregister(el)
   }
 

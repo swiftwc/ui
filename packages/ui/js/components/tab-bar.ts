@@ -15,8 +15,6 @@ export class TabBar extends DialogBase {
   static override polyfillDisconnectedCallback(el: HTMLDialogElement) {
     debug(`${TabBar.name} ⚡️ disconnect`)
 
-    el.removeEventListener('click', TabBar.#handleClick)
-
     CleanupRegistry.unregister(el)
   }
 

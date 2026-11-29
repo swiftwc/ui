@@ -1,5 +1,5 @@
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
-import { debug, ensurePlaceholder, onoff } from '../internal/utils/index.ts'
+import { debug, ensurePlaceholder } from '../internal/utils/index.ts'
 import { ButtonBase } from '../namespace-browser/base.ts'
 import { Snapshot } from '../snapshot/index.ts'
 
@@ -39,8 +39,6 @@ export class BorderlessButton extends ButtonBase {
     debug(`${BorderlessButton.name} ⚡️ connect`)
 
     el.tabIndex = 0
-
-    CleanupRegistry.register(el, onoff('click', BorderlessButton.#handleClick, el).on())
   }
 
   static override polyfillAttributeChangedCallback([{ attributeName, target, oldValue }]: Pick<MutationRecord, 'attributeName' | 'oldValue' | 'target'>[]) {
@@ -59,6 +57,4 @@ export class BorderlessButton extends ButtonBase {
         break
     }
   }
-
-  static #handleClick = async (evt: Event) => {}
 }

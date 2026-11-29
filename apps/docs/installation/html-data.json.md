@@ -1,8 +1,8 @@
 # html-data.json
 
-**Global HTML attributes for your project.**
+**The values SwiftWC attributes accept.**
 
-The html-data.json file holds global configurations for the SwiftWC library.
+Your editor reads `html-data.json` to autocomplete SwiftWC tags and attributes. These are the value sets it uses, like `font="headline"`, `spacing="2"` or `tint="blue"`.
 
 ## Value Sets
 

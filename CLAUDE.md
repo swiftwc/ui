@@ -86,6 +86,21 @@ How to apply that when working here:
 - Match an existing `apps/v1` page first; don't guess slot structure or attribute combos.
 - To check a behavior in a browser, load the v1 page at the viewport widths that matter (375, 800, 1100) and read computed styles, not just screenshots.
 
+## Lint rules (`@swiftwc/eslint-plugin`)
+
+`packages/eslint-plugin` ships structure lint for app markup, in two flavors that share one rule table (`src/index.ts`): `@swiftwc/eslint-plugin/html/en` (HTML, via `@html-eslint`) and `@swiftwc/eslint-plugin/emberjs/en` (Ember/Glimmer templates; it skips `{{#if}}` / `{{#each}}` blocks and mustaches when looking for the parent). Both are built from `src/{html,emberjs}/en.ts` into `generated/`.
+
+- **One rule: `swiftwc/allowed-tags`** (in the `recommended` config). It checks the **direct parent** of a tag and reports "Tag `<x>` is only allowed inside any of: ...". The table (`DIRECT_PARENT_RULES`):
+  - `v-keyboard`: `body`, `template`
+  - `scroll-view`: `content-view`, `dialog`, `navigation-stack`, `navigation-split-view`, `detail-placeholder`, `template`
+  - `dialog`: `tab-view`, `navigation-split-view`, `template`
+  - `tool-bar`: `dialog`, `content-view`, `navigation-split-view`, `navigation-stack`, `template`
+  - `tool-bar-item`: `tool-bar`, `tool-bar-item-group`, `sidebar-toggle`, `template`
+  - `sidebar-toggle`: `tab-view`, `form`, `navigation-split-view`, `tool-bar`, `template`
+  - `content-view`: `dialog`, `content-view`, `navigation-stack`, `navigation-split-view`, `template`
+- **Where it is used:** `apps/v1/eslint.config.js` (HTML flavor, `swiftwc/allowed-tags: error`) and the `vite-app` template (`extends: [swiftwc.configs.recommended]`). No reference found in the `ember-app` or `angular-app` templates, although the Ember flavor exists (unknown whether that is intended).
+- **Limits (what it does not check):** only those seven tags; no attribute names or values (`control-size`, `table-style`, ...), no slot names, no `list-view` / `table-view` / `tab-bar` structure, and no warning for the attribute-overwrites-slot case (see the Design principles). When you add a structural rule to the lib, update `DIRECT_PARENT_RULES`, so the plugin and these docs stay in agreement.
+
 ## Containers
 
 ### `navigation-stack`
@@ -382,6 +397,7 @@ The lib does not bundle its font or icons; the app must load them (author: "phos
 
 - [ ] Close the "Not tested" gaps in the Gotchas (real typing in `text-field`, Safari, `picker-view` palette/tabs/search, sheet on a phone, `tool-bar-item-group`, `primary-action`, `sticky-container`, button pressed/disabled looks, re-labelling buttons on a live `lang` change, and whether `progress-view` should honour `value`).
 - [ ] Confirm or fix the oddities found while documenting: `toggle-view` created off submits its value until first changed; `toggle-view.isOn` assignment does nothing; `form-view` split-view sidebar override is keyed on `[list-style]`; `text-field` `validity-options` `value-missing` did not replace the native message; `selectedTab = [non-tab element]` leaves it empty; a 5,000-entry `picker-view` `dictionary` crashed the test browser.
+- [ ] Lint plugin gaps: wire `@swiftwc/eslint-plugin` into the `ember-app` (and `angular-app`?) template if intended; extend the rule table beyond the seven tags; consider a rule for attribute-overwrites-slot; consider generating the cheat sheet's "legal parents" from `DIRECT_PARENT_RULES`.
 - [ ] Component cheat sheet: per component, legal children, attributes + values, gotchas. Generate from SCSS/TS where possible.
 - [ ] Recipes doc: each recipe points at the v1 file that proves it (sidebar + detail, tab bar + split view, sheet dialogs, ...) with a skeleton and a "why it works" note.
 - [ ] (Later, author's call: not now.) Fix generated metadata: `custom-elements/en.json` lists no attributes for split-view/sidebar components, `html-data/en.json` has attribute names without values. Also missing JSDoc / values found while documenting: `plain-button` and `search-view` have no doc comment, `scroll-view` `navigation-bar-title-display-mode` and `date-picker` `date-picker-style` have no listed values, `sticky-container` `edge` has no docs, and `toggle-view`/`date-picker` attributes should be checked against the docs pages.

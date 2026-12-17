@@ -19,6 +19,7 @@ const GUIDES = [
   'installation/frameworks/emberjs.md',
   'installation/app-layout.md',
   'what-goes-where.md',
+  'attributes.md',
   'installation/html-data.json.md',
 ]
 

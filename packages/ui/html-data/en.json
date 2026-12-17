@@ -1695,25 +1695,32 @@
       "name": "PickerStyle",
       "values": [
         {
-          "name": "menu"
+          "name": "menu",
+          "description": "A trigger row that opens a page with the options"
         },
         {
-          "name": "inline"
+          "name": "inline",
+          "description": "The options shown inline in the view"
         },
         {
-          "name": "navigation-link"
+          "name": "navigation-link",
+          "description": "A trigger row that pushes a page with the options"
         },
         {
-          "name": "sheet"
+          "name": "sheet",
+          "description": "A trigger row that opens the options in a sheet"
         },
         {
-          "name": "radio-group"
+          "name": "radio-group",
+          "description": "All options shown as a group of radio buttons"
         },
         {
-          "name": "palette"
+          "name": "palette",
+          "description": "The options shown as a palette of images (see `data-src`)"
         },
         {
-          "name": "tabs"
+          "name": "tabs",
+          "description": "The options shown as tabs"
         }
       ]
     },
@@ -1721,13 +1728,16 @@
       "name": "LabelStyle",
       "values": [
         {
-          "name": "icon-only"
+          "name": "icon-only",
+          "description": "Shows only the icon, the title text is hidden"
         },
         {
-          "name": "title-only"
+          "name": "title-only",
+          "description": "Shows only the title text"
         },
         {
-          "name": "title-and-icon"
+          "name": "title-and-icon",
+          "description": "Shows both the title text and the icon"
         }
       ]
     },
@@ -1735,13 +1745,16 @@
       "name": "ListStyle",
       "values": [
         {
-          "name": "inset"
+          "name": "inset",
+          "description": "Inset rows: `1rem` padding and `1rem` row radius"
         },
         {
-          "name": "inset-grouped"
+          "name": "inset-grouped",
+          "description": "Inset rows on a black grouped background"
         },
         {
-          "name": "sidebar"
+          "name": "sidebar",
+          "description": "Sidebar look: row accessories are hidden"
         }
       ]
     },
@@ -1749,13 +1762,16 @@
       "name": "FormStyle",
       "values": [
         {
-          "name": "inset"
+          "name": "inset",
+          "description": "Inset rows: `1rem` padding and `1rem` row radius"
         },
         {
-          "name": "inset-grouped"
+          "name": "inset-grouped",
+          "description": "Inset rows on a black grouped background"
         },
         {
-          "name": "sidebar"
+          "name": "sidebar",
+          "description": "Sidebar look: row accessories are hidden"
         }
       ]
     },
@@ -1763,7 +1779,8 @@
       "name": "TableStyle",
       "values": [
         {
-          "name": "inset"
+          "name": "inset",
+          "description": "Inset table"
         }
       ]
     },

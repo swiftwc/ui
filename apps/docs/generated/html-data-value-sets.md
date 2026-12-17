@@ -286,13 +286,13 @@ enum BlockPlacement {
 
 ```ts
 enum PickerStyle {
-  menu,
-  inline,
-  'navigation-link',
-  sheet,
-  'radio-group',
-  palette,
-  tabs,
+  menu, // A trigger row that opens a page with the options
+  inline, // The options shown inline in the view
+  'navigation-link', // A trigger row that pushes a page with the options
+  sheet, // A trigger row that opens the options in a sheet
+  'radio-group', // All options shown as a group of radio buttons
+  palette, // The options shown as a palette of images (see `data-src`)
+  tabs, // The options shown as tabs
 }
 ```
 
@@ -313,9 +313,9 @@ enum PickerStyle {
 
 ```ts
 enum LabelStyle {
-  'icon-only',
-  'title-only',
-  'title-and-icon',
+  'icon-only', // Shows only the icon, the title text is hidden
+  'title-only', // Shows only the title text
+  'title-and-icon', // Shows both the title text and the icon
 }
 ```
 
@@ -336,9 +336,9 @@ enum LabelStyle {
 
 ```ts
 enum ListStyle {
-  inset,
-  'inset-grouped',
-  sidebar,
+  inset, // Inset rows: `1rem` padding and `1rem` row radius
+  'inset-grouped', // Inset rows on a black grouped background
+  sidebar, // Sidebar look: row accessories are hidden
 }
 ```
 
@@ -359,9 +359,9 @@ enum ListStyle {
 
 ```ts
 enum FormStyle {
-  inset,
-  'inset-grouped',
-  sidebar,
+  inset, // Inset rows: `1rem` padding and `1rem` row radius
+  'inset-grouped', // Inset rows on a black grouped background
+  sidebar, // Sidebar look: row accessories are hidden
 }
 ```
 
@@ -382,7 +382,7 @@ enum FormStyle {
 
 ```ts
 enum TableStyle {
-  inset,
+  inset, // Inset table
 }
 ```
 

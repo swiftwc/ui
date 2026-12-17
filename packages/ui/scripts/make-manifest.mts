@@ -228,6 +228,35 @@ const tintDescriptions: Record<string, string> = { gray: 'Like secondary, like d
     'extra-large': 'substantially sized. The largest control size',
   }
 
+/** Descriptions for the value sets generated from `*-list` variables in `_maps.scss` (keyed by value set, then value). */
+const listDescriptions: Record<string, Record<string, string>> = {
+  PickerStyle: {
+    menu: 'A trigger row that opens a page with the options',
+    inline: 'The options shown inline in the view',
+    'navigation-link': 'A trigger row that pushes a page with the options',
+    sheet: 'A trigger row that opens the options in a sheet',
+    'radio-group': 'All options shown as a group of radio buttons',
+    palette: 'The options shown as a palette of images (see `data-src`)',
+    tabs: 'The options shown as tabs',
+  },
+  LabelStyle: {
+    'icon-only': 'Shows only the icon, the title text is hidden',
+    'title-only': 'Shows only the title text',
+    'title-and-icon': 'Shows both the title text and the icon',
+  },
+  ListStyle: {
+    inset: 'Inset rows: `1rem` padding and `1rem` row radius',
+    'inset-grouped': 'Inset rows on a black grouped background',
+    sidebar: 'Sidebar look: row accessories are hidden',
+  },
+  FormStyle: {
+    inset: 'Inset rows: `1rem` padding and `1rem` row radius',
+    'inset-grouped': 'Inset rows on a black grouped background',
+    sidebar: 'Sidebar look: row accessories are hidden',
+  },
+  TableStyle: { inset: 'Inset table' },
+}
+
 const asList = (v: unknown) => [v].flat() as string[],
   names = (key: string) => {
     const v = emitted.get(key)
@@ -244,10 +273,18 @@ const asList = (v: unknown) => [v].flat() as string[],
   })),
   nameValueSets = [...emitted.keys()]
     .filter((k) => k.endsWith('-list') && k !== 'tint-list') // tint has custom descriptions
-    .map((k) => ({
-      name: pascalCase(k.replace(/-list$/, '')), // 'picker-style-list' -> 'PickerStyle'
-      values: names(k).map((name) => ({ name })),
-    }))
+    .map((k) => {
+      const name = pascalCase(k.replace(/-list$/, '')) // 'picker-style-list' -> 'PickerStyle'
+
+      return {
+        name,
+        values: names(k).map((value) => {
+          const description = listDescriptions[name]?.[value]
+
+          return description ? { name: value, description } : { name: value }
+        }),
+      }
+    })
 
 const htmlData: VsHtmlDataV1 = {
   version: 1.1,

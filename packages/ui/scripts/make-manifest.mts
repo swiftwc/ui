@@ -279,6 +279,8 @@ const attrValueDescriptions: Record<string, Record<string, string>> = {
   },
   'navigation-link-indicator-visibility': { hidden: 'Hides accessories like the chevron on navigation-link buttons inside' },
   'preferred-root-disclosure-style': { sidebar: 'Disclosure groups at the root get the sidebar look' },
+  'column-visibility': { 'double-column': 'Two columns on large screens: the sidebar and one content area that fills the rest' },
+  'preferred-compact-column': { content: 'The content column is the first screen on small sizes, and the sidebar becomes a drawer in the mid-width band' },
   edge: { navbar: 'Pins the container under the navigation bar' },
   'truncation-mode': { tail: 'Cuts overflowing text and ends it with an ellipsis' },
   'date-picker-style': {

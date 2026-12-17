@@ -1238,6 +1238,14 @@
           "superclass": {
             "name": "HTMLElement"
           },
+          "attributes": [
+            {
+              "name": "column-visibility"
+            },
+            {
+              "name": "preferred-compact-column"
+            }
+          ],
           "slots": [
             {
               "name": "",

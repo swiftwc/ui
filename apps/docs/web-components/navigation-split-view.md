@@ -386,6 +386,11 @@ type FrameInlineLength =
 type BackgroundStyle = 'initial'
 // ---cut---
 interface NavigationSplitViewSignature {
+  Attributes: {
+    'column-visibility'?: 'double-column' // Only `double-column` is implemented. Without it, a split view with a sidebar shows three columns on large screens
+    'preferred-compact-column'?: 'content' // Only `content` is implemented. Turns the mid-width band into a drawer sidebar. Don't combine it with `column-visibility="double-column"`
+  }
+
   Slots: {
     default: HTMLElement[] // The default slot
   }

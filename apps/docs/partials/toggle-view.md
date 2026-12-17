@@ -1,6 +1,6 @@
 ## Overview
 
-You create a toggle by providing an `is-on` attribute and a `label` attribute.
+You create a toggle with a `toggle-view` and a `label`. Add the `is-on` attribute to start it on.
 
 ::::: info &nbsp;
 

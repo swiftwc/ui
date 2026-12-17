@@ -387,6 +387,7 @@ type BackgroundStyle = 'initial'
 // ---cut---
 interface ToggleViewSignature {
   Attributes: {
+    'toggle-style'?: 'switch' | 'button' // The look of the toggle. Read by the component but not used for rendering yet, so both look the same
     label?: string
     name?: string
     value?: string
@@ -428,7 +429,7 @@ declare global {
 
 ## Overview
 
-You create a toggle by providing an `is-on` attribute and a `label` attribute.
+You create a toggle with a `toggle-view` and a `label`. Add the `is-on` attribute to start it on.
 
 ::::: info &nbsp;
 

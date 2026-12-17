@@ -439,8 +439,10 @@
           ],
           "slots": [
             {
-              "name": "",
-              "description": "The default slot"
+              "name": "label"
+            },
+            {
+              "name": "validity-options"
             }
           ],
           "attributes": [
@@ -2475,24 +2477,10 @@
               }
             }
           ],
-          "events": [
-            {
-              "name": "toggle:change",
-              "description": "User toggled the control",
-              "type": {
-                "text": "Event"
-              }
-            }
-          ],
-          "slots": [
-            {
-              "name": "label"
-            },
-            {
-              "name": "validity-options"
-            }
-          ],
           "attributes": [
+            {
+              "name": "toggle-style"
+            },
             {
               "name": "label"
             },
@@ -2510,6 +2498,23 @@
             },
             {
               "name": "disabled"
+            }
+          ],
+          "events": [
+            {
+              "name": "toggle:change",
+              "description": "User toggled the control",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "label"
+            },
+            {
+              "name": "validity-options"
             }
           ]
         }

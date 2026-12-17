@@ -15,6 +15,7 @@ export type ToggleStyle = (typeof toggleStyles)[number]
  *
  * @example <toggle-view label="Custom Label"></toggle-view> — Creates a toggle that displays a custom label
  *
+ * @attr {"switch"|"button"} toggle-style — The look of the toggle. Read by the component but not used for rendering yet, so both look the same
  * @fires toggle:change — User toggled the control
  *
  * @slot label

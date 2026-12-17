@@ -188,7 +188,8 @@
           "description": "Value Type: boolean"
         },
         {
-          "name": "prompt"
+          "name": "prompt",
+          "description": "Placeholder digits for the inputs, in year, month, day order, for example `2025-03-04`"
         },
         {
           "name": "label"
@@ -197,7 +198,8 @@
           "name": "name"
         },
         {
-          "name": "selection"
+          "name": "selection",
+          "description": "The selected date, for example `2025-03-04`. Read when the element connects; changing it afterwards does nothing"
         },
         {
           "name": "disabled",
@@ -210,13 +212,15 @@
           "description": "Value Type: boolean"
         },
         {
-          "name": "minimum"
+          "name": "minimum",
+          "description": "The earliest allowed date, for example `2025-01-01`"
         },
         {
-          "name": "maximum"
+          "name": "maximum",
+          "description": "The latest allowed date, for example `2025-12-31`"
         }
       ],
-      "description": "A control that selects an absolute date.\n---\n\n```ts\ninterface DatePickerSignature {\n  Attributes: {\n    'date-picker-style'?: 'graphical' | 'field' | 'automatic' // The style of this element\n    required?: boolean\n    prompt?: string\n    label?: string\n    name?: string\n    selection?: string\n    disabled?: boolean\n    minimum?: string\n    maximum?: string\n  }\n\n  Slots: {\n    default: HTMLElement[] // The default slot\n  }\n}\n\nclass DatePicker extends HTMLElement<DatePickerSignature> {\n  static formAssociated = true\n\n  readonly template: DocumentFragment\n  readonly datePickerStyle: 'graphical' | 'field' | 'automatic'\n  readonly name: string // Form participation property\n  readonly value: { year: string; month: string; day: string }\n  readonly valueAsDate: Date | null // Returns the value as a Date object.\n  readonly minimum: { year: string; month: string; day: string } | null\n  readonly maximum: { year: string; month: string; day: string } | null\n\n  setValidity(): void\n  setCustomValidity(): void\n}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'date-picker': DatePicker // <date-picker></date-picker>\n  }\n}\n\n```\n"
+      "description": "A control that selects an absolute date.\n---\n\n```ts\ninterface DatePickerSignature {\n  Attributes: {\n    'date-picker-style'?: 'graphical' | 'field' | 'automatic' // The style of this element\n    required?: boolean\n    prompt?: string // Placeholder digits for the inputs, in year, month, day order, for example `2025-03-04`\n    label?: string\n    name?: string\n    selection?: string // The selected date, for example `2025-03-04`. Read when the element connects; changing it afterwards does nothing\n    disabled?: boolean\n    minimum?: string // The earliest allowed date, for example `2025-01-01`\n    maximum?: string // The latest allowed date, for example `2025-12-31`\n  }\n\n  Slots: {\n    label: HTMLElement[]\n    'validity-options': HTMLOptionElement[]\n  }\n}\n\nclass DatePicker extends HTMLElement<DatePickerSignature> {\n  static formAssociated = true\n\n  readonly template: DocumentFragment\n  readonly datePickerStyle: 'graphical' | 'field' | 'automatic'\n  readonly name: string // Form participation property\n  readonly value: { year: string; month: string; day: string }\n  readonly valueAsDate: Date | null // Returns the value as a Date object.\n  readonly minimum: { year: string; month: string; day: string } | null\n  readonly maximum: { year: string; month: string; day: string } | null\n\n  setValidity(): void\n  setCustomValidity(): void\n}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'date-picker': DatePicker // <date-picker></date-picker>\n  }\n}\n\n```\n"
     },
     {
       "name": "detail-placeholder",
@@ -1072,6 +1076,18 @@
       ],
       "attributes": [
         {
+          "name": "toggle-style",
+          "description": "Value Type: “switch” | “button”\nDescription: The look of the toggle. Read by the component but not used for rendering yet, so both look the same",
+          "values": [
+            {
+              "name": "switch"
+            },
+            {
+              "name": "button"
+            }
+          ]
+        },
+        {
           "name": "label"
         },
         {
@@ -1099,7 +1115,7 @@
           "description": "Value Type: boolean"
         }
       ],
-      "description": "A control that switches between on and off states.\n---\n\n```ts\ninterface ToggleViewSignature {\n  Attributes: {\n    label?: string\n    name?: string\n    value?: string\n    'is-on'?: boolean\n    required?: boolean\n    disabled?: boolean\n  }\n\n  Slots: {\n    label: HTMLElement[]\n    'validity-options': HTMLOptionElement[]\n  }\n}\n\nclass ToggleView extends HTMLElement<ToggleViewSignature> {\n  static formAssociated = true\n\n  readonly toggleStyle: 'button' | 'switch'\n  isOn: boolean\n  readonly name: string // Form participation property\n  value: string | null\n\n  setValidity(): void\n  setCustomValidity(): void\n}\n\ninterface GlobalEventMap<\n  Targets = HTMLElementEventMap | DocumentEventMap | WindowEventMap,\n> {\n  'toggle:change': CustomEvent // User toggled the control\n}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'toggle-view': ToggleView // <toggle-view></toggle-view>\n  }\n}\n\n```\n\n### **Examples:**\n**Creates a toggle that displays a custom label:**\n```html\n<toggle-view label=\"Custom Label\"></toggle-view>\n\n```\n"
+      "description": "A control that switches between on and off states.\n---\n\n```ts\ninterface ToggleViewSignature {\n  Attributes: {\n    'toggle-style'?: 'switch' | 'button' // The look of the toggle. Read by the component but not used for rendering yet, so both look the same\n    label?: string\n    name?: string\n    value?: string\n    'is-on'?: boolean\n    required?: boolean\n    disabled?: boolean\n  }\n\n  Slots: {\n    label: HTMLElement[]\n    'validity-options': HTMLOptionElement[]\n  }\n}\n\nclass ToggleView extends HTMLElement<ToggleViewSignature> {\n  static formAssociated = true\n\n  readonly toggleStyle: 'button' | 'switch'\n  isOn: boolean\n  readonly name: string // Form participation property\n  value: string | null\n\n  setValidity(): void\n  setCustomValidity(): void\n}\n\ninterface GlobalEventMap<\n  Targets = HTMLElementEventMap | DocumentEventMap | WindowEventMap,\n> {\n  'toggle:change': CustomEvent // User toggled the control\n}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'toggle-view': ToggleView // <toggle-view></toggle-view>\n  }\n}\n\n```\n\n### **Examples:**\n**Creates a toggle that displays a custom label:**\n```html\n<toggle-view label=\"Custom Label\"></toggle-view>\n\n```\n"
     },
     {
       "name": "tool-bar-item-group",

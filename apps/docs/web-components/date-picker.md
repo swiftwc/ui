@@ -389,17 +389,18 @@ interface DatePickerSignature {
   Attributes: {
     'date-picker-style'?: 'graphical' | 'field' | 'automatic' // The style of this element
     required?: boolean
-    prompt?: string
+    prompt?: string // Placeholder digits for the inputs, in year, month, day order, for example `2025-03-04`
     label?: string
     name?: string
-    selection?: string
+    selection?: string // The selected date, for example `2025-03-04`. Read when the element connects; changing it afterwards does nothing
     disabled?: boolean
-    minimum?: string
-    maximum?: string
+    minimum?: string // The earliest allowed date, for example `2025-01-01`
+    maximum?: string // The latest allowed date, for example `2025-12-31`
   }
 
   Slots: {
-    default: HTMLElement[] // The default slot
+    label: HTMLElement[]
+    'validity-options': HTMLOptionElement[]
   }
 }
 

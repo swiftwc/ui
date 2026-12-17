@@ -16,7 +16,8 @@ type DateInput = HTMLInputElement & { name: DateParts }
 /**
  * @summary A control that selects an absolute date.
  *
- * @slot — The default slot
+ * @slot label
+ * @slot {HTMLOptionElement[]} validity-options
  */
 export class DatePicker extends FormAssociatedBase {
   static get observedAttributes() {
@@ -30,15 +31,27 @@ export class DatePicker extends FormAssociatedBase {
        * @type {boolean}
        */
       'required',
+      /**
+       * Placeholder digits for the inputs, in year, month, day order, for example `2025-03-04`
+       */
       'prompt',
       'label',
       'name',
+      /**
+       * The selected date, for example `2025-03-04`. Read when the element connects; changing it afterwards does nothing
+       */
       'selection',
       /**
        * @type {boolean}
        */
       'disabled',
+      /**
+       * The earliest allowed date, for example `2025-01-01`
+       */
       'minimum',
+      /**
+       * The latest allowed date, for example `2025-12-31`
+       */
       'maximum',
     ]
   }

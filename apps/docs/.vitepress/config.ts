@@ -48,6 +48,7 @@ const defaultSidebar: SidebarGroup[] = [
       { text: 'Installation', link: '/installation/', items: [] },
       { text: 'Editor Setup', link: '/installation/editor-setup' },
       { text: 'App HTML Layout', link: '/installation/app-layout' },
+      { text: 'What Goes Where', link: '/what-goes-where' },
       { text: 'html-data.json', link: '/installation/html-data.json' },
       // { text: "Dark Mode", link: "/installation/dark-mode" },
       // { text: "JavaScript", link: "/installation/javascript" },

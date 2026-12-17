@@ -388,8 +388,8 @@ type BackgroundStyle = 'initial'
 interface ListViewSignature {
   Attributes: {
     'list-style'?: ListStyle
-    'navigation-link-indicator-visibility'?: hidden // Hides accessories like right-arrow-chevron on NavigationLink buttons inside
-    'preferred-root-disclosure-style'?: sidebar
+    'navigation-link-indicator-visibility'?: 'hidden' // Hides accessories like right-arrow-chevron on NavigationLink buttons inside
+    'preferred-root-disclosure-style'?: 'sidebar'
   }
 
   Slots: {

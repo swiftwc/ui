@@ -145,11 +145,15 @@ const range = (n: number, fmt = (i: number) => String(i)) => Array.from({ length
     }
 
     const parts = text.split('|').map((s) => s.trim().replace(/['"`]/g, ''))
-    if (parts.length > 1) attr.values = parts.map((name) => (attrValueDescriptions[attr.name]?.[name] ? { name, description: attrValueDescriptions[attr.name][name] } : { name }))
+    // a lone lowercase word like `hidden` or `"tail"` is a value, not a TypeScript type like `boolean`
+    const isSingleValue = parts.length === 1 && /^[a-z][a-z0-9-]*$/.test(parts[0]) && !tsPrimitives.has(parts[0]),
+      isValues = parts.length > 1 || isSingleValue
 
-    attr.description = `Value Type: ${parts.length > 1 ? `“${parts.join('” | “')}”` : text}${desc ? `\nDescription: ${desc}` : ''}`
+    if (isValues) attr.values = parts.map((name) => (attrValueDescriptions[attr.name]?.[name] ? { name, description: attrValueDescriptions[attr.name][name] } : { name }))
 
-    return parts.length > 1 ? `"${parts.join('" | "')}"` : text
+    attr.description = `Value Type: ${isValues ? `“${parts.join('” | “')}”` : text}${desc ? `\nDescription: ${desc}` : ''}`
+
+    return isValues ? `"${parts.join('" | "')}"` : text
   },
   /** The `@type` tag of a JSDoc block */
   extractTypes = (tags: doctrine.Tag[]): { type: string; description?: string } => {
@@ -263,12 +267,27 @@ const extraListValues: Record<string, string[]> = { PickerStyle: ['automatic'] }
 
 /** Descriptions for inline JSDoc unions (`@type {"a"|"b"}`), keyed by attribute name, then value. */
 const attrValueDescriptions: Record<string, Record<string, string>> = {
+  'navigation-bar-title-display-mode': {
+    large: 'Shows the large title. Set by the scroll position when a `navigation-large-title` is used',
+    inline: 'Shows the inline title in the bar',
+  },
+  'text-input-autocapitalization': {
+    never: 'No automatic capitalization',
+    characters: 'Capitalizes every character',
+    words: 'Capitalizes the first letter of every word',
+    sentences: 'The default: capitalizes the first letter of every sentence. Unknown values also behave like this',
+  },
+  'navigation-link-indicator-visibility': { hidden: 'Hides accessories like the chevron on navigation-link buttons inside' },
+  'preferred-root-disclosure-style': { sidebar: 'Disclosure groups at the root get the sidebar look' },
+  'truncation-mode': { tail: 'Cuts overflowing text and ends it with an ellipsis' },
   'date-picker-style': {
     graphical: 'A calendar-style picker. Not implemented yet: it currently renders the same segmented field as `field`',
     field: 'Segmented month, day and year inputs in the order of the page language',
     automatic: 'The default: used when `date-picker-style` is missing or unknown. Currently the same as `field`',
   },
 }
+
+const tsPrimitives = new Set(['boolean', 'string', 'number', 'object', 'any', 'unknown', 'void', 'null', 'undefined'])
 
 const asList = (v: unknown) => [v].flat() as string[],
   names = (key: string) => {

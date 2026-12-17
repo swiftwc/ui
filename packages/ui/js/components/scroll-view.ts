@@ -26,6 +26,10 @@ export class ScrollView extends HTMLElement {
       'navigation-inline-title',
       'navigation-inline-subtitle',
       'navigation-icon',
+      /**
+       * Which title is shown: the large one or the inline one
+       * @type {"large"|"inline"}
+       */
       'navigation-bar-title-display-mode',
     ]
   }

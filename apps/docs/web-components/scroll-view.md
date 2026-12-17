@@ -391,7 +391,7 @@ interface ScrollViewSignature {
     'navigation-inline-title'?: string
     'navigation-inline-subtitle'?: string
     'navigation-icon'?: string
-    'navigation-bar-title-display-mode'?: string
+    'navigation-bar-title-display-mode'?: 'large' | 'inline' // Which title is shown: the large one or the inline one
   }
 
   Slots: {

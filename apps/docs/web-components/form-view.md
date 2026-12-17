@@ -388,7 +388,7 @@ type BackgroundStyle = 'initial'
 interface FormViewSignature {
   Attributes: {
     'form-style'?: FormStyle
-    'navigation-link-indicator-visibility'?: hidden // Hides accessories like right-arrow-chevron on NavigationLink buttons inside.
+    'navigation-link-indicator-visibility'?: 'hidden' // Hides accessories like right-arrow-chevron on NavigationLink buttons inside.
   }
 
   Slots: {

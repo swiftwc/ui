@@ -395,7 +395,7 @@ interface TextFieldSignature {
     label?: string
     name?: string
     text?: string
-    'text-input-autocapitalization'?: string
+    'text-input-autocapitalization'?: 'never' | 'characters' | 'words' | 'sentences' // How the keyboard capitalizes typed text
     'disable-autocorrection'?: boolean
     'keyboard-type'?: 'decimal-pad' | 'number-pad' | 'default'
     required?: boolean

@@ -29,6 +29,10 @@ export class TextField extends FormAssociatedBase {
       'label',
       'name',
       'text',
+      /**
+       * How the keyboard capitalizes typed text
+       * @type {"never"|"characters"|"words"|"sentences"}
+       */
       'text-input-autocapitalization',
       /**
        * @type {boolean}

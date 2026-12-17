@@ -6,7 +6,8 @@
   ],
   "scripts": {
     "release": "changeset version",
-    "codegen:templates": "node scripts/make-templates.mts"
+    "codegen:templates": "node scripts/make-templates.mts",
+    "codegen:cheatsheet": "node scripts/make-cheatsheet.mts"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",

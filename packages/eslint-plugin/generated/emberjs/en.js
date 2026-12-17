@@ -1,4 +1,5 @@
 import { createPlugin, getAllowedParents, validate } from '../index.js';
+const getIs = (n) => n.attributes?.find(({ name }) => name === 'is')?.value?.chars;
 /** Nearest real element ancestor; skips {{#let}}/{{#if}}/{{#each}} blocks, mustaches, text. */
 /** This still accepts content-view, div and scroll-view, and rejects Foo, :header, @arg, this.foo and foo.bar. */
 function getParentName(n) {
@@ -14,9 +15,9 @@ export default createPlugin((context) => ({
     // '*': (node) => {
     // if('GlimmerElementNode' !== node.type) return
     GlimmerElementNode(node) {
-        const allowedParents = getAllowedParents(node.tag);
+        const is = getIs(node), allowedParents = getAllowedParents(node.tag, is);
         if (!allowedParents)
             return;
-        validate(node.tag, getParentName, allowedParents, context, node);
+        validate(is ? `${node.tag}[is=${is}]` : node.tag, getParentName, allowedParents, context, node);
     },
 }));

@@ -1508,10 +1508,15 @@
           "customElement": true,
           "name": "PlainButton",
           "tagName": "plain-button",
-          "description": "",
+          "description": "Experimental: A control that starts an action. Styled without a border or fill, just its content. It may be removed in the future.",
           "superclass": {
             "name": "HTMLButtonElement"
-          }
+          },
+          "attributes": [
+            {
+              "name": "control-size"
+            }
+          ]
         }
       ],
       "exports": [
@@ -1714,7 +1719,7 @@
           "customElement": true,
           "name": "SearchView",
           "tagName": "search-view",
-          "description": "",
+          "description": "Experimental: A pill-shaped search field. It only renders the field and does not filter anything, so your app handles the input. It may be removed in the future.",
           "superclass": {
             "name": "HTMLInputElement"
           }
@@ -1916,6 +1921,14 @@
           "superclass": {
             "name": "HTMLElement"
           },
+          "attributes": [
+            {
+              "name": "edge"
+            },
+            {
+              "name": "stuck"
+            }
+          ],
           "slots": [
             {
               "name": "",

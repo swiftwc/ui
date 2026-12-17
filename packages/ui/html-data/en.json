@@ -709,7 +709,20 @@
     },
     {
       "name": "plain-button",
-      "description": "```ts\ninterface PlainButtonSignature {}\n\nclass PlainButton extends HTMLButtonElement<PlainButtonSignature> {}\n\ndeclare global {\n  interface HTMLButtonElement {\n    is: 'plain-button' // <button is=\"plain-button\"></button>\n  }\n}\n\n```\n"
+      "references": [
+        {
+          "name": "Documentation",
+          "url": "https://swiftwc.github.io/ui/web-components/plain-button"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "control-size",
+          "description": "Value Type: ControlSize\nDescription: Sets the size for this control.",
+          "valueSet": "ControlSize"
+        }
+      ],
+      "description": "Experimental: A control that starts an action. Styled without a border or fill, just its content. It may be removed in the future.\n---\n\n```ts\ninterface PlainButtonSignature {\n  Attributes: {\n    'control-size'?: ControlSize // Sets the size for this control.\n  }\n}\n\nclass PlainButton extends HTMLButtonElement<PlainButtonSignature> {}\n\ndeclare global {\n  interface HTMLButtonElement {\n    is: 'plain-button' // <button is=\"plain-button\"></button>\n  }\n}\n\n```\n\n### **Examples:**\n**Use the `is` attribute to style a `button` as a plain button:**\n```html\n<button is=\"plain-button\"><label-view title=\"Tap Me\"></label-view></button>\n\n```\n"
     },
     {
       "name": "progress-view",
@@ -783,7 +796,13 @@
     },
     {
       "name": "search-view",
-      "description": "```ts\ninterface SearchViewSignature {}\n\nclass SearchView extends HTMLInputElement<SearchViewSignature> {}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'search-view': SearchView // <search-view></search-view>\n  }\n}\n\n```\n"
+      "references": [
+        {
+          "name": "Documentation",
+          "url": "https://swiftwc.github.io/ui/web-components/search-view"
+        }
+      ],
+      "description": "Experimental: A pill-shaped search field. It only renders the field and does not filter anything, so your app handles the input. It may be removed in the future.\n---\n\n```ts\ninterface SearchViewSignature {}\n\nclass SearchView extends HTMLInputElement<SearchViewSignature> {}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'search-view': SearchView // <search-view></search-view>\n  }\n}\n\n```\n\n### **Examples:**\n**Use the `is` attribute to style an `input` as a search view:**\n```html\n<input is=\"search-view\" placeholder=\"Search\" />\n\n```\n"
     },
     {
       "name": "section-view",
@@ -841,7 +860,19 @@
           "url": "https://swiftwc.github.io/ui/web-components/sticky-container"
         }
       ],
-      "description": "A container view that stays pinned to the top while its screen scrolls. It gets a stuck attribute while pinned.\n---\n\n```ts\ninterface StickyContainerSignature {\n  Slots: {\n    default: HTMLElement[] // The default slot\n  }\n}\n\nclass StickyContainer extends HTMLElement<StickyContainerSignature> {}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'sticky-container': StickyContainer // <sticky-container></sticky-container>\n  }\n}\n\n```\n"
+      "attributes": [
+        {
+          "name": "edge",
+          "description": "Value Type: “navbar”\nDescription: Pins the container under the navigation bar",
+          "values": [
+            {
+              "name": "navbar",
+              "description": "Pins the container under the navigation bar"
+            }
+          ]
+        }
+      ],
+      "description": "A container view that stays pinned to the top while its screen scrolls. It gets a stuck attribute while pinned.\n---\n\n```ts\ninterface StickyContainerSignature {\n  Attributes: {\n    edge?: 'navbar' // Pins the container under the navigation bar\n    readonly stuck?: boolean // Set by the component while it is pinned. Read it or style it, don't set it\n  }\n\n  Slots: {\n    default: HTMLElement[] // The default slot\n  }\n}\n\nclass StickyContainer extends HTMLElement<StickyContainerSignature> {}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'sticky-container': StickyContainer // <sticky-container></sticky-container>\n  }\n}\n\n```\n"
     },
     {
       "name": "tab-bar",

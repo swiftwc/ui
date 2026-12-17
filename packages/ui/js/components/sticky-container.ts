@@ -4,6 +4,9 @@ import { debug, onoff } from '../internal/utils/index.ts'
 /**
  * @summary A container view that stays pinned to the top while its screen scrolls. It gets a stuck attribute while pinned.
  *
+ * @attr {navbar} edge — Pins the container under the navigation bar
+ * @attr {boolean} readonly stuck — Set by the component while it is pinned. Read it or style it, don't set it
+ *
  * @slot — The default slot
  */
 export class StickyContainer extends HTMLElement {

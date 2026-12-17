@@ -386,6 +386,11 @@ type FrameInlineLength =
 type BackgroundStyle = 'initial'
 // ---cut---
 interface StickyContainerSignature {
+  Attributes: {
+    edge?: 'navbar' // Pins the container under the navigation bar
+    readonly stuck?: boolean // Set by the component while it is pinned. Read it or style it, don't set it
+  }
+
   Slots: {
     default: HTMLElement[] // The default slot
   }

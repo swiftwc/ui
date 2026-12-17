@@ -2,7 +2,7 @@
 
 # PlainButton
 
-######
+###### Experimental: A control that starts an action. Styled without a border or fill, just its content. It may be removed in the future.
 
 ```ts twoslash
 // @noErrors
@@ -385,7 +385,11 @@ type FrameInlineLength =
 /** One of the BackgroundStyle values. [See all values](/installation/html-data.json) */
 type BackgroundStyle = 'initial'
 // ---cut---
-interface PlainButtonSignature {}
+interface PlainButtonSignature {
+  Attributes: {
+    'control-size'?: ControlSize // Sets the size for this control.
+  }
+}
 
 class PlainButton extends HTMLButtonElement<PlainButtonSignature> {}
 
@@ -399,5 +403,13 @@ declare global {
 <!-- #endregion pre -->
 
 <!-- #region post -->
+
+## Topics
+
+**Use the `is` attribute to style a `button` as a plain button:**
+
+```html
+<button is="plain-button"><label-view title="Tap Me"></label-view></button>
+```
 
 <!-- #endregion post -->

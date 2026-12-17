@@ -279,6 +279,7 @@ const attrValueDescriptions: Record<string, Record<string, string>> = {
   },
   'navigation-link-indicator-visibility': { hidden: 'Hides accessories like the chevron on navigation-link buttons inside' },
   'preferred-root-disclosure-style': { sidebar: 'Disclosure groups at the root get the sidebar look' },
+  edge: { navbar: 'Pins the container under the navigation bar' },
   'truncation-mode': { tail: 'Cuts overflowing text and ends it with an ellipsis' },
   'date-picker-style': {
     graphical: 'A calendar-style picker. Not implemented yet: it currently renders the same segmented field as `field`',
@@ -509,15 +510,20 @@ async function readClassTags(cls: ClassDeclaration, is: string, decl: CustomElem
       case 'attr': {
         if (!tag.description || !name) break
 
-        const attr: VsHtmlDataAttr = { name: (type ? name.slice(name.lastIndexOf('}') + 1) : name).trim() }
+        // `@attr {boolean} readonly stuck`: the component sets it, apps only read it
+        const [, readonlyMark, attrName] = /^(readonly\s+)?(.*)$/.exec((type ? name.slice(name.lastIndexOf('}') + 1) : name).trim()) ?? [],
+          isReadonly = !!readonlyMark
+
+        const attr: VsHtmlDataAttr = { name: attrName }
 
         if (description) attr.description = `\nDescription: ${description}`
 
         ;(decl.attributes ??= []).push({ name: attr.name })
 
-        if (type) sig.attrs.push(`    ${formatProp(attr.name)}?: ${applyType(attr, type, description)}${description ? ` // ${description}` : ''}`)
+        if (type) sig.attrs.push(`    ${isReadonly ? 'readonly ' : ''}${formatProp(attr.name)}?: ${applyType(attr, type, description)}${description ? ` // ${description}` : ''}`)
 
-        ;(htmlDataTag.attributes ??= []).push(attr)
+        // html-data has no read-only flag, so a read-only attribute is left out and autocomplete never offers it
+        if (!isReadonly) (htmlDataTag.attributes ??= []).push(attr)
         break
       }
     }

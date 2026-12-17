@@ -2,7 +2,7 @@
 
 # SearchView
 
-######
+###### Experimental: A pill-shaped search field. It only renders the field and does not filter anything, so your app handles the input. It may be removed in the future.
 
 ```ts twoslash
 // @noErrors
@@ -399,5 +399,13 @@ declare global {
 <!-- #endregion pre -->
 
 <!-- #region post -->
+
+## Topics
+
+**Use the `is` attribute to style an `input` as a search view:**
+
+```html
+<input is="search-view" placeholder="Search" />
+```
 
 <!-- #endregion post -->

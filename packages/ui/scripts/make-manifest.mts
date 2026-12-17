@@ -145,7 +145,7 @@ const range = (n: number, fmt = (i: number) => String(i)) => Array.from({ length
     }
 
     const parts = text.split('|').map((s) => s.trim().replace(/['"`]/g, ''))
-    if (parts.length > 1) attr.values = parts.map((name) => ({ name }))
+    if (parts.length > 1) attr.values = parts.map((name) => (attrValueDescriptions[attr.name]?.[name] ? { name, description: attrValueDescriptions[attr.name][name] } : { name }))
 
     attr.description = `Value Type: ${parts.length > 1 ? `“${parts.join('” | “')}”` : text}${desc ? `\nDescription: ${desc}` : ''}`
 
@@ -260,6 +260,15 @@ const listDescriptions: Record<string, Record<string, string>> = {
 
 /** Accepted values that are not in the SCSS `*-list` variables (those also drive CSS loops, so they must not grow). */
 const extraListValues: Record<string, string[]> = { PickerStyle: ['automatic'] }
+
+/** Descriptions for inline JSDoc unions (`@type {"a"|"b"}`), keyed by attribute name, then value. */
+const attrValueDescriptions: Record<string, Record<string, string>> = {
+  'date-picker-style': {
+    graphical: 'A calendar-style picker. Not implemented yet: it currently renders the same segmented field as `field`',
+    field: 'Segmented month, day and year inputs in the order of the page language',
+    automatic: 'The default: used when `date-picker-style` is missing or unknown. Currently the same as `field`',
+  },
+}
 
 const asList = (v: unknown) => [v].flat() as string[],
   names = (key: string) => {

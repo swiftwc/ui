@@ -170,13 +170,16 @@
           "description": "Value Type: “graphical” | “field” | “automatic”\nDescription: The style of this element",
           "values": [
             {
-              "name": "graphical"
+              "name": "graphical",
+              "description": "A calendar-style picker. Not implemented yet: it currently renders the same segmented field as `field`"
             },
             {
-              "name": "field"
+              "name": "field",
+              "description": "Segmented month, day and year inputs in the order of the page language"
             },
             {
-              "name": "automatic"
+              "name": "automatic",
+              "description": "The default: used when `date-picker-style` is missing or unknown. Currently the same as `field`"
             }
           ]
         },

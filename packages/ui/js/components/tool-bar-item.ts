@@ -2,6 +2,7 @@ import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
 import { adaptiveSlot } from '../internal/decorators/index.ts'
 import { debug, ensurePlaceholder, onoff, touchGlassListeners } from '../internal/utils/index.ts'
 import { Snapshot } from '../internal/snapshot/index.ts'
+import { I18n } from '../i18n/index.ts'
 
 /**
  * @summary A view placed in the toolbar or navigation bar.
@@ -57,6 +58,20 @@ export class ToolBarItem extends HTMLElement {
 
   connectedCallback() {
     debug(`${ToolBarItem.name} ⚡️ connect`)
+
+    CleanupRegistry.register(
+      this,
+      onoff(
+        'localechange',
+        () => {
+          const role = this.getAttribute('data-previous-slot') ?? this.getAttribute('slot') ?? ''
+
+          if (['confirmation-action', 'cancellation-action'].includes(role))
+            ensurePlaceholder(this.querySelector<HTMLElement>(':scope>button:not(:has(> :not([slot])))'), role, this.getAttribute('title-key'), Snapshot.config)
+        },
+        I18n.on
+      ).on()
+    )
 
     CleanupRegistry.register(
       this,

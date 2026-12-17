@@ -1,5 +1,5 @@
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
-import { debug, ensurePlaceholder, onoff, touchGlassListeners } from '../internal/utils/index.ts'
+import { debug, ensurePlaceholder, ensurePlaceholderOnLocaleChange, onoff, touchGlassListeners } from '../internal/utils/index.ts'
 import { ButtonBase, type AttributeRecord } from '../internal/polyfill/base.ts'
 import { Snapshot } from '../internal/snapshot/index.ts'
 
@@ -33,6 +33,8 @@ export class GlassProminentButton extends ButtonBase {
 
   static override polyfillConnectedCallback(el: ButtonBase) {
     debug(`${GlassProminentButton.name} ⚡️ connect`)
+
+    CleanupRegistry.register(el, ensurePlaceholderOnLocaleChange(el, () => Snapshot.config))
 
     CleanupRegistry.register(
       el,

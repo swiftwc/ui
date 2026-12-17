@@ -1,5 +1,5 @@
 import { CleanupRegistry } from '../internal/class/cleanup-registry.ts'
-import { debug, ensurePlaceholder } from '../internal/utils/index.ts'
+import { debug, ensurePlaceholder, ensurePlaceholderOnLocaleChange } from '../internal/utils/index.ts'
 import { ButtonBase, type AttributeRecord } from '../internal/polyfill/base.ts'
 import { Snapshot } from '../internal/snapshot/index.ts'
 
@@ -33,6 +33,8 @@ export class BorderlessButton extends ButtonBase {
 
   static override polyfillConnectedCallback(el: BorderlessButton) {
     debug(`${BorderlessButton.name} ⚡️ connect`)
+
+    CleanupRegistry.register(el, ensurePlaceholderOnLocaleChange(el, () => Snapshot.config))
 
     el.tabIndex = 0
   }

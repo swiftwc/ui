@@ -151,7 +151,7 @@ const clean = async (md: string, srcDir: string): Promise<string> => {
 
 /** Collapses the long numeric runs of the FrameInlineLength enum (`'1', // 1rem` … `'100cqi', // 100cqi`) into one comment line each. Used for llms-full.txt only. */
 const compactLengths = (md: string): string =>
-  md.replace(/enum FrameInlineLength \{\n([\s\S]*?)\n\}/, (_, body: string) => {
+  md.replace(/enum (FrameInlineLength|ReadableLength) \{\n([\s\S]*?)\n\}/g, (_, kind: string, body: string) => {
     const out: string[] = []
 
     let run: { unit: string; from: number; to: number } | undefined
@@ -186,7 +186,7 @@ const compactLengths = (md: string): string =>
 
     flush()
 
-    return `enum FrameInlineLength {\n${out.join('\n')}\n}`
+    return `enum ${kind} {\n${out.join('\n')}\n}`
   })
 
 const summaryOf = (body: string): string => {

@@ -321,6 +321,8 @@ const asList = (v: unknown) => [v].flat() as string[],
       }
     })
 
+const frameLengths = [...range(101).map((n) => ({ name: n, description: `${n}rem` })), ...range(101, (i) => `${i}cqi`).map((n) => ({ name: n, description: n }))]
+
 const htmlData: VsHtmlDataV1 = {
   version: 1.1,
   tags: [],
@@ -375,7 +377,11 @@ const htmlData: VsHtmlDataV1 = {
     },
     {
       name: 'FrameInlineLength',
-      values: [{ name: 'infinity', description: '100%' }, ...range(101).map((n) => ({ name: n, description: `${n}rem` })), ...range(101, (i) => `${i}cqi`).map((n) => ({ name: n, description: n }))],
+      values: [{ name: 'infinity', description: '100%' }, ...frameLengths],
+    },
+    {
+      name: 'ReadableLength', // like FrameInlineLength but without `infinity`: `v-stack[readable]` has no rule for it. A bare `readable` is valid too
+      values: frameLengths,
     },
     {
       name: 'BackgroundStyle',

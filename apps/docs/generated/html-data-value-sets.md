@@ -293,6 +293,7 @@ enum PickerStyle {
   'radio-group', // All options shown as a group of radio buttons
   palette, // The options shown as a palette of images (see `data-src`)
   tabs, // The options shown as tabs
+  automatic, // The default: used when `picker-style` is missing or unknown. Always set an explicit style
 }
 ```
 

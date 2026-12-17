@@ -238,6 +238,7 @@ const listDescriptions: Record<string, Record<string, string>> = {
     'radio-group': 'All options shown as a group of radio buttons',
     palette: 'The options shown as a palette of images (see `data-src`)',
     tabs: 'The options shown as tabs',
+    automatic: 'The default: used when `picker-style` is missing or unknown. Always set an explicit style',
   },
   LabelStyle: {
     'icon-only': 'Shows only the icon, the title text is hidden',
@@ -256,6 +257,9 @@ const listDescriptions: Record<string, Record<string, string>> = {
   },
   TableStyle: { inset: 'Inset table' },
 }
+
+/** Accepted values that are not in the SCSS `*-list` variables (those also drive CSS loops, so they must not grow). */
+const extraListValues: Record<string, string[]> = { PickerStyle: ['automatic'] }
 
 const asList = (v: unknown) => [v].flat() as string[],
   names = (key: string) => {
@@ -278,7 +282,7 @@ const asList = (v: unknown) => [v].flat() as string[],
 
       return {
         name,
-        values: names(k).map((value) => {
+        values: [...names(k), ...(extraListValues[name] ?? [])].map((value) => {
           const description = listDescriptions[name]?.[value]
 
           return description ? { name: value, description } : { name: value }

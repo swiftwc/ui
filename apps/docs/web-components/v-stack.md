@@ -122,7 +122,7 @@ type InlinePlacement = 'fill' | 'leading fill' | 'fill leading' | 'fill space-be
 /** One of the BlockPlacement values. [See all values](/installation/html-data.json) */
 type BlockPlacement = 'fill' | 'leading fill' | 'fill leading' | 'space-between fill'
 /** One of the PickerStyle values. [See all values](/installation/html-data.json) */
-type PickerStyle = 'menu' | 'inline' | 'navigation-link' | 'sheet' | 'radio-group' | 'palette' | 'tabs'
+type PickerStyle = 'menu' | 'inline' | 'navigation-link' | 'sheet' | 'radio-group' | 'palette' | 'tabs' | 'automatic'
 /** One of the LabelStyle values. [See all values](/installation/html-data.json) */
 type LabelStyle = 'icon-only' | 'title-only' | 'title-and-icon'
 /** One of the ListStyle values. [See all values](/installation/html-data.json) */

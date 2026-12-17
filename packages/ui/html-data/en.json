@@ -1721,6 +1721,10 @@
         {
           "name": "tabs",
           "description": "The options shown as tabs"
+        },
+        {
+          "name": "automatic",
+          "description": "The default: used when `picker-style` is missing or unknown. Always set an explicit style"
         }
       ]
     },

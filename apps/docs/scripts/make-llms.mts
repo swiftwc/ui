@@ -149,6 +149,46 @@ const clean = async (md: string, srcDir: string): Promise<string> => {
     .trim()
 }
 
+/** Collapses the long numeric runs of the FrameInlineLength enum (`'1', // 1rem` … `'100cqi', // 100cqi`) into one comment line each. Used for llms-full.txt only. */
+const compactLengths = (md: string): string =>
+  md.replace(/enum FrameInlineLength \{\n([\s\S]*?)\n\}/, (_, body: string) => {
+    const out: string[] = []
+
+    let run: { unit: string; from: number; to: number } | undefined
+
+    const flush = () => {
+      if (!run) return
+
+      if (run.to - run.from < 4) for (let n = run.from; n <= run.to; n++) out.push(`  '${n}${run.unit}',`)
+      else out.push(`  // '${run.from}${run.unit}' to '${run.to}${run.unit}': every whole number (${run.unit ? `${run.unit} units` : 'rem'})`)
+
+      run = undefined
+    }
+
+    for (const line of body.split('\n')) {
+      const m = /^\s*'(\d+)([a-z%]*)',/.exec(line)
+
+      if (!m) {
+        flush()
+        out.push(line)
+
+        continue
+      }
+
+      const n = +m[1]
+
+      if (run && run.unit === m[2] && run.to + 1 === n) run.to = n
+      else {
+        flush()
+        run = { unit: m[2], from: n, to: n }
+      }
+    }
+
+    flush()
+
+    return `enum FrameInlineLength {\n${out.join('\n')}\n}`
+  })
+
 const summaryOf = (body: string): string => {
   const h6 = /^#{6} (.+)$/m.exec(body)
 
@@ -175,7 +215,7 @@ const load = async (srcDir: string, file: string): Promise<Page | undefined> => 
 
   if (!existsSync(path)) return
 
-  const body = await clean(await resolveIncludes(await readFile(path, 'utf8'), dirname(path)), srcDir),
+  const body = compactLengths(await clean(await resolveIncludes(await readFile(path, 'utf8'), dirname(path)), srcDir)),
     title = /^# (.+)$/m.exec(body)?.[1].trim() ?? file
 
   return { file, url: urlFor(file), title, summary: summaryOf(body), body }

@@ -32,6 +32,8 @@
   "scripts": {
     "build": "npm run clean && npm run build:ts",
     "build:ts": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "build:ts:watch": "tsc --watch",
     "prepublishOnly": "npm run build",
     "clean": "rm -rf generated",
@@ -44,6 +46,9 @@
     "format": "prettier . --cache --write"
   },
   "devDependencies": {
-    "@typescript-eslint/utils": "^8.59.2"
+    "@html-eslint/eslint-plugin": "^0.60.0",
+    "@html-eslint/parser": "^0.60.0",
+    "@typescript-eslint/utils": "^8.59.2",
+    "vitest": "^4.1.12"
   }
 }

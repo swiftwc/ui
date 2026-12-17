@@ -12,6 +12,7 @@ import type { Plugin } from 'vite'
 import { defineConfig } from 'vitepress'
 import { groupIconMdPlugin, groupIconVitePlugin } from 'vitepress-plugin-group-icons'
 import { tabsMarkdownPlugin } from 'vitepress-plugin-tabs'
+import { generateLlms } from '../scripts/make-llms.mts'
 import data from '../../../packages/ui/custom-elements/en.json' with { type: 'json' }
 import pkg from '../../../packages/ui/package.json' with { type: 'json' }
 
@@ -180,6 +181,9 @@ export default defineConfig({
   },
 
   cleanUrls: true,
+
+  // writes llms.txt and llms-full.txt into the build output
+  buildEnd: ({ srcDir, outDir, site }) => generateLlms({ srcDir, outDir, title: site.title, description: site.description }),
 
   base: '/',
 

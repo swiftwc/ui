@@ -1,6 +1,7 @@
 // Regenerates the docs page "What Goes Where" (apps/docs/what-goes-where.md) from the lint plugin's rule table (single source of truth).
-// Usage (in apps/docs): npm run codegen:what-goes-where   (build the plugin first: npm run build -w packages/eslint-plugin)
+// Usage (in apps/docs): npm run codegen:what-goes-where   (build the plugin first: npm run build in packages/eslint-plugin)
 import { writeFileSync } from 'node:fs'
+// @ts-expect-error the plugin build has no declaration files
 import { DIRECT_PARENT_RULES } from '../../../packages/eslint-plugin/generated/index.js'
 
 const FILE = new URL('../what-goes-where.md', import.meta.url)

@@ -1,0 +1,208 @@
+// Generates /llms.txt (an index) and /llms-full.txt (all pages in one Markdown file) for AI tools.
+// Runs at the end of every docs build (`buildEnd` in .vitepress/config.ts) and writes into the build output,
+// so the files are always in sync with the pages and nothing generated is committed.
+import { existsSync } from 'node:fs'
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
+import { dirname, extname, join, resolve } from 'node:path'
+
+const SITE = 'https://swiftwc.dev'
+
+/** Guide pages, in reading order (paths relative to the docs source folder). Missing files are skipped. */
+const GUIDES = [
+  'intro.md',
+  'installation/index.md',
+  'installation/editor-setup.md',
+  'installation/editor-setup/manual.md',
+  'installation/editor-setup/emberjs.md',
+  'installation/frameworks/vite.md',
+  'installation/frameworks/angular.md',
+  'installation/frameworks/emberjs.md',
+  'installation/app-layout.md',
+  'what-goes-where.md',
+  'installation/html-data.json.md',
+]
+
+type Page = { file: string; url: string; title: string; summary: string; body: string }
+
+const urlFor = (file: string) => {
+  const path = file.replace(/\.md$/, '').replace(/(^|\/)index$/, '$1')
+
+  return `${SITE}/${path}`
+}
+
+/** Replaces `<!--@include: path-->` with the included file (relative to the including page). */
+const resolveIncludes = async (text: string, dir: string): Promise<string> => {
+  const re = /<!--@include:\s*([^>]+?)\s*-->/g
+
+  let out = text
+
+  for (const [whole, rel] of text.matchAll(re)) {
+    const file = resolve(dir, rel)
+
+    out = out.replace(whole, existsSync(file) ? await readFile(file, 'utf8') : '')
+  }
+
+  return out
+}
+
+/** Removes everything outside the page content that is only useful to the website (not to a reader of plain text). */
+const clean = async (md: string, srcDir: string): Promise<string> => {
+  const lines = md
+    .replace(/^---\n[\s\S]*?\n---\n/, '') // frontmatter
+    .replace(/^[ \t]*<!--[\s\S]*?-->[ \t]*\n/gm, '') // whole-line comments, region markers
+    .replace(/<!--[\s\S]*?-->/g, '') // inline comments
+    .split('\n')
+
+  const out: string[] = []
+
+  let fence: { mark: string; twoslash: boolean; buf: string[] } | undefined,
+    skippingSection = false
+
+  for (const line of lines) {
+    if (fence) {
+      if (line.trim().startsWith(fence.mark)) {
+        // twoslash blocks keep only what is shown on the page: everything after `// ---cut---`
+        const cut = fence.buf.findIndex((l) => l.trim() === '// ---cut---'),
+          shown = (cut === -1 ? fence.buf : fence.buf.slice(cut + 1)).filter((l) => !/^\/\/ @[a-zA-Z]+/.test(l.trim()))
+
+        out.push(...shown, line)
+
+        fence = undefined
+      } else fence.buf.push(line)
+
+      continue
+    }
+
+    const open = /^\s*(`{3,}|~{3,})(.*)$/.exec(line)
+
+    if (open) {
+      if (!skippingSection) {
+        fence = { mark: open[1], twoslash: /twoslash/.test(open[2]), buf: [] }
+
+        out.push(
+          line
+            .replace(/\s+twoslash\b.*$/, '')
+            .replace(/\s*\[[^\]]*\]\s*$/, '')
+            .replace(/\{[\d,-]+\}/, '')
+        )
+      } else fence = { mark: open[1], twoslash: false, buf: [] }
+
+      if (skippingSection) fence.buf = []
+
+      continue
+    }
+
+    if (/^#{6}\s*$/.test(line)) continue
+
+    if (/^## /.test(line)) skippingSection = /^## Try It\s*$/.test(line)
+
+    if (skippingSection) continue
+
+    if (/^\{%.*%\}\s*$/.test(line)) continue // demo / example embeds
+
+    const imp = /^<<<\s+@\/(\S+?)(\{[^}]*\})?\s*$/.exec(line) // code import: <<< @/public/examples/x.html{19}
+
+    if (imp) {
+      const file = join(srcDir, imp[1])
+
+      if (existsSync(file)) out.push('```' + (extname(file).slice(1) || ''), (await readFile(file, 'utf8')).trimEnd(), '```')
+
+      continue
+    }
+
+    const container = /^:{3,}\s*([\w-]+)?\s*(.*)$/.exec(line)
+
+    if (container) {
+      const [, name = '', rest] = container
+
+      const title = rest
+        .replace(/\{[^}]*\}\s*$/, '')
+        .replace(/&nbsp;/g, '')
+        .trim()
+
+      if (title && ['details', 'info', 'tip', 'warning', 'danger'].includes(name)) out.push(`**${title}**`)
+
+      continue
+    }
+
+    const tab = /^==\s+(.+)$/.exec(line)
+
+    if (tab) {
+      out.push(`**${tab[1]}**`)
+
+      continue
+    }
+
+    // strip HTML tags outside inline code, make site links absolute
+    out.push(
+      line
+        .split(/(`[^`]*`)/)
+        .map((part, i) => (i % 2 ? part : part.replace(/<\/?[a-zA-Z][^>]*>/g, '')))
+        .join('')
+        .replace(/\]\(\//g, `](${SITE}/`)
+    )
+  }
+
+  return out
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+}
+
+const summaryOf = (body: string): string => {
+  const h6 = /^#{6} (.+)$/m.exec(body)
+
+  if (h6) return tidy(h6[1])
+
+  const para = body
+    .replace(/^(`{3,}|~{3,})[\s\S]*?^\1/gm, '') // code blocks are not summaries
+    .split('\n\n')
+    .map((p) => p.trim())
+    .find((p) => p && !p.startsWith('#') && !p.startsWith('```') && !p.startsWith('|') && !p.startsWith('*This'))
+
+  return tidy(para ?? '')
+}
+
+/** One line, no emphasis marks, cut at a word boundary. */
+const tidy = (text: string): string => {
+  const one = text.replace(/[_*]/g, '').replace(/\s+/g, ' ').trim()
+
+  return one.length <= 200 ? one : one.slice(0, 200).replace(/\s+\S*$/, '') + '…'
+}
+
+const load = async (srcDir: string, file: string): Promise<Page | undefined> => {
+  const path = join(srcDir, file)
+
+  if (!existsSync(path)) return
+
+  const body = await clean(await resolveIncludes(await readFile(path, 'utf8'), dirname(path)), srcDir),
+    title = /^# (.+)$/m.exec(body)?.[1].trim() ?? file
+
+  return { file, url: urlFor(file), title, summary: summaryOf(body), body }
+}
+
+export async function generateLlms({ srcDir, outDir, title, description }: { srcDir: string; outDir: string; title: string; description: string }) {
+  const guides = (await Promise.all(GUIDES.map((f) => load(srcDir, f)))).filter((p): p is Page => !!p)
+
+  const componentFiles = (await readdir(join(srcDir, 'web-components'))).filter((f) => f.endsWith('.md') && f !== 'index.md').sort()
+
+  const components = (await Promise.all(componentFiles.map((f) => load(srcDir, `web-components/${f}`)))).filter((p): p is Page => !!p)
+
+  const line = (p: Page) => `- [${p.title}](${p.url})${p.summary ? `: ${p.summary}` : ''}`
+
+  const head = `# ${title}\n\n> ${description}\n\n`
+
+  const index =
+    head +
+    `The full documentation in a single file: ${SITE}/llms-full.txt\n\n` +
+    `## Guides\n\n${guides.map(line).join('\n')}\n\n` +
+    `## Web components\n\n${components.map(line).join('\n')}\n`
+
+  const full = head + [...guides, ...components].map((p) => `---\n\nSource: ${p.url}\n\n${p.body}\n`).join('\n')
+
+  await mkdir(outDir, { recursive: true })
+  await writeFile(join(outDir, 'llms.txt'), index)
+  await writeFile(join(outDir, 'llms-full.txt'), full)
+
+  console.log(`llms.txt (${guides.length + components.length} pages), llms-full.txt (${Math.round(full.length / 1024)} KB)`)
+}

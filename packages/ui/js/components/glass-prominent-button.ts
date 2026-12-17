@@ -18,7 +18,7 @@ export class GlassProminentButton extends ButtonBase {
     return [
       /**
        * A value that describes the purpose of a button
-       * @type {destructive|confirm}
+       * @type {destructive|confirm|cancel|close}
        */
       'role',
       'title-key',
@@ -34,7 +34,10 @@ export class GlassProminentButton extends ButtonBase {
   static override polyfillConnectedCallback(el: ButtonBase) {
     debug(`${GlassProminentButton.name} ⚡️ connect`)
 
-    CleanupRegistry.register(el, ensurePlaceholderOnLocaleChange(el, () => Snapshot.config))
+    CleanupRegistry.register(
+      el,
+      ensurePlaceholderOnLocaleChange(el, () => Snapshot.config)
+    )
 
     CleanupRegistry.register(
       el,

@@ -16,6 +16,7 @@ export default [
     rules: {
       ...swiftwc.configs.recommended.rules,
       'swiftwc/allowed-tags': 'error', //['error', { allowed: ['div', 'span', 'my-button', 'my-card'] }],
+      'swiftwc/valid-attribute-values': 'error',
     },
   },
 ]

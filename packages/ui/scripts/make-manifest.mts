@@ -281,6 +281,13 @@ const attrValueDescriptions: Record<string, Record<string, string>> = {
   'preferred-root-disclosure-style': { sidebar: 'Disclosure groups at the root get the sidebar look' },
   'column-visibility': { 'double-column': 'Two columns on large screens: the sidebar and one content area that fills the rest' },
   'preferred-compact-column': { content: 'The content column is the first screen on small sizes, and the sidebar becomes a drawer in the mid-width band' },
+  role: {
+    destructive: 'A destructive action. Gets the destructive look and a "Delete" label',
+    confirm: 'Confirms the action. Gets a "Confirm" label',
+    cancel: 'Cancels the action. Gets a "Cancel" label',
+    close: 'Closes the view. Gets a "Close" label, or "OK" inside an alert dialog',
+  },
+  'preferred-compact-template': { '*': 'Every column after the first is shown as a grid, with no named areas' },
   edge: { navbar: 'Pins the container under the navigation bar' },
   'truncation-mode': { tail: 'Cuts overflowing text and ends it with an ellipsis' },
   'date-picker-style': {

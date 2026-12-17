@@ -592,7 +592,7 @@ type BackgroundStyle = 'initial'
 interface BorderedProminentButtonSignature {
   Attributes: {
     'control-size'?: ControlSize // Sets the size for this control.
-    role?: 'destructive' | 'confirm' // A value that describes the purpose of a button
+    role?: 'destructive' | 'confirm' | 'cancel' | 'close' // A value that describes the purpose of a button
     'title-key'?: string
   }
 

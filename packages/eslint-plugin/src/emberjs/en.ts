@@ -1,6 +1,8 @@
-import { createPlugin, getAllowedParents, validate } from '../index.js'
+import { createPlugin, getAllowedParents, validate, validateAttributeValue } from '../index.js'
 
-type GlimmerNode = { type: string; tag?: string; attributes?: { name: string; value?: { type?: string; chars?: string } }[]; parent?: GlimmerNode }
+type GlimmerAttr = { name: string; value?: { type?: string; chars?: string } }
+
+type GlimmerNode = { type: string; tag?: string; attributes?: GlimmerAttr[]; parent?: GlimmerNode }
 
 const getIs = (n: GlimmerNode) => n.attributes?.find(({ name }) => name === 'is')?.value?.chars
 
@@ -14,14 +16,25 @@ function getParentName(n: GlimmerNode): string | undefined {
   return undefined
 }
 
-export default createPlugin((context) => ({
-  // '*': (node) => {
-  // if('GlimmerElementNode' !== node.type) return
-  GlimmerElementNode(node: GlimmerNode) {
-    const is = getIs(node),
-      allowedParents = getAllowedParents(node.tag!, is)
-    if (!allowedParents) return
+export default createPlugin({
+  allowedTags: (context) => ({
+    GlimmerElementNode(node: GlimmerNode) {
+      const is = getIs(node),
+        allowedParents = getAllowedParents(node.tag!, is)
+      if (!allowedParents) return
 
-    validate(is ? `${node.tag}[is=${is}]` : node.tag!, getParentName, allowedParents, context, node)
-  },
-}))
+      validate(is ? `${node.tag}[is=${is}]` : node.tag!, getParentName, allowedParents, context, node)
+    },
+  }),
+
+  validAttributeValues: (context) => ({
+    GlimmerElementNode(node: GlimmerNode) {
+      const is = getIs(node)
+
+      // only static text values; `attr={{this.x}}` and `attr="a {{b}}"` can't be known when linting
+      for (const attribute of node.attributes ?? [])
+        if (attribute.value?.type === 'GlimmerTextNode')
+          validateAttributeValue(node.tag!, is, attribute.name, attribute.value.chars, context, attribute as never)
+    },
+  }),
+})

@@ -66,9 +66,84 @@ export function validate<N extends BaseNode>(
   })
 }
 
+type HtmlDataAttr = { name: string; values?: { name: string }[]; valueSet?: string }
+
+type HtmlData = {
+  globalAttributes?: HtmlDataAttr[]
+  tags?: { name: string; attributes?: HtmlDataAttr[] }[]
+  valueSets?: { name: string; values: { name: string }[] }[]
+}
+
+/** Native attributes that SwiftWC also lists values for. Other values are valid HTML (`role="tab"`), so they are not checked. */
+const OPEN_ATTRIBUTES = new Set(['role'])
+
+let allowedValues: { global: Map<string, Set<string>>; tags: Map<string, Map<string, Set<string>>> } | undefined
+
+/**
+ * The allowed values per attribute, read from `@swiftwc/ui`'s `html-data/en.json`: the same file the editor gets for autocomplete,
+ * so there is no second list to keep in sync. An attribute without a value list (free text, booleans) is not in the maps and is never checked.
+ */
+function getAllowedValues() {
+  if (allowedValues) return allowedValues
+
+  const data: HtmlData = JSON.parse(readFileSync(new URL(import.meta.resolve('@swiftwc/ui/HTMLData/en')), 'utf8')),
+    sets = new Map((data.valueSets ?? []).map((set) => [set.name, new Set(set.values.map((v) => String(v.name)))]))
+
+  const toMap = (attrs: HtmlDataAttr[] = []) => {
+    const map = new Map<string, Set<string>>()
+
+    for (const { name, values, valueSet } of attrs) {
+      const list = valueSet ? sets.get(valueSet) : values ? new Set(values.map((v) => String(v.name))) : undefined
+
+      if (list) map.set(name, list)
+    }
+
+    return map
+  }
+
+  return (allowedValues = { global: toMap(data.globalAttributes), tags: new Map((data.tags ?? []).map((tag) => [tag.name, toMap(tag.attributes)])) })
+}
+
+/**
+ * Reports an attribute whose static value is not in the allowed list.
+ * `tag` is the element name; for a customized built-in pass its `is` value as `is`, because html-data names those by their `is` value (`plain-button`).
+ * Every SwiftWC value set is closed: the lib's SCSS has one exact-match selector per value, so any other value silently does nothing.
+ * An empty value is allowed (presence attributes like `readable`), and so is any value that is not plain text (`{{...}}`).
+ */
+export function validateAttributeValue(
+  tag: string,
+  is: string | null | undefined,
+  attr: string,
+  value: string | undefined,
+  context: RuleContext<string, readonly unknown[]>,
+  node: BaseNode
+) {
+  if (!value || value.includes('{{') || OPEN_ATTRIBUTES.has(attr)) return
+
+  const { global, tags } = getAllowedValues(),
+    allowed = tags.get(is ?? tag)?.get(attr) ?? global.get(attr)
+
+  if (!allowed || allowed.has(value)) return
+
+  const list = [...allowed]
+
+  context.report({
+    node: node as unknown as TSESTree.Node,
+    messageId: 'invalidAttributeValue',
+    data: {
+      attr,
+      tag: is ? `${tag}[is=${is}]` : tag,
+      value,
+      allowed: 12 < list.length ? `${list.slice(0, 12).join(', ')}, … (${list.length - 12} more)` : list.join(', '),
+    },
+  })
+}
+
 const { name, version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
 
-export function createPlugin(create: (context: Readonly<RuleContext<string, readonly unknown[]>>) => RuleListener) {
+type Create = (context: Readonly<RuleContext<string, readonly unknown[]>>) => RuleListener
+
+export function createPlugin(create: { allowedTags: Create; validAttributeValues: Create }) {
   const plugin = {
     meta: { name, version, namespace: 'swiftwc' },
     configs: {},
@@ -80,13 +155,22 @@ export function createPlugin(create: (context: Readonly<RuleContext<string, read
           schema: [],
           messages: { disallowedTag: 'Tag <{{tag}}> is only allowed inside any of: {{allowed}}' },
         },
-        create,
+        create: create.allowedTags,
+      },
+      'valid-attribute-values': {
+        meta: {
+          type: 'problem',
+          docs: { description: 'Only allow the attribute values SwiftWC lists in its html-data', url: 'https://github.com/swiftwc/ui' },
+          schema: [],
+          messages: { invalidAttributeValue: 'Attribute {{attr}} on <{{tag}}> does not accept "{{value}}". Allowed: {{allowed}}' },
+        },
+        create: create.validAttributeValues,
       },
     },
   } satisfies Linter.Plugin
 
   Object.assign(plugin.configs, {
-    recommended: [{ plugins: { swiftwc: plugin }, rules: { 'swiftwc/allowed-tags': 'error' } }],
+    recommended: [{ plugins: { swiftwc: plugin }, rules: { 'swiftwc/allowed-tags': 'error', 'swiftwc/valid-attribute-values': 'error' } }],
   })
 
   return plugin

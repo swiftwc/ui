@@ -27,13 +27,23 @@
         },
         {
           "name": "role",
-          "description": "Value Type: “destructive” | “confirm”\nDescription: A value that describes the purpose of a button",
+          "description": "Value Type: “destructive” | “confirm” | “cancel” | “close”\nDescription: A value that describes the purpose of a button",
           "values": [
             {
-              "name": "destructive"
+              "name": "destructive",
+              "description": "A destructive action. Gets the destructive look and a \"Delete\" label"
             },
             {
-              "name": "confirm"
+              "name": "confirm",
+              "description": "Confirms the action. Gets a \"Confirm\" label"
+            },
+            {
+              "name": "cancel",
+              "description": "Cancels the action. Gets a \"Cancel\" label"
+            },
+            {
+              "name": "close",
+              "description": "Closes the view. Gets a \"Close\" label, or \"OK\" inside an alert dialog"
             }
           ]
         },
@@ -41,7 +51,7 @@
           "name": "title-key"
         }
       ],
-      "description": "A control that starts an action. Styled with a standard border, adapting to the button’s surroundings.\n---\n\n```ts\ninterface BorderedButtonSignature {\n  Attributes: {\n    'control-size'?: ControlSize // Sets the size for this control.\n    role?: 'destructive' | 'confirm' // A value that describes the purpose of a button\n    'title-key'?: string\n  }\n\n  Slots: {\n    overlay: HTMLElement[]\n  }\n}\n\nclass BorderedButton extends HTMLButtonElement<BorderedButtonSignature> {}\n\ndeclare global {\n  interface HTMLButtonElement {\n    is: 'bordered-button' // <button is=\"bordered-button\"></button>\n  }\n}\n\n```\n\n### **Examples:**\n**Use the `is` attribute to style a `button` as a bordered button:**\n```html\n<button is=\"bordered-button\">\n  <label-view system-image=\"hand-tap\" title=\"Tap Me\"></label-view>\n</button>\n\n```\n"
+      "description": "A control that starts an action. Styled with a standard border, adapting to the button’s surroundings.\n---\n\n```ts\ninterface BorderedButtonSignature {\n  Attributes: {\n    'control-size'?: ControlSize // Sets the size for this control.\n    role?: 'destructive' | 'confirm' | 'cancel' | 'close' // A value that describes the purpose of a button\n    'title-key'?: string\n  }\n\n  Slots: {\n    overlay: HTMLElement[]\n  }\n}\n\nclass BorderedButton extends HTMLButtonElement<BorderedButtonSignature> {}\n\ndeclare global {\n  interface HTMLButtonElement {\n    is: 'bordered-button' // <button is=\"bordered-button\"></button>\n  }\n}\n\n```\n\n### **Examples:**\n**Use the `is` attribute to style a `button` as a bordered button:**\n```html\n<button is=\"bordered-button\">\n  <label-view system-image=\"hand-tap\" title=\"Tap Me\"></label-view>\n</button>\n\n```\n"
     },
     {
       "name": "bordered-prominent-button",
@@ -59,13 +69,23 @@
         },
         {
           "name": "role",
-          "description": "Value Type: “destructive” | “confirm”\nDescription: A value that describes the purpose of a button",
+          "description": "Value Type: “destructive” | “confirm” | “cancel” | “close”\nDescription: A value that describes the purpose of a button",
           "values": [
             {
-              "name": "destructive"
+              "name": "destructive",
+              "description": "A destructive action. Gets the destructive look and a \"Delete\" label"
             },
             {
-              "name": "confirm"
+              "name": "confirm",
+              "description": "Confirms the action. Gets a \"Confirm\" label"
+            },
+            {
+              "name": "cancel",
+              "description": "Cancels the action. Gets a \"Cancel\" label"
+            },
+            {
+              "name": "close",
+              "description": "Closes the view. Gets a \"Close\" label, or \"OK\" inside an alert dialog"
             }
           ]
         },
@@ -73,7 +93,7 @@
           "name": "title-key"
         }
       ],
-      "description": "A control that starts an action. Styled with a prominent border, adapting to the button’s surroundings.\n---\n\n```ts\ninterface BorderedProminentButtonSignature {\n  Attributes: {\n    'control-size'?: ControlSize // Sets the size for this control.\n    role?: 'destructive' | 'confirm' // A value that describes the purpose of a button\n    'title-key'?: string\n  }\n\n  Slots: {\n    overlay: HTMLElement[]\n  }\n}\n\nclass BorderedProminentButton extends HTMLButtonElement<BorderedProminentButtonSignature> {}\n\ndeclare global {\n  interface HTMLButtonElement {\n    is: 'bordered-prominent-button' // <button is=\"bordered-prominent-button\"></button>\n  }\n}\n\n```\n\n### **Examples:**\n**Use the `is` attribute to style a `button` as a bordered prominent button:**\n```html\n<button is=\"bordered-prominent-button\">\n  <label-view system-image=\"hand-tap\" title=\"Tap Me\"></label-view>\n</button>\n\n```\n"
+      "description": "A control that starts an action. Styled with a prominent border, adapting to the button’s surroundings.\n---\n\n```ts\ninterface BorderedProminentButtonSignature {\n  Attributes: {\n    'control-size'?: ControlSize // Sets the size for this control.\n    role?: 'destructive' | 'confirm' | 'cancel' | 'close' // A value that describes the purpose of a button\n    'title-key'?: string\n  }\n\n  Slots: {\n    overlay: HTMLElement[]\n  }\n}\n\nclass BorderedProminentButton extends HTMLButtonElement<BorderedProminentButtonSignature> {}\n\ndeclare global {\n  interface HTMLButtonElement {\n    is: 'bordered-prominent-button' // <button is=\"bordered-prominent-button\"></button>\n  }\n}\n\n```\n\n### **Examples:**\n**Use the `is` attribute to style a `button` as a bordered prominent button:**\n```html\n<button is=\"bordered-prominent-button\">\n  <label-view system-image=\"hand-tap\" title=\"Tap Me\"></label-view>\n</button>\n\n```\n"
     },
     {
       "name": "borderless-button",
@@ -91,13 +111,23 @@
         },
         {
           "name": "role",
-          "description": "Value Type: “destructive” | “confirm”\nDescription: A value that describes the purpose of a button",
+          "description": "Value Type: “destructive” | “confirm” | “cancel” | “close”\nDescription: A value that describes the purpose of a button",
           "values": [
             {
-              "name": "destructive"
+              "name": "destructive",
+              "description": "A destructive action. Gets the destructive look and a \"Delete\" label"
             },
             {
-              "name": "confirm"
+              "name": "confirm",
+              "description": "Confirms the action. Gets a \"Confirm\" label"
+            },
+            {
+              "name": "cancel",
+              "description": "Cancels the action. Gets a \"Cancel\" label"
+            },
+            {
+              "name": "close",
+              "description": "Closes the view. Gets a \"Close\" label, or \"OK\" inside an alert dialog"
             }
           ]
         },
@@ -105,7 +135,7 @@
           "name": "title-key"
         }
       ],
-      "description": "A control that starts an action. Styled without any borders.\n---\n\n```ts\ninterface BorderlessButtonSignature {\n  Attributes: {\n    'control-size'?: ControlSize // Sets the size for this control.\n    role?: 'destructive' | 'confirm' // A value that describes the purpose of a button\n    'title-key'?: string\n  }\n\n  Slots: {\n    overlay: HTMLElement[]\n  }\n}\n\nclass BorderlessButton extends HTMLButtonElement<BorderlessButtonSignature> {}\n\ndeclare global {\n  interface HTMLButtonElement {\n    is: 'borderless-button' // <button is=\"borderless-button\"></button>\n  }\n}\n\n```\n\n### **Examples:**\n**Use the `is` attribute to style a `button` as a borderless button:**\n```html\n<button is=\"borderless-button\">\n  <label-view system-image=\"hand-tap\" title=\"Tap Me\"></label-view>\n</button>\n\n```\n"
+      "description": "A control that starts an action. Styled without any borders.\n---\n\n```ts\ninterface BorderlessButtonSignature {\n  Attributes: {\n    'control-size'?: ControlSize // Sets the size for this control.\n    role?: 'destructive' | 'confirm' | 'cancel' | 'close' // A value that describes the purpose of a button\n    'title-key'?: string\n  }\n\n  Slots: {\n    overlay: HTMLElement[]\n  }\n}\n\nclass BorderlessButton extends HTMLButtonElement<BorderlessButtonSignature> {}\n\ndeclare global {\n  interface HTMLButtonElement {\n    is: 'borderless-button' // <button is=\"borderless-button\"></button>\n  }\n}\n\n```\n\n### **Examples:**\n**Use the `is` attribute to style a `button` as a borderless button:**\n```html\n<button is=\"borderless-button\">\n  <label-view system-image=\"hand-tap\" title=\"Tap Me\"></label-view>\n</button>\n\n```\n"
     },
     {
       "name": "color-scheme",
@@ -301,13 +331,23 @@
         },
         {
           "name": "role",
-          "description": "Value Type: “destructive” | “confirm”\nDescription: A value that describes the purpose of a button",
+          "description": "Value Type: “destructive” | “confirm” | “cancel” | “close”\nDescription: A value that describes the purpose of a button",
           "values": [
             {
-              "name": "destructive"
+              "name": "destructive",
+              "description": "A destructive action. Gets the destructive look and a \"Delete\" label"
             },
             {
-              "name": "confirm"
+              "name": "confirm",
+              "description": "Confirms the action. Gets a \"Confirm\" label"
+            },
+            {
+              "name": "cancel",
+              "description": "Cancels the action. Gets a \"Cancel\" label"
+            },
+            {
+              "name": "close",
+              "description": "Closes the view. Gets a \"Close\" label, or \"OK\" inside an alert dialog"
             }
           ]
         },
@@ -315,7 +355,7 @@
           "name": "title-key"
         }
       ],
-      "description": "A control that starts an action. Styled with a glass border, adapting to the button’s surroundings.\n---\n\n```ts\ninterface GlassButtonSignature {\n  Attributes: {\n    'control-size'?: ControlSize // Sets the size for this control.\n    role?: 'destructive' | 'confirm' // A value that describes the purpose of a button\n    'title-key'?: string\n  }\n\n  Slots: {\n    overlay: HTMLElement[]\n  }\n}\n\nclass GlassButton extends HTMLButtonElement<GlassButtonSignature> {}\n\ndeclare global {\n  interface HTMLButtonElement {\n    is: 'glass-button' // <button is=\"glass-button\"></button>\n  }\n}\n\n```\n\n### **Examples:**\n**Use the `is` attribute to style a `button` as a glass button:**\n```html\n<button is=\"glass-button\">\n  <label-view system-image=\"hand-tap\" title=\"Tap Me\"></label-view>\n</button>\n\n```\n"
+      "description": "A control that starts an action. Styled with a glass border, adapting to the button’s surroundings.\n---\n\n```ts\ninterface GlassButtonSignature {\n  Attributes: {\n    'control-size'?: ControlSize // Sets the size for this control.\n    role?: 'destructive' | 'confirm' | 'cancel' | 'close' // A value that describes the purpose of a button\n    'title-key'?: string\n  }\n\n  Slots: {\n    overlay: HTMLElement[]\n  }\n}\n\nclass GlassButton extends HTMLButtonElement<GlassButtonSignature> {}\n\ndeclare global {\n  interface HTMLButtonElement {\n    is: 'glass-button' // <button is=\"glass-button\"></button>\n  }\n}\n\n```\n\n### **Examples:**\n**Use the `is` attribute to style a `button` as a glass button:**\n```html\n<button is=\"glass-button\">\n  <label-view system-image=\"hand-tap\" title=\"Tap Me\"></label-view>\n</button>\n\n```\n"
     },
     {
       "name": "glass-prominent-button",
@@ -333,13 +373,23 @@
         },
         {
           "name": "role",
-          "description": "Value Type: “destructive” | “confirm”\nDescription: A value that describes the purpose of a button",
+          "description": "Value Type: “destructive” | “confirm” | “cancel” | “close”\nDescription: A value that describes the purpose of a button",
           "values": [
             {
-              "name": "destructive"
+              "name": "destructive",
+              "description": "A destructive action. Gets the destructive look and a \"Delete\" label"
             },
             {
-              "name": "confirm"
+              "name": "confirm",
+              "description": "Confirms the action. Gets a \"Confirm\" label"
+            },
+            {
+              "name": "cancel",
+              "description": "Cancels the action. Gets a \"Cancel\" label"
+            },
+            {
+              "name": "close",
+              "description": "Closes the view. Gets a \"Close\" label, or \"OK\" inside an alert dialog"
             }
           ]
         },
@@ -347,7 +397,7 @@
           "name": "title-key"
         }
       ],
-      "description": "A control that starts an action. Styled with a prominent glass border, adapting to the button’s surroundings.\n---\n\n```ts\ninterface GlassProminentButtonSignature {\n  Attributes: {\n    'control-size'?: ControlSize // Sets the size for this control.\n    role?: 'destructive' | 'confirm' // A value that describes the purpose of a button\n    'title-key'?: string\n  }\n\n  Slots: {\n    overlay: HTMLElement[]\n  }\n}\n\nclass GlassProminentButton extends HTMLButtonElement<GlassProminentButtonSignature> {}\n\ndeclare global {\n  interface HTMLButtonElement {\n    is: 'glass-prominent-button' // <button is=\"glass-prominent-button\"></button>\n  }\n}\n\n```\n\n### **Examples:**\n**Use the `is` attribute to style a `button` as a prominent glass button:**\n```html\n<button is=\"glass-prominent-button\">\n  <label-view system-image=\"hand-tap\" title=\"Tap Me\"></label-view>\n</button>\n\n```\n"
+      "description": "A control that starts an action. Styled with a prominent glass border, adapting to the button’s surroundings.\n---\n\n```ts\ninterface GlassProminentButtonSignature {\n  Attributes: {\n    'control-size'?: ControlSize // Sets the size for this control.\n    role?: 'destructive' | 'confirm' | 'cancel' | 'close' // A value that describes the purpose of a button\n    'title-key'?: string\n  }\n\n  Slots: {\n    overlay: HTMLElement[]\n  }\n}\n\nclass GlassProminentButton extends HTMLButtonElement<GlassProminentButtonSignature> {}\n\ndeclare global {\n  interface HTMLButtonElement {\n    is: 'glass-prominent-button' // <button is=\"glass-prominent-button\"></button>\n  }\n}\n\n```\n\n### **Examples:**\n**Use the `is` attribute to style a `button` as a prominent glass button:**\n```html\n<button is=\"glass-prominent-button\">\n  <label-view system-image=\"hand-tap\" title=\"Tap Me\"></label-view>\n</button>\n\n```\n"
     },
     {
       "name": "h-divider",
@@ -946,7 +996,7 @@
         },
         {
           "name": "preferred-compact-template",
-          "description": "Value Type: “title:trailing:subtitle” | “trailing:title:subtitle” | “title:subtitle:trailing”\nDescription: Sets the template areas when the table is in compact mode",
+          "description": "Value Type: “title:trailing:subtitle” | “trailing:title:subtitle” | “title:subtitle:trailing” | “title:trailing” | “*”\nDescription: Sets the template areas when the table is in compact mode",
           "values": [
             {
               "name": "title:trailing:subtitle"
@@ -956,11 +1006,18 @@
             },
             {
               "name": "title:subtitle:trailing"
+            },
+            {
+              "name": "title:trailing"
+            },
+            {
+              "name": "*",
+              "description": "Every column after the first is shown as a grid, with no named areas"
             }
           ]
         }
       ],
-      "description": "A container view that arranges data in rows and columns, optionally letting the user select one or more of them.\n---\n\n```ts\ninterface TableViewSignature {\n  Attributes: {\n    'table-style'?: TableStyle\n    'preferred-compact-template'?:\n      | 'title:trailing:subtitle'\n      | 'trailing:title:subtitle'\n      | 'title:subtitle:trailing' // Sets the template areas when the table is in compact mode\n  }\n\n  Slots: {\n    default: HTMLElement[] // The default slot\n    'header-leading': HTMLElement[]\n    'header-principal': HTMLElement[]\n    'header-trailing': HTMLElement[]\n    column: HTMLElement[]\n    'footer-leading': HTMLElement[]\n    'footer-principal': HTMLElement[]\n    'footer-trailing': HTMLElement[]\n  }\n}\n\nclass TableView extends HTMLElement<TableViewSignature> {}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'table-view': TableView // <table-view></table-view>\n  }\n}\n\n```\n"
+      "description": "A container view that arranges data in rows and columns, optionally letting the user select one or more of them.\n---\n\n```ts\ninterface TableViewSignature {\n  Attributes: {\n    'table-style'?: TableStyle\n    'preferred-compact-template'?:\n      | 'title:trailing:subtitle'\n      | 'trailing:title:subtitle'\n      | 'title:subtitle:trailing'\n      | 'title:trailing'\n      | '*' // Sets the template areas when the table is in compact mode\n  }\n\n  Slots: {\n    default: HTMLElement[] // The default slot\n    'header-leading': HTMLElement[]\n    'header-principal': HTMLElement[]\n    'header-trailing': HTMLElement[]\n    column: HTMLElement[]\n    'footer-leading': HTMLElement[]\n    'footer-principal': HTMLElement[]\n    'footer-trailing': HTMLElement[]\n  }\n}\n\nclass TableView extends HTMLElement<TableViewSignature> {}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'table-view': TableView // <table-view></table-view>\n  }\n}\n\n```\n"
     },
     {
       "name": "text-field",

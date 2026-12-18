@@ -280,7 +280,10 @@ const attrValueDescriptions: Record<string, Record<string, string>> = {
   'navigation-link-indicator-visibility': { hidden: 'Hides accessories like the chevron on navigation-link buttons inside' },
   'preferred-root-disclosure-style': { sidebar: 'Disclosure groups at the root get the sidebar look' },
   'column-visibility': { 'double-column': 'Two columns on large screens: the sidebar and one content area that fills the rest' },
-  'preferred-compact-column': { content: 'The content column is the first screen on small sizes, and the sidebar becomes a drawer in the mid-width band' },
+  'preferred-compact-column': {
+    content: 'The content column is the first screen on small sizes, and the sidebar becomes a drawer in the mid-width band',
+    detail: 'The detail (the one main area) is the first screen on small sizes, and the sidebar becomes a drawer opened by the sidebar-toggle. From the two-column width up it is the same as double-column',
+  },
   role: {
     destructive: 'A destructive action. Gets the destructive look and a "Delete" label',
     confirm: 'Confirms the action. Gets a "Confirm" label',

@@ -81,7 +81,7 @@
       }
 
       @include mixins.if-2col-split-view-fits {
-        &[column-visibility='double-column'] {
+        &#{vars.$double-column} {
           :where(& > content-view > content-view ~ scroll-view) {
             z-index: -1;
           }
@@ -236,7 +236,7 @@
 
         // ANCHOR 3_COL FOR COMPACT-DEFAULTS
 
-        &:not([column-visibility='double-column']) {
+        &:not(#{vars.$double-column}) {
           // compact-view-only: apply preferred-compact-column rule
           @include mixins.ifnot-3col-split-view-fits {
             // &:has(> dialog[is='sidebar-view']) {
@@ -385,7 +385,7 @@
 
       // SIDEBAR | EXPANDED
       &:has(> [is='sidebar-view']) {
-        &:not([column-visibility='double-column']) {
+        &:not(#{vars.$double-column}) {
           @include mixins.ifnot-3col-split-view-fits {
             &[preferred-compact-column='content'] {
               // move descendants to right
@@ -417,6 +417,89 @@
               }
             }
           }
+        }
+      }
+    }
+  }
+}
+
+// ANCHOR DETAIL-FIRST COMPACT: preferred-compact-column="detail"
+// Below the 2-col breakpoint the main area (content-view) fills the screen and the sidebar is a drawer,
+// parked off screen and opened by the sidebar-toggle. From the 2-col breakpoint up it is `double-column`
+// (see vars.$double-column), so nothing here applies there.
+@layer #{vars.$framework-layer}.#{vars.$nav-components-layer} {
+  navigation-split-view {
+    @include mixins.ifnot-2col-split-view-fits {
+      &:has(> [is='sidebar-view'])[preferred-compact-column='detail'] {
+        > [is='sidebar-view'] {
+          @include mixins.make-floating-sidebar;
+
+          :where(&) {
+            // hide off screen
+            margin-inline-start: calc((var(--nav-split-view-sidebar-inline-size) + max(env(safe-area-inset-left), var(--sidebar-inline-spacing))) * -1);
+
+            // the sidebar look the wide layout has (the sidebar-view resets these below 2-col)
+            --list-style: sidebar;
+            --form-style: sidebar;
+
+            // The collapsed split view pushes the sidebar behind the pages (z-index -2, see above). This drawer
+            // is not a card underneath: it slides over the main area, so while it leaves the top layer on close
+            // it must not drop behind it (that hid the slide-out). DOM order already puts it on top.
+            z-index: auto;
+          }
+        }
+
+
+        // leave room for the sidebar-toggle at the top-left of the main area's navigation bar
+        > content-view > scroll-view {
+          @include mixins.create-sidebar-measure;
+        }
+
+        // The toggle keeps its usual spot (the same corner the drawer's own toggle lands on), so the main
+        // area gets the same top and bottom inset a tab-view gives its pages in landscape (see _tab-view.scss).
+        // That puts the navigation bar level with the toggle instead of under it.
+        > content-view > scroll-view:not(scroll-view scroll-view) {
+          &,
+          & ~ tool-bar {
+            :where(&) {
+              --safe-area-inset-top: max(env(safe-area-inset-top), var(--sidebar-block-spacing));
+              --safe-area-inset-bottom: max(env(safe-area-inset-bottom), var(--sidebar-block-spacing));
+            }
+          }
+        }
+
+        // the drawer is not a page underneath the main area: its toolbar cells stay on screen
+        > [is='sidebar-view'] > scroll-view {
+          ~ tool-bar {
+            > tool-bar-item,
+            > tool-bar-item-group {
+              :where(&) {
+                @include mixins.vt-toolbar-cell-onscreen-keyframe;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@layer #{vars.$framework-layer}.#{vars.$final-layer} {
+  navigation-split-view {
+    @include mixins.ifnot-2col-split-view-fits {
+      // the main area is not a pushed page here, so it does not slide
+      &:has(> [is='sidebar-view'])[preferred-compact-column='detail'] {
+        > content-view {
+          > scroll-view {
+            --scroll-view-translate: translateX(var(--view-transition-principal-x));
+          }
+
+          @include force-disable-col-view-transitions;
+        }
+
+        // ...and the drawer is not shifted aside like a page underneath it
+        > [is='sidebar-view'] > scroll-view {
+          --scroll-view-translate: translateX(var(--view-transition-principal-x));
         }
       }
     }

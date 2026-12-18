@@ -23,6 +23,16 @@
           }
         }
       }
+      // preferred-compact-column="detail": the sidebar is a drawer below 2-col
+      @include mixins.ifnot-2col-split-view-fits {
+        :where(navigation-split-view:has(> [is='sidebar-view'])[preferred-compact-column='detail'] &) {
+          transition:
+            filter var(--touchglass-transition-duration) ease-out allow-discrete,
+            transform var(--touchglass-transition-duration) ease-out allow-discrete,
+            margin-inline-start var(--sidebar-transition-duration) ease-out allow-discrete;
+          will-change: transform, margin-inline-start; // BUG: do NOT add filter here, it breaks webkit backdrop-filter
+        }
+      }
       // Always
       :where(tab-view:has(> [is='sidebar-view']) > &) {
         transition:

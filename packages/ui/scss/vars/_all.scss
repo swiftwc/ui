@@ -17,6 +17,11 @@ $vt-fwd-class-name: fwd !default;
 $nav-split-view-2col-bp: 43rem !default;
 $nav-split-view-3col-bp: 64rem !default;
 
+// A split view with a sidebar is "double column" (sidebar + one filling main area) either when asked for
+// directly, or when the main area is the preferred compact column (`detail`, see navigation-split-view.ts).
+// Interpolate this where a rule used to say `[column-visibility='double-column']`.
+$double-column: ":is([column-visibility='double-column'], [preferred-compact-column='detail'])";
+
 // $ipad-sheet-view-inline-size: 12rem !default;
 $ipad-sheet-view-inline-size: 37rem !default;
 

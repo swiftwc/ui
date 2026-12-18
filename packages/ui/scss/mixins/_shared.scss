@@ -353,7 +353,7 @@
   }
   // is content-view!
   @include if-3col-split-view-fits {
-    navigation-split-view:has(> [is='sidebar-view']):not([column-visibility='double-column']) > content-view > scroll-view & {
+    navigation-split-view:has(> [is='sidebar-view']):not(#{vars.$double-column}) > content-view > scroll-view & {
       @content;
     }
   }

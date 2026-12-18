@@ -182,10 +182,10 @@ These work on any element.
 
 ### [navigation-split-view](/web-components/navigation-split-view)
 
-| Attribute                  | Values          | Description                                                                                                                              |
-| -------------------------- | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `column-visibility`        | `double-column` | Only `double-column` is implemented. Without it, a split view with a sidebar shows three columns on large screens                        |
-| `preferred-compact-column` | `content`       | Only `content` is implemented. Turns the mid-width band into a drawer sidebar. Don't combine it with `column-visibility="double-column"` |
+| Attribute                  | Values              | Description                                                                                                                                                                                                                                                                                                                                                                 |
+| -------------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `column-visibility`        | `double-column`     | Only `double-column` is implemented. Without it, a split view with a sidebar shows three columns on large screens                                                                                                                                                                                                                                                           |
+| `preferred-compact-column` | `content`, `detail` | Only `content` and `detail` are implemented. `content` turns the mid-width band into a drawer sidebar. `detail` makes the main area the first screen on small sizes, with the sidebar as a drawer opened by the `sidebar-toggle`, and acts like `column-visibility="double-column"` from the two-column width up. Don't combine it with `column-visibility="double-column"` |
 
 ### [navigation-title](/web-components/navigation-title)
 

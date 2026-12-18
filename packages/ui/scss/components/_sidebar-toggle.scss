@@ -85,7 +85,13 @@
     // ANCHOR: NSPLITVIEW
 
     @include mixins.ifnot-2col-split-view-fits {
-      :where(navigation-split-view > &) {
+      // preferred-compact-column="detail": the sidebar is a drawer here, so its toggle stays
+      :where(navigation-split-view:not(:has(> [is='sidebar-view'])[preferred-compact-column='detail']) > &) {
+        display: none;
+      }
+
+      // ...but not over a deeper page, where the back button lives
+      :where(navigation-split-view:has(> [is='sidebar-view'])[preferred-compact-column='detail']:has(> content-view > content-view) > &) {
         display: none;
       }
     }
@@ -101,7 +107,7 @@
         display: none;
       }
 
-      :where(navigation-split-view:has(> [is='sidebar-view']):not([preferred-compact-column='content']) > &, navigation-split-view:has(> [is='sidebar-view'])[column-visibility='double-column'] > &) {
+      :where(navigation-split-view:has(> [is='sidebar-view']):not([preferred-compact-column='content']) > &, navigation-split-view:has(> [is='sidebar-view'])#{vars.$double-column} > &) {
         display: none;
       }
     }

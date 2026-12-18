@@ -1,0 +1,98 @@
+---
+title: How navigation works
+---
+
+# How navigation works
+
+###### What SwiftWC does for you when a page opens or closes, and the few things your app does itself.
+
+SwiftWC does not decide how you create pages. Plain JavaScript, `<template>` elements, a framework component or a router can all produce them. The library takes care of the transition and of knowing where in the container a new page belongs. Everything else is yours.
+
+## The contract
+
+1. **You make the page.** A page is a `<content-view>` holding a `<scroll-view>` (a `dialog is="sheet-view"` for a sheet). How its HTML gets there is up to you.
+2. **The library says where it goes.** `NavigationPath` finds the page the user acted in, and `queryInsertPosition` says on which side of it a new page is inserted (a split view inserts before the sidebar, a stack after the current page).
+3. **You wrap the change in `startViewTransition`.** Pass the element that was acted on, the direction (`'forwards'` or `'backwards'`) and a function that makes the change. The library runs your function, then animates the old and new pages.
+4. **Going back removes the page.** Call `startViewTransition(..., 'backwards', ...)` and remove the page inside it.
+5. **A pushed page has no back button of its own.** If you want one, put it in the page: a `<tool-bar>` with a `<tool-bar-item slot="top-bar-leading">` holding `<button class="back">`. The `back` class is only a name your own click handler looks for.
+
+Never add or remove the transition classes yourself and never write your own animation code around a page change: the library's transitions are plain CSS transitions it starts itself, and your own code would fight them.
+
+## The smallest example
+
+No templates, no framework. A click on a city pushes a page, and the back button removes it.
+
+```html
+<script type="module">
+  import { NavigationPath, queryInsertPosition, startViewTransition } from '@swiftwc/ui/client'
+
+  document.addEventListener('click', async (event) => {
+    const button = event.target.closest('button')
+    if (!button) return
+
+    const path = new NavigationPath(button).hydrate()
+
+    if (button.closest('.back')) {
+      await startViewTransition(button, 'backwards', () => path.component.remove())
+    } else if (button.dataset.city) {
+      await startViewTransition(button, 'forwards', () => {
+        path.page.insertAdjacentHTML(
+          queryInsertPosition(path.component),
+          `<content-view>
+             <scroll-view navigation-inline-title="${button.dataset.city}">
+               <v-stack padding>Forecast for ${button.dataset.city}</v-stack>
+             </scroll-view>
+             <tool-bar>
+               <tool-bar-item slot="top-bar-leading">
+                 <button class="back" type="button"><label-view system-image="caret-left"></label-view></button>
+               </tool-bar-item>
+             </tool-bar>
+           </content-view>`
+        )
+      })
+    }
+  })
+</script>
+
+<body>
+  <v-keyboard></v-keyboard>
+  <navigation-stack>
+    <scroll-view navigation-inline-title="Cities">
+      <v-stack placement="leading fill">
+        <list-view list-style="inset-grouped">
+          <button navigation-link type="button" data-city="Tokyo"><label-view title="Tokyo"></label-view></button>
+        </list-view>
+      </v-stack>
+    </scroll-view>
+  </navigation-stack>
+</body>
+```
+
+Checked: this exact pattern pushes one page and removes it again, with no transition class left over, in Chrome at 375px and in WebKit at 1100px.
+
+## The pieces
+
+| Piece                                            | What it gives you                                                                                                                 |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| `new NavigationPath(element).hydrate()`          | The page the element is in. `path.component` is its host (a `content-view` or the root container), `path.page` its `scroll-view`. |
+| `queryInsertPosition(path.component)`            | `'afterend'` or `'beforebegin'`: pass it to `insertAdjacentElement` or `insertAdjacentHTML` on `path.page`.                       |
+| `startViewTransition(target, direction, update)` | Runs `update`, then the transition. `direction` is `'forwards'`, `'backwards'` or `'reload'`.                                     |
+| `lifecycleObserver`                              | Fires `pageshow` and `pagehide` as pages come and go, if you want to react (for example to highlight the open row).               |
+
+All four are exported by `@swiftwc/ui/client`.
+
+## Other ways to make the page
+
+- **`<template>` elements.** Clone a template into place inside the update function. The examples in this site's Showcase do this; they keep the templates in `<head>` and load one shared script. It is a convenient way to keep page HTML out of JavaScript, not a requirement.
+- **Framework components.** Render the page with your framework's own API inside the update function, as long as the library's elements stay in the DOM while it happens.
+- **Many pages of the same shape.** Build the HTML from your data in the update function. You do not need a template per page.
+
+## Routers
+
+A router that tears down and rebuilds the whole page on every URL change will break the transition: the old page has to still exist while the new one arrives, and the `tab-view` expects every tab to stay mounted. The shell (the root container, the tab bar, the sidebar) needs to live outside what the router replaces, and the router should only decide what goes inside a page. This has **not been tested** with the Ember or Angular routers yet; treat it as a known constraint, not a promise.
+
+## See also
+
+- [Recipes](/recipes) for the markup of common screens.
+- [What goes where](/what-goes-where) for which element belongs inside which.
+- [Showcase](/showcase) for whole example apps and their source.

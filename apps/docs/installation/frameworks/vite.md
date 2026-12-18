@@ -16,7 +16,7 @@ How to install dependencies and structure your Vite app.
 ::: code-group
 
 ```bash [npm]
-npm create vite@latest vite-app
+npm create vite@latest vite-app -- --template vanilla-ts
 cd vite-app
 ```
 
@@ -172,6 +172,22 @@ import '@swiftwc/ui/client'
 :::
 
 ::::
+
+**Load the icons and the font.** SwiftWC does not bundle them. Import each icon weight you use and the font in the same file:
+
+```ts [src/main.ts]
+import '@phosphor-icons/web/regular'
+import '@fontsource-variable/inter'
+```
+
+The bare `@phosphor-icons/web` import does not resolve, so import the weight (`regular`, `bold`, `fill`, `light`, `thin`, `duotone`). In a TypeScript project, add a declaration so `tsc` accepts the CSS-only imports, for example in `src/env.d.ts`:
+
+```ts [src/env.d.ts]
+declare module '@phosphor-icons/web/regular'
+declare module '@fontsource-variable/inter'
+```
+
+Then put `system-font="Inter"` on the `<v-keyboard>` in your page. (Checked by a test project: these imports build; whether Inter renders was not checked.)
 
 ## 5. Start your build process
 

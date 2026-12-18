@@ -20,6 +20,7 @@ const GUIDES = [
   'installation/app-layout.md',
   'what-goes-where.md',
   'attributes.md',
+  'navigation.md',
   'recipes.md',
   'showcase.md',
   'installation/html-data.json.md',
@@ -213,12 +214,19 @@ const tidy = (text: string): string => {
   return one.length <= 200 ? one : one.slice(0, 200).replace(/\s+\S*$/, '') + '…'
 }
 
+/** Drops the Vue parts of a VitePress page (`<script setup>`, `<style>`, `<VPTeam…>` components): they mean nothing to a reader of the plain Markdown. */
+const stripVue = (text: string): string =>
+  text
+    .replace(/<script setup[\s\S]*?<\/script>\s*/g, '')
+    .replace(/<style[\s\S]*?<\/style>\s*/g, '')
+    .replace(/<VPTeamPage>[\s\S]*?<\/VPTeamPage>\s*/g, '')
+
 const load = async (srcDir: string, file: string): Promise<Page | undefined> => {
   const path = join(srcDir, file)
 
   if (!existsSync(path)) return
 
-  const body = compactLengths(await clean(await resolveIncludes(await readFile(path, 'utf8'), dirname(path)), srcDir)),
+  const body = compactLengths(await clean(stripVue(await resolveIncludes(await readFile(path, 'utf8'), dirname(path))), srcDir)),
     title = /^# (.+)$/m.exec(body)?.[1].trim() ?? file
 
   return { file, url: urlFor(file), title, summary: summaryOf(body), body }

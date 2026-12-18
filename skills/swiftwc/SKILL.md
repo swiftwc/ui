@@ -11,6 +11,7 @@ SwiftWC is a whole app framework in plain HTML and Sass, not a pick-and-mix kit.
 
 - Every attribute and value: https://swiftwc.dev/attributes
 - Which element goes inside which: https://swiftwc.dev/what-goes-where
+- How a page opens and closes, and what your code does: https://swiftwc.dev/navigation
 - Copyable patterns (stack, sheet, tab bar, sidebar, drawer): https://swiftwc.dev/recipes
 - Whole working apps, with their code: https://swiftwc.dev/llms-full.txt (the Showcase section)
 - Check your markup with `@swiftwc/eslint-plugin`; it reports wrong parents, wrong attribute values and slot clashes.
@@ -26,7 +27,7 @@ Copy the nearest recipe or example before inventing markup. Do not guess slot st
 </body>
 ```
 
-`<v-keyboard>` comes first, then exactly one root container: `tab-view`, `navigation-split-view` or `navigation-stack`. Load the client module (`@swiftwc/ui/client`) and the CSS (`@swiftwc/ui/css`). Load Phosphor icons and the Inter font too; the library does not bundle them.
+`<v-keyboard>` comes first, then exactly one root container: `tab-view`, `navigation-split-view` or `navigation-stack`. Load the client module (`@swiftwc/ui/client`) and the CSS (`@swiftwc/ui/css`). Load Phosphor icons and the Inter font too; the library does not bundle them. With Vite: `import '@phosphor-icons/web/regular'` (the bare `@phosphor-icons/web` import does not resolve; import each weight you use) and `import '@fontsource-variable/inter'`, and in TypeScript projects a `declare module '@phosphor-icons/web/regular'` shim, because the CSS-only package has no types. `npm create vite@latest app -- --template vanilla-ts --no-interactive` scaffolds without prompts.
 
 ## Rules
 
@@ -37,7 +38,7 @@ Rules 1 to 3, 5, 6 and 7 protect the **shell**: containers, navigation, tabs, sh
    Incorrect: `sheet.showModal()`, `el.classList.add('fwn')`
    Correct: a button with `data-nav-destination="settings"` and a `<template>` holding the sheet.
 
-2. **Put every `<template>` in `<head>`.** Pages and sheets are cloned from templates; `<body>` holds only `<v-keyboard>` and the root container.
+2. **Create pages however you like, but inside `startViewTransition`.** Plain JavaScript, `<template>` elements, a framework component: all fine. The library only needs the page inserted at the position `queryInsertPosition` gives, inside the update function you pass to `startViewTransition`. A pushed page has no back button of its own; put one in the page's `tool-bar` (`<button class="back">`). The examples keep their templates in `<head>`; that is their style, not a rule. See https://swiftwc.dev/navigation. Keep `<body>` to `<v-keyboard>` and the root container.
 
 3. **Switch tabs through the tab items or `tabView.selectedTab`.** Never set `hidden` on a tab container yourself. `selectedTab` is parent first (`[more, customers]`); the wrong order throws.
 

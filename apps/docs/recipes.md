@@ -6,13 +6,13 @@ title: Recipes
 
 ###### The app patterns people ask for most, each as a small skeleton you can copy, with why it works and where it is proven.
 
-Every skeleton shows structure only. Page transitions, opening drawers and sheets always go through the client module (`startViewTransition`, `NavigationPath`, the `navigation-link` / `data-nav-destination` flow). The ready-made wiring is [`apps/examples/main.mts`](https://github.com/swiftwc/ui/blob/main/apps/examples/main.mts): load it as a module script and the markup below works without more code. Put every `<template>` in `<head>`.
+Every skeleton shows structure only. Page transitions, opening drawers and sheets always go through the client module (`startViewTransition`, `NavigationPath`); see [How navigation works](/navigation) for what your own code does and what the library does. How you create pages is up to you. The skeletons below use `<template>` elements and `data-nav-destination`, which is how the examples do it, and the script that clicks them into place is [`apps/examples/main.mts`](https://github.com/swiftwc/ui/blob/main/apps/examples/main.mts): an example to copy, not part of the package. The examples keep their templates in `<head>`.
 
 Each recipe names the page in [`apps/v1`](https://github.com/swiftwc/ui/tree/main/apps/v1) that shows it (a playground, so it may hold older markup too) and the end-to-end story in [`apps/e2e`](https://github.com/swiftwc/ui/tree/main/apps/e2e) that checks it at 375, 800 and 1100 px in Chrome and WebKit. Whatever a story asserts is true; anything else here is read from the source.
 
 ## A stack of pages
 
-One column that goes as deep as you like. A button pushes the next page, and every pushed page gets a back button for free.
+One column that goes as deep as you like. A button pushes the next page. A pushed page has no back button unless you put one in it, as the template below does.
 
 ```html
 <head>
@@ -21,6 +21,11 @@ One column that goes as deep as you like. A button pushes the next page, and eve
       <scroll-view data-nav-path="details" navigation-inline-title="Details">
         <v-stack placement="leading fill">...</v-stack>
       </scroll-view>
+      <tool-bar>
+        <tool-bar-item slot="top-bar-leading">
+          <button class="back" type="button"><label-view system-image="caret-left"></label-view></button>
+        </tool-bar-item>
+      </tool-bar>
     </content-view>
   </template>
 </head>
@@ -41,7 +46,7 @@ One column that goes as deep as you like. A button pushes the next page, and eve
 </body>
 ```
 
-**Why it works.** The row's `data-nav-destination` names a template whose `scroll-view` has the same `data-nav-path`. The wiring script clones it into the stack and starts the transition. Pages nest (`content-view > scroll-view + content-view …`), so back removes the last one.
+**Why it works.** The row's `data-nav-destination` names a template whose `scroll-view` has the same `data-nav-path`. The example script clones it into the stack inside `startViewTransition`, and the `back` button removes the page the same way. Pages nest (`content-view > scroll-view + content-view …`), so back removes the last one.
 
 **Good to know.** Pressing back while a page is still sliding in is fine: the back transition starts at once. A page pushed six levels deep becomes a sheet instead of a seventh card.
 

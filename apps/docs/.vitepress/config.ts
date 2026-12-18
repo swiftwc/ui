@@ -51,6 +51,7 @@ const defaultSidebar: SidebarGroup[] = [
       { text: 'App HTML Layout', link: '/installation/app-layout' },
       { text: 'What Goes Where', link: '/what-goes-where' },
       { text: 'Attributes', link: '/attributes' },
+      { text: 'How Navigation Works', link: '/navigation' },
       { text: 'Recipes', link: '/recipes' },
       { text: 'html-data.json', link: '/installation/html-data.json' },
       // { text: "Dark Mode", link: "/installation/dark-mode" },

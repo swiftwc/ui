@@ -614,4 +614,34 @@ declare global {
 
 <!-- #region post -->
 
+## Topics
+
+**An icon button. A toolbar item always goes inside a toolbar, and the slot says where it sits.**
+
+```html
+<navigation-stack>
+  <scroll-view navigation-inline-title="Inbox"></scroll-view>
+  <tool-bar>
+    <tool-bar-item slot="top-bar-trailing">
+      <button type="button">
+        <label-view system-image="share"></label-view>
+      </button>
+    </tool-bar-item>
+  </tool-bar>
+</navigation-stack>
+```
+
+**A button with a word instead of an icon.**
+
+```html
+<navigation-stack>
+  <scroll-view navigation-inline-title="Inbox"></scroll-view>
+  <tool-bar>
+    <tool-bar-item slot="top-bar-leading">
+      <button type="button"><label-view title="Edit"></label-view></button>
+    </tool-bar-item>
+  </tool-bar>
+</navigation-stack>
+```
+
 <!-- #endregion post -->

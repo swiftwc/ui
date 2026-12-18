@@ -608,4 +608,26 @@ declare global {
 
 <!-- #region post -->
 
+## Topics
+
+**The button that opens the sidebar as a drawer on a medium-sized screen. It goes straight inside the split view, next to the sidebar, and shows up only when the split view has preferred-compact-column="content".**
+
+```html
+<navigation-split-view preferred-compact-column="content">
+  <dialog is="sidebar-view">
+    <scroll-view navigation-inline-title="Mailboxes"></scroll-view>
+  </dialog>
+  <sidebar-toggle>
+    <tool-bar-item>
+      <button type="button">
+        <label-view system-image="sidebar"></label-view>
+      </button>
+    </tool-bar-item>
+  </sidebar-toggle>
+  <content-view>
+    <scroll-view navigation-inline-title="Inbox"></scroll-view>
+  </content-view>
+</navigation-split-view>
+```
+
 <!-- #endregion post -->

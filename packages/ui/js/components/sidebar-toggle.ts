@@ -7,6 +7,8 @@ const observers = new ResizeObserverSingleton()
 /**
  * @summary A control that shows or hides the sidebar view.
  *
+ * @example <navigation-split-view preferred-compact-column="content"><dialog is="sidebar-view"><scroll-view navigation-inline-title="Mailboxes"></scroll-view></dialog><sidebar-toggle><tool-bar-item><button type="button"><label-view system-image="sidebar"></label-view></button></tool-bar-item></sidebar-toggle><content-view><scroll-view navigation-inline-title="Inbox"></scroll-view></content-view></navigation-split-view> — The button that opens the sidebar as a drawer on a medium-sized screen. It goes straight inside the split view, next to the sidebar, and shows up only when the split view has preferred-compact-column="content".
+ *
  * @slot — The default slot
  */
 export class SidebarToggle extends HTMLElement {

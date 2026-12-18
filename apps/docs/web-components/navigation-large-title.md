@@ -4,6 +4,9 @@
 
 ###### A view that renders a large title. Use it with the scroll view's navigation-inline-title attribute, which takes over once this one scrolls off screen.
 
+It must sit inside a `scroll-view` (anywhere above it, not only as its direct child): it finds that scroll view with `closest('scroll-view')` to switch its title display mode between large and inline.
+Outside a scroll view the title is shown but the handover to the inline title does nothing.
+
 ```ts twoslash
 // @noErrors
 /** One of the Font values. [See all values](/installation/html-data.json) */

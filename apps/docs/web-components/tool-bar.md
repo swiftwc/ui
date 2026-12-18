@@ -617,4 +617,72 @@ declare global {
 
 <!-- #region post -->
 
+## Topics
+
+**A button at the top right of a page. The toolbar sits next to the page content, not inside it.**
+
+```html
+<navigation-stack>
+  <scroll-view navigation-inline-title="Inbox"></scroll-view>
+  <tool-bar>
+    <tool-bar-item slot="top-bar-trailing">
+      <button type="button">
+        <label-view system-image="plus"></label-view>
+      </button>
+    </tool-bar-item>
+  </tool-bar>
+</navigation-stack>
+```
+
+**One button at the top left and one at the top right.**
+
+```html
+<navigation-stack>
+  <scroll-view navigation-inline-title="Inbox"></scroll-view>
+  <tool-bar>
+    <tool-bar-item slot="top-bar-leading">
+      <button type="button"><label-view title="Edit"></label-view></button>
+    </tool-bar-item>
+    <tool-bar-item slot="top-bar-trailing">
+      <button type="button">
+        <label-view system-image="plus"></label-view>
+      </button>
+    </tool-bar-item>
+  </tool-bar>
+</navigation-stack>
+```
+
+**A button in the bottom bar.**
+
+```html
+<navigation-stack>
+  <scroll-view navigation-inline-title="Inbox"></scroll-view>
+  <tool-bar>
+    <tool-bar-item slot="bottom-bar-trailing">
+      <button type="button">
+        <label-view system-image="pencil-simple-line"></label-view>
+      </button>
+    </tool-bar-item>
+  </tool-bar>
+</navigation-stack>
+```
+
+**Cancel and OK in a sheet. Leave the buttons empty and they get the right label and place on their own.**
+
+```html
+<template>
+  <dialog is="sheet-view">
+    <scroll-view navigation-inline-title="New Note"></scroll-view>
+    <tool-bar>
+      <tool-bar-item slot="cancellation-action">
+        <button type="button"></button>
+      </tool-bar-item>
+      <tool-bar-item slot="confirmation-action" title-key="OK">
+        <button type="button"></button>
+      </tool-bar-item>
+    </tool-bar>
+  </dialog>
+</template>
+```
+
 <!-- #endregion post -->

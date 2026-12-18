@@ -608,4 +608,56 @@ declare global {
 
 <!-- #region post -->
 
+## Topics
+
+**Two buttons grouped together at the top right. Put the slot on the group, not on the items inside it.**
+
+```html
+<navigation-stack>
+  <scroll-view navigation-inline-title="Inbox"></scroll-view>
+  <tool-bar>
+    <tool-bar-item-group slot="top-bar-trailing">
+      <tool-bar-item>
+        <button type="button">
+          <label-view system-image="folder-plus"></label-view>
+        </button>
+      </tool-bar-item>
+      <tool-bar-item>
+        <button type="button">
+          <label-view system-image="share"></label-view>
+        </button>
+      </tool-bar-item>
+    </tool-bar-item-group>
+  </tool-bar>
+</navigation-stack>
+```
+
+**A button next to a menu.**
+
+```html
+<navigation-stack>
+  <scroll-view navigation-inline-title="Inbox"></scroll-view>
+  <tool-bar>
+    <tool-bar-item-group slot="top-bar-trailing">
+      <tool-bar-item>
+        <button type="button">
+          <label-view system-image="plus"></label-view>
+        </button>
+      </tool-bar-item>
+      <tool-bar-item>
+        <menu-view>
+          <label-view slot="label" system-image="dots-three"></label-view>
+          <button type="button">
+            <label-view title="Sort by Name"></label-view>
+          </button>
+          <button type="button">
+            <label-view title="Sort by Date"></label-view>
+          </button>
+        </menu-view>
+      </tool-bar-item>
+    </tool-bar-item-group>
+  </tool-bar>
+</navigation-stack>
+```
+
 <!-- #endregion post -->

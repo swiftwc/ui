@@ -7,6 +7,9 @@ import { I18n } from '../i18n/index.ts'
 /**
  * @summary A view placed in the toolbar or navigation bar.
  *
+ * @example <navigation-stack><scroll-view navigation-inline-title="Inbox"></scroll-view><tool-bar><tool-bar-item slot="top-bar-trailing"><button type="button"><label-view system-image="share"></label-view></button></tool-bar-item></tool-bar></navigation-stack> — An icon button. A toolbar item always goes inside a toolbar, and the slot says where it sits.
+ * @example <navigation-stack><scroll-view navigation-inline-title="Inbox"></scroll-view><tool-bar><tool-bar-item slot="top-bar-leading"><button type="button"><label-view title="Edit"></label-view></button></tool-bar-item></tool-bar></navigation-stack> — A button with a word instead of an icon.
+ *
  * @slot — The default slot
  */
 @adaptiveSlot((el) => !el.closest('tool-bar-item-group'))

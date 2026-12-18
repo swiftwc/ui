@@ -49,11 +49,9 @@ const defaultSidebar: SidebarGroup[] = [
       { text: 'Installation', link: '/installation/', items: [] },
       { text: 'Editor Setup', link: '/installation/editor-setup' },
       { text: 'App HTML Layout', link: '/installation/app-layout' },
-      { text: 'What Goes Where', link: '/what-goes-where' },
-      { text: 'Attributes', link: '/attributes' },
-      { text: 'How Navigation Works', link: '/navigation' },
+      { text: 'Build Your First App', link: '/tutorial' },
+      { text: 'Pages and Navigation', link: '/navigation' },
       { text: 'Recipes', link: '/recipes' },
-      { text: 'html-data.json', link: '/installation/html-data.json' },
       // { text: "Dark Mode", link: "/installation/dark-mode" },
       // { text: "JavaScript", link: "/installation/javascript" },
       // {
@@ -63,6 +61,16 @@ const defaultSidebar: SidebarGroup[] = [
       //     { text: "Hello World Web Ext", link: "/installation/hello-world-web-ext" },
       //   ],
       // },
+    ],
+  },
+  {
+    text: 'Reference',
+    items: [
+      { text: 'What Goes Where', link: '/what-goes-where' },
+      { text: 'Attributes', link: '/attributes' },
+      { text: 'Navigation Reference', link: '/navigation-reference' },
+      { text: 'html-data.json', link: '/installation/html-data.json' },
+      { text: 'For AI Tools', link: '/ai' },
     ],
   },
 ]

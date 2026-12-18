@@ -259,6 +259,8 @@ npm run dev
 
 ## See also
 
+- [Build your first app](/tutorial): a list, a page that opens, a back button.
+
 <dl class="ps-10">
 
 [Inspect template files](https://github.com/swiftwc/ui/tree/canary/templates/vite-app)

@@ -11,7 +11,7 @@ SwiftWC is a whole app framework in plain HTML and Sass, not a pick-and-mix kit.
 
 - Every attribute and value: https://swiftwc.dev/attributes
 - Which element goes inside which: https://swiftwc.dev/what-goes-where
-- How a page opens and closes, and what your code does: https://swiftwc.dev/navigation
+- How a page opens and closes, and what your code does: https://swiftwc.dev/navigation (exact contract: https://swiftwc.dev/navigation-reference; a first app step by step: https://swiftwc.dev/tutorial)
 - Copyable patterns (stack, sheet, tab bar, sidebar, drawer): https://swiftwc.dev/recipes
 - Whole working apps, with their code: https://swiftwc.dev/llms-full.txt (the Showcase section)
 - Starter projects for Vite, Angular and Ember (each a small push-a-page example): https://github.com/swiftwc/ui/tree/canary/templates

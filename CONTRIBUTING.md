@@ -21,6 +21,8 @@ This repository is structured as follows:
 ```
 apps
 ├── docs
+├── e2e
+├── examples
 └── v1
 packages
 ├── ui
@@ -37,12 +39,19 @@ packages
 │   ├── html-data
 │   └── css-data
 └── eslint-plugin
+templates
+├── angular-app
+├── ember-app
+└── vite-app
 ```
 
 | Path                        | Description                                                                                                         |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | `apps/docs`                 | The documentation website.                                                                                          |
 | `apps/v1`                   | The living standard app for development.                                                                            |
+| `apps/examples`             | The public example apps (`hello-world`, `weather`), one folder each, with one shared script.                        |
+| `apps/e2e`                  | End-to-end tests (Playwright, Chrome and WebKit) that drive `apps/v1` and `apps/examples`.                          |
+| `templates`                 | Starter apps for Vite, Angular and Ember.                                                                           |
 | `packages/ui`               | The `swiftwc` package.                                                                                              |
 | `packages/ui/js/buses`      | Shared `EventTarget`s you can listen on, e.g. `lifecycleObserver` for `pageshow`, `pagehide`, `tabshow`, `tabhide`. |
 | `packages/ui/js/client`     | Registers the components and exposes the client API (`alert`, `confirmationDialog`, …).                             |
@@ -50,7 +59,7 @@ packages
 | `packages/ui/js/events`     | Types only: the `detail` shapes and event maps of the custom events. Nothing is dispatched from here.               |
 | `packages/ui/js/i18n`       | Translations and the `I18n` class.                                                                                  |
 | `packages/ui/js/internal`   | Everything that isn't a public entry point: templates, decorators, utils, polyfills, …                              |
-| `packages/eslint-plugin`    | The ESLint package.                                                                                                 |
+| `packages/eslint-plugin`    | The ESLint package: structure and attribute lint rules for SwiftWC markup.                                          |
 
 ## Development
 
@@ -91,7 +100,13 @@ npm run start -w v1
 npm run start:scss -w v1
 ```
 
-2. To run the `ui` package:
+2. To run the example apps (open `/weather/`):
+
+```bash
+npm start -w @swiftwc/examples
+```
+
+3. To run the `ui` package:
 
 ```bash
 npm run build -w @swiftwc/ui
@@ -102,7 +117,7 @@ npm run build -w @swiftwc/ui
 The documentation for this project is located in the `docs` workspace. You can run the documentation locally by running the following command:
 
 ```bash
-npm run dev -w @swiftwc/docs
+npm start -w @swiftwc/docs
 ```
 
 Documentation is written using [VitePress](https://vitepress.dev). You can find the documentation files in the `apps/docs` directory.
@@ -168,6 +183,28 @@ Tests are written using [Vitest](https://vitest.dev). You can run all the tests 
 npx playwright install chromium
 
 npm run test -w @swiftwc/ui
+```
+
+The lint plugin has its own tests:
+
+```bash
+npm test -w @swiftwc/eslint-plugin
+```
+
+### End-to-end tests
+
+`apps/e2e` runs real pages of `apps/v1` and `apps/examples` in Chrome and WebKit at phone, tablet and desktop widths. It starts the apps' own dev servers, so you do not start anything yourself.
+
+```bash
+npx playwright install webkit   # one time, for the WebKit projects
+
+npm test -w @swiftwc/e2e
+```
+
+The whole suite takes a few minutes. While working, run only what your change touches, for example one spec in one browser:
+
+```bash
+npm exec -w @swiftwc/e2e -- playwright test v1/mail.spec.ts --project=v1-800
 ```
 
 Please ensure that the tests are passing when submitting a pull request. If you’re adding new features, please include tests.

@@ -1,11 +1,4 @@
-import 'virtual:@swiftwc/ui/client'
-import 'virtual:app-script'
-
-//import '../main.mts'
-// import '../../../packages/ui/js/client'
-
-// import { modifyDOMforwards, modifyDOMbackwards, queryTemplate } from '../main.mts'
-//   import { startViewTransition, NavigationPath } from '../../../packages/ui/js/client'
+// Extras for the settings app on top of the shared `../main.mts`: the custom picker menu and the sidebar search.
 
 document.addEventListener('click', async (evt: Event) => {
   if (!(evt.target instanceof HTMLElement)) return

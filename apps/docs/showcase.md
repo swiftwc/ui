@@ -15,3 +15,11 @@ A list of cities and one forecast. On a phone the forecast fills the screen and 
 {% showcase weather h-150 %}
 
 <a href="/showcase/weather/" target="_blank" rel="noopener">Open it full screen</a>
+
+## Settings
+
+A settings app in the style of System Settings: a searchable list of sections on the left, pages that open one level deeper (Accessibility, then Zoom, then Hover Text), sheets with a toolbar, toggles, pickers and a custom picker menu. It is a `navigation-split-view` with a `sidebar-view`, one `<template>` per page and the same shared script as Weather. It also uses a few Tailwind utility classes, which is optional.
+
+{% showcase settings h-150 %}
+
+<a href="/showcase/settings/" target="_blank" rel="noopener">Open it full screen</a>

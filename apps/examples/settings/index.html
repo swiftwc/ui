@@ -1,8 +1,7 @@
 <!doctype html>
-<!-- These attributes are required -->
 <html lang="en" dir="ltr">
   <head>
-    <!-- Order matters MUST come first -->
+    <!-- Tailwind is optional here (a few utility classes below); it needs this line first so the layers keep their order -->
     <style>
       @layer base, sw, components, utilities, theme;
     </style>
@@ -14,11 +13,10 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <link rel="manifest" href="../manifest.webmanifest" />
-    <title>settings</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <title>Settings</title>
     <meta name="theme-color" content="black" />
-    <link rel="stylesheet" href="%VITE_STYLES_URL%" />
-    <link rel="stylesheet" href="../dev.css" media="(prefers-contrast:more)" />
+    <link rel="stylesheet" href="@swiftwc/ui/css" />
     <template>
       <content-view>
         <scroll-view navigation-inline-title="Energy" data-nav-path="Energy">
@@ -952,6 +950,7 @@
         </section-view>
       </list-view>
     </template>
+    <script type="module" src="../main.mts"></script>
     <script type="module" src="app.mts"></script>
   </head>
   <body>

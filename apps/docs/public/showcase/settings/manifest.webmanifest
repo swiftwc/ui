@@ -1,0 +1,8 @@
+{
+  "short_name": "Settings",
+  "name": "Settings",
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "black",
+  "background_color": "black"
+}

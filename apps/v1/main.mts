@@ -170,9 +170,20 @@ document.body.addEventListener('click', async (evt) => {
         if (evt.target.closest('button')) return summary.closest('details')?.toggleAttribute('open')
       }
 
+      // A tap changes the selection instantly: no blue fade-in or fade-out on any row of the list (the lib's
+      // fade stays for everything else). navHandler derives `aria-selected` only after the page swap, so move
+      // it now, with fades switched off, and switch them back on once the swap is done.
+      const rows = [...(navDest.closest('list-view,[is=form-view]')?.querySelectorAll<HTMLElement>('[data-nav-destination]:not([selected-when])') ?? [])]
+      for (const row of rows) {
+        row.style.transitionDuration = '0ms'
+        row.ariaSelected = `${row === navDest}`
+      }
+
       await startViewTransition(evt.target, 'forwards', async () => {
         modifyDOMforwards(undefined, path, template)
       })
+
+      requestAnimationFrame(() => requestAnimationFrame(() => rows.forEach((row) => row.style.removeProperty('transition-duration'))))
     }
 
     addBindings()

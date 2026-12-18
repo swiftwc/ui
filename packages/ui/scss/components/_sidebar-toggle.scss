@@ -110,6 +110,12 @@
       :where(navigation-split-view:has(> [is='sidebar-view']):not([preferred-compact-column='content']) > &, navigation-split-view:has(> [is='sidebar-view'])#{vars.$double-column} > &) {
         display: none;
       }
+
+      // a toggle inside the sidebar's own tool-bar (the drawer's dismiss button) is pointless once the
+      // sidebar is fixed; hiding it lets the other toolbar items close up, like the tab-view one in landscape
+      :where(navigation-split-view:has(> [is='sidebar-view'])#{vars.$double-column} > [is='sidebar-view'] > tool-bar > &) {
+        display: none;
+      }
     }
 
     // @include mixins.if-2col-split-view-fits {

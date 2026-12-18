@@ -85,8 +85,8 @@
       <dialog is="sidebar-view">
         <scroll-view navigation-inline-title="Weather">
           <v-stack placement="leading fill">
-            <list-view list-style="sidebar">
-              <button navigation-link type="button" data-nav-destination="cupertino" tabindex="0">
+            <form is="form-view">
+              <button navigation-link data-nav-destination="cupertino" tabindex="0">
                 <h-stack distribution="fill" template="spacer auto">
                   <v-stack spacing="3" placement="leading fill">
                     <label-view title="Cupertino" font="headline"></label-view>
@@ -95,7 +95,7 @@
                   <label-view title="24°" font="title"></label-view>
                 </h-stack>
               </button>
-              <button navigation-link type="button" data-nav-destination="london" tabindex="0">
+              <button navigation-link data-nav-destination="london" tabindex="0">
                 <h-stack distribution="fill" template="spacer auto">
                   <v-stack spacing="3" placement="leading fill">
                     <label-view title="London" font="headline"></label-view>
@@ -104,7 +104,7 @@
                   <label-view title="11°" font="title"></label-view>
                 </h-stack>
               </button>
-              <button navigation-link type="button" data-nav-destination="tokyo" tabindex="0">
+              <button navigation-link data-nav-destination="tokyo" tabindex="0">
                 <h-stack distribution="fill" template="spacer auto">
                   <v-stack spacing="3" placement="leading fill">
                     <label-view title="Tokyo" font="headline"></label-view>
@@ -113,7 +113,7 @@
                   <label-view title="17°" font="title"></label-view>
                 </h-stack>
               </button>
-            </list-view>
+            </form>
           </v-stack>
         </scroll-view>
 

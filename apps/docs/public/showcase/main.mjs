@@ -38,7 +38,7 @@ for (const type of ['pageshow', 'pagehide']) lifecycleObserver.addEventListener(
 // Those events arrive a frame after the page changes, so on a tap the list would still show the old row for a moment.
 // Highlight the tapped row right away; the events above keep it right for everything else (back, the initial page).
 const selectRow = (row) => {
-  for (const el of row.closest('list-view')?.querySelectorAll('[data-nav-destination]') ?? []) el.ariaSelected = `${el === row}`
+  for (const el of row.closest('list-view, [is=form-view]')?.querySelectorAll('[data-nav-destination]') ?? []) el.ariaSelected = `${el === row}`
 }
 
 document.body.addEventListener('click', async (evt) => {
@@ -59,9 +59,6 @@ document.body.addEventListener('click', async (evt) => {
 
   const path = new NavigationPath(evt.target).hydrate()
   await startViewTransition(evt.target, 'forwards', async () => pushPage(path, tpl))
-
-  // The sidebar is a drawer on small screens: close it once a city is picked.
-  row.closest('[is=sidebar-view]')?.closest('dialog')?.close()
 })
 
 // `data-nav-initial="london"` on a navigation-split-view opens those pages once at load,

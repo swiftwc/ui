@@ -88,11 +88,11 @@ A list of cities in a drawer, one forecast on screen. This is the weather exampl
   <dialog is="sidebar-view">
     <scroll-view navigation-inline-title="Weather">
       <v-stack placement="leading fill">
-        <list-view list-style="sidebar">
-          <button navigation-link type="button" data-nav-destination="london" tabindex="0">
+        <form is="form-view">
+          <button navigation-link data-nav-destination="london" tabindex="0">
             <label-view title="London"></label-view>
           </button>
-        </list-view>
+        </form>
       </v-stack>
     </scroll-view>
 
@@ -115,6 +115,6 @@ A list of cities in a drawer, one forecast on screen. This is the weather exampl
 
 **Why it works.** Below 43rem the city fills the screen and the sidebar is a drawer parked off screen, opened by the toggle at the top left. From 43rem the sidebar is fixed and the city fills the rest, with no toggles. Picking a city replaces the page.
 
-**Good to know.** The library does not close the drawer after a pick or open a first page for you; the shared script does (`data-nav-initial` and the drawer close). Do not combine `preferred-compact-column` with `column-visibility="double-column"`.
+**Good to know.** The city list is a `<form is="form-view">` with plain rows (no `list-view`, and no `type="button"`), the way the sidebars in `apps/v1` are written. A form in a sidebar closes the drawer when a row is tapped, and does nothing to the fixed sidebar on a larger screen; it is also styled as a sidebar list there. Never put a `list-view` inside a `form-view`, or the other way round. The library does not open a first page for you; the shared script does (`data-nav-initial`). Do not combine `preferred-compact-column` with `column-visibility="double-column"`.
 
 Proof: [`apps/examples/weather`](https://github.com/swiftwc/ui/tree/main/apps/examples/weather) · story `examples/weather.spec.ts`. See it running on the [showcase](/showcase).

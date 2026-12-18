@@ -35,11 +35,11 @@ Use it for every change the **user triggers after the first screen is up**: a pu
 
 ## In a split view with a drawer sidebar
 
-The same calls work when the row that was clicked sits in a `navigation-split-view`'s sidebar: `new NavigationPath(button).hydrate()` and `queryInsertPosition(path.component)` give the right place. Three things are yours to do, because the library does none of them:
+The same calls work when the row that was clicked sits in a `navigation-split-view`'s sidebar: `new NavigationPath(button).hydrate()` and `queryInsertPosition(path.component)` give the right place. Three things to know:
 
-- **Replace the open page.** Inserting a second page stacks it. Remove the sibling page first (the page before the sidebar when `queryInsertPosition` returns `'beforebegin'`, otherwise the one after).
-- **Close the drawer.** On a phone the sidebar is a modal `dialog`; call `button.closest('dialog')?.close()` after the transition.
-- **Open the first page at load.** Insert it the same way without `startViewTransition`, so nothing animates on start.
+- **Replace the open page (yours to do).** Inserting a second page stacks it. Remove the sibling page first (the page before the sidebar when `queryInsertPosition` returns `'beforebegin'`, otherwise the one after).
+- **Close the drawer (automatic if you write the list as a form).** On a phone the sidebar is a modal `dialog`. Write the sidebar list as a `<form is="form-view">` with plain rows, as the sidebars in `apps/v1` do, and leave `type="button"` off the rows: a form inside a sidebar is set to `method="dialog"`, so tapping a row closes the drawer, and the fixed sidebar on a larger screen is untouched. Do not put a `list-view` inside that form.
+- **Open the first page at load (yours to do).** Insert it the same way without `startViewTransition`, so nothing animates on start.
 
 ```ts
 function showCity(origin: HTMLElement, html: string) {
@@ -52,7 +52,7 @@ function showCity(origin: HTMLElement, html: string) {
   path.page?.insertAdjacentHTML(position, html)
 }
 
-// on a click: await startViewTransition(button, 'forwards', async () => showCity(button, pageHtml)); button.closest('dialog')?.close()
+// on a click: await startViewTransition(button, 'forwards', async () => showCity(button, pageHtml))
 // at load:    showCity(document.querySelector('navigation-split-view > [is=sidebar-view]'), firstPageHtml)
 ```
 

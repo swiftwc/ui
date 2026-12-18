@@ -4,6 +4,8 @@ import { debug, onoff } from '../internal/utils/index.ts'
 /**
  * @summary A container view that stays pinned to the top while its screen scrolls. It gets a stuck attribute while pinned.
  *
+ * @example <navigation-stack><scroll-view navigation-inline-title="Cities"><sticky-container edge="navbar" padding style="order: -1"><input is="search-view" type="search" placeholder="Search" /></sticky-container><v-stack padding>Hello</v-stack></scroll-view></navigation-stack> — A search field that stays pinned under the title bar while the page scrolls.
+ *
  * @attr {navbar} edge — Pins the container under the navigation bar
  * @attr {boolean} readonly stuck — Set by the component while it is pinned. Read it or style it, don't set it
  *

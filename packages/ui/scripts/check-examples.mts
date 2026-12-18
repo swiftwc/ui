@@ -29,7 +29,8 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.ts') && !f.endsWi
   for (const [, example] of readFileSync(join(dir, file), 'utf8').matchAll(/^ \* @example (.+?)(?: — .*)?$/gm)) {
     count++
 
-    const [{ messages }] = await eslint.lintText(example, { filePath: 'example.html' })
+    // <v-keyboard> is only valid in <body>, so an example that is just the keyboard is checked inside one
+    const [{ messages }] = await eslint.lintText(example.startsWith('<v-keyboard') ? `<body>${example}</body>` : example, { filePath: 'example.html' })
 
     for (const { message } of messages) {
       failures++

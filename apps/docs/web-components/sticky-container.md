@@ -613,4 +613,19 @@ declare global {
 
 <!-- #region post -->
 
+## Topics
+
+**A search field that stays pinned under the title bar while the page scrolls.**
+
+```html
+<navigation-stack>
+  <scroll-view navigation-inline-title="Cities">
+    <sticky-container edge="navbar" padding style="order: -1">
+      <input is="search-view" type="search" placeholder="Search" />
+    </sticky-container>
+    <v-stack padding>Hello</v-stack>
+  </scroll-view>
+</navigation-stack>
+```
+
 <!-- #endregion post -->

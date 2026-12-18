@@ -615,4 +615,24 @@ declare global {
 
 <!-- #region post -->
 
+## Topics
+
+**A group of rows with a heading above and a note below.**
+
+```html
+<navigation-stack>
+  <scroll-view navigation-inline-title="Settings">
+    <v-stack padding placement="leading fill">
+      <list-view list-style="inset-grouped">
+        <section-view header="Account" footer="Changes apply right away.">
+          <button type="button" tabindex="0" navigation-link>
+            <label-view title="Profile"></label-view>
+          </button>
+        </section-view>
+      </list-view>
+    </v-stack>
+  </scroll-view>
+</navigation-stack>
+```
+
 <!-- #endregion post -->

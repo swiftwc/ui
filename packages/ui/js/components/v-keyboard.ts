@@ -17,6 +17,8 @@ const getDeepActiveElement = (root: Document | ShadowRoot = document): Element |
  *
  * @summary Required component, used to handle the virtual keyboard on touch devices.
  *
+ * @example <v-keyboard system-font="Inter"></v-keyboard> — Put this first in the page body, before the first container. It looks after the on-screen keyboard.
+ *
  * @attr {Inter} system-font — Prefers the "Inter" font family, if loaded.
  */
 export class VKeyboard extends HTMLElement {

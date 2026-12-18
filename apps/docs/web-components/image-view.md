@@ -613,4 +613,12 @@ declare global {
 
 <!-- #region post -->
 
+## Topics
+
+**An icon from the Phosphor set, in a colour.**
+
+```html
+<image-view system-name="gear-fine" foreground="blue"></image-view>
+```
+
 <!-- #endregion post -->

@@ -5,6 +5,8 @@ import { html, queryMorph } from '../internal/template/index.ts'
 /**
  * @summary A view that displays an image.
  *
+ * @example <image-view system-name="gear-fine" foreground="blue"></image-view> — An icon from the Phosphor set, in a colour.
+ *
  *
  * @slot — The default slot
  *

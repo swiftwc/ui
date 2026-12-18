@@ -608,4 +608,25 @@ declare global {
 
 <!-- #region post -->
 
+## Topics
+
+**A screen that opens from a row. The toolbar holds its back button.**
+
+```html
+<template>
+  <content-view>
+    <scroll-view data-nav-path="details" navigation-inline-title="Details">
+      <v-stack padding>More about this</v-stack>
+    </scroll-view>
+    <tool-bar>
+      <tool-bar-item slot="top-bar-leading">
+        <button class="back" type="button" tabindex="0">
+          <label-view system-image="caret-left"></label-view>
+        </button>
+      </tool-bar-item>
+    </tool-bar>
+  </content-view>
+</template>
+```
+
 <!-- #endregion post -->

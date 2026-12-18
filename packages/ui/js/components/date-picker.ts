@@ -16,6 +16,8 @@ type DateInput = HTMLInputElement & { name: DateParts }
 /**
  * @summary A control that selects an absolute date.
  *
+ * @example <navigation-stack><scroll-view navigation-inline-title="Settings"><v-stack padding placement="leading fill"><form is="form-view" form-style="inset-grouped"><section-view><date-picker label="Birthday" selection="2000-01-31"></date-picker></section-view></form></v-stack></scroll-view></navigation-stack> — A date field with a label and a starting date.
+ *
  * @slot label
  * @slot {HTMLOptionElement[]} validity-options
  */

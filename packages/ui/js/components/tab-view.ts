@@ -14,6 +14,8 @@ export type TabBarPlacement = (typeof TAB_BAR_PLACEMENTS)[number]
 /**
  * @summary A container view that switches between screens using tabs.
  *
+ * @example <tab-view><navigation-stack id="home"><scroll-view navigation-inline-title="Home"></scroll-view></navigation-stack><navigation-stack id="search" hidden><scroll-view navigation-inline-title="Search"></scroll-view></navigation-stack><dialog is="tab-bar"><form is="form-view"><button is="tab-item" value="home"><label-view title="Home" system-image="house"></label-view></button><button is="tab-item" value="search"><label-view title="Search" system-image="magnifying-glass"></label-view></button></form></dialog></tab-view> — Two tabs. Each tab button names the tab it shows with `value`. Only the first tab starts visible.
+ *
  * @slot — The default slot
  *
  * @cssprop --adaptable-tab-bar-placement

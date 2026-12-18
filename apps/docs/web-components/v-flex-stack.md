@@ -612,4 +612,15 @@ declare global {
 
 <!-- #region post -->
 
+## Topics
+
+**Like a vertical stack, but sized by its content.**
+
+```html
+<v-flex-stack padding>
+  <label-view title="One"></label-view>
+  <label-view title="Two"></label-view>
+</v-flex-stack>
+```
+
 <!-- #endregion post -->

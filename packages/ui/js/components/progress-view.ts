@@ -12,6 +12,9 @@ type ProgressViewStyle = (typeof progressViewStyles)[number]
 /**
  * @summary A view that shows how far along a task is.
  *
+ * @example <progress-view label="Loading"></progress-view> — A spinner with a label.
+ * @example <progress-view progress-view-style="linear" label="Downloading" frame:width="infinity"></progress-view> — A bar instead of a spinner.
+ *
  * @slot — The default slot
  * @slot current-value
  */

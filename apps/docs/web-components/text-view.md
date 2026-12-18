@@ -608,4 +608,15 @@ declare global {
 
 <!-- #region post -->
 
+## Topics
+
+**Read-only text for articles: headings and paragraphs with comfortable spacing.**
+
+```html
+<text-view>
+  <h1>Title</h1>
+  <p>A paragraph.</p>
+</text-view>
+```
+
 <!-- #endregion post -->

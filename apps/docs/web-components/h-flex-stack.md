@@ -612,4 +612,15 @@ declare global {
 
 <!-- #region post -->
 
+## Topics
+
+**Like a horizontal stack, but sized by its content.**
+
+```html
+<h-flex-stack padding>
+  <label-view title="One"></label-view>
+  <label-view title="Two"></label-view>
+</h-flex-stack>
+```
+
 <!-- #endregion post -->

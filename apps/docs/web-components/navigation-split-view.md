@@ -693,4 +693,67 @@ Check out the documentation for the [full list of markdown extensions](https://v
 
 <!-- #region post -->
 
+## Topics
+
+**A list on the left and the screens it opens on the right. On a phone the list is the first screen.**
+
+```html
+<navigation-split-view>
+  <dialog is="sidebar-view">
+    <scroll-view navigation-inline-title="Mailboxes">
+      <v-stack padding placement="leading fill">
+        <list-view list-style="inset-grouped">
+          <button type="button" tabindex="0" navigation-link>
+            <label-view title="Inbox"></label-view>
+          </button>
+          <button type="button" tabindex="0" navigation-link>
+            <label-view title="Sent"></label-view>
+          </button>
+        </list-view>
+      </v-stack>
+    </scroll-view>
+  </dialog>
+</navigation-split-view>
+```
+
+**On a medium screen the list becomes a drawer that the toggle button opens.**
+
+```html
+<navigation-split-view preferred-compact-column="content">
+  <dialog is="sidebar-view">
+    <scroll-view navigation-inline-title="Mailboxes"></scroll-view>
+  </dialog>
+  <sidebar-toggle>
+    <tool-bar-item>
+      <button type="button" tabindex="0">
+        <label-view system-image="sidebar"></label-view>
+      </button>
+    </tool-bar-item>
+  </sidebar-toggle>
+  <content-view>
+    <scroll-view navigation-inline-title="Inbox"></scroll-view>
+  </content-view>
+</navigation-split-view>
+```
+
+**One main screen with the list as a drawer on a phone, and as a fixed list from tablet size up.**
+
+```html
+<navigation-split-view preferred-compact-column="detail">
+  <dialog is="sidebar-view">
+    <scroll-view navigation-inline-title="Places"></scroll-view>
+  </dialog>
+  <sidebar-toggle>
+    <tool-bar-item>
+      <button type="button" tabindex="0">
+        <label-view system-image="list"></label-view>
+      </button>
+    </tool-bar-item>
+  </sidebar-toggle>
+  <content-view>
+    <scroll-view navigation-inline-title="London"></scroll-view>
+  </content-view>
+</navigation-split-view>
+```
+
 <!-- #endregion post -->

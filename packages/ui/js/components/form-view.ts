@@ -5,6 +5,8 @@ import { FormBase } from '../internal/polyfill/base.ts'
 /**
  * @summary A container view that groups controls together for entering data, like a settings screen.
  *
+ * @example <navigation-stack><scroll-view navigation-inline-title="Settings"><v-stack padding placement="leading fill"><form is="form-view" form-style="inset-grouped"><section-view header="Profile"><text-field label="Name" prompt="Your name"></text-field><toggle-view label="Notifications"></toggle-view></section-view></form></v-stack></scroll-view></navigation-stack> — A settings-style form. Each field sits in a row.
+ *
  * @attr {@FormStyle} form-style
  *
  * @slot — The default slot

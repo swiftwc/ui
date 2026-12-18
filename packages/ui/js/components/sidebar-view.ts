@@ -5,6 +5,8 @@ import { DialogBase } from '../internal/polyfill/base.ts'
 /**
  * @summary A container view that arranges navigation destinations in a single column.
  *
+ * @example <navigation-split-view><dialog is="sidebar-view"><scroll-view navigation-inline-title="Mailboxes"><v-stack padding placement="leading fill"><list-view list-style="inset-grouped"><button type="button" tabindex="0" navigation-link><label-view title="Inbox"></label-view></button><button type="button" tabindex="0" navigation-link><label-view title="Sent"></label-view></button></list-view></v-stack></scroll-view></dialog></navigation-split-view> — The left-hand list of a split view.
+ *
  * @slot — The default slot
  */
 export class SidebarView extends DialogBase {

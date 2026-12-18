@@ -4,6 +4,8 @@ import { html } from '../internal/template/index.ts'
 
 /**
  * @summary A tooltip that shows an unobtrusive helpful message on pointer:fine screens. Use it by adding a `help` attribute to any element.
+ *
+ * @example <button is="bordered-button" type="button" help="Add a new item"><label-view title="Add"></label-view></button> — Add `help` to any element. Mouse users see the hint when they hover over it.
  */
 export class FineTooltip extends HTMLElement {
   #handleTriggerRemovalMutation = (mutations: MutationRecord[]) => {

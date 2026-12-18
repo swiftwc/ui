@@ -634,4 +634,22 @@ declare global {
 
 <!-- #region post -->
 
+## Topics
+
+**A date field with a label and a starting date.**
+
+```html
+<navigation-stack>
+  <scroll-view navigation-inline-title="Settings">
+    <v-stack padding placement="leading fill">
+      <form is="form-view" form-style="inset-grouped">
+        <section-view>
+          <date-picker label="Birthday" selection="2000-01-31"></date-picker>
+        </section-view>
+      </form>
+    </v-stack>
+  </scroll-view>
+</navigation-stack>
+```
+
 <!-- #endregion post -->

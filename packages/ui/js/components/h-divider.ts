@@ -2,6 +2,8 @@ import { debug } from '../internal/utils/index.ts'
 
 /**
  * @summary A thin line that separates content stacked one on top of the other.
+ *
+ * @example <v-stack padding><label-view title="Above"></label-view><h-divider></h-divider><label-view title="Below"></label-view></v-stack> — A thin line between things stacked top to bottom.
  */
 export class HDivider extends HTMLElement {
   connectedCallback() {

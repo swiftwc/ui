@@ -9,6 +9,8 @@ import { TabView } from './tab-view.ts'
 /**
  * @summary A control that switches the tab view to this tab.
  *
+ * @example <tab-view><navigation-stack id="home"><scroll-view navigation-inline-title="Home"></scroll-view></navigation-stack><dialog is="tab-bar"><form is="form-view"><button is="tab-item" value="home"><label-view title="Home" system-image="house"></label-view></button></form></dialog></tab-view> — A tab button. Its `value` is the `id` of the tab it opens.
+ *
  * @slot — The default slot
  */
 export class TabItem extends ButtonBase {

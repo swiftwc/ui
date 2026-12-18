@@ -6,6 +6,8 @@ import type { ScrollView } from './scroll-view.ts'
 /**
  * @summary A container view.
  *
+ * @example <navigation-stack><scroll-view><navigation-title value="Settings" subtitle="Your account"></navigation-title><v-stack padding>Hello</v-stack></scroll-view></navigation-stack> — A big title with a smaller line below, which also becomes the title in the bar.
+ *
  * @attr {boolean} padding
  */
 @microtaskOnConnected<NavigationTitle>((el) => {

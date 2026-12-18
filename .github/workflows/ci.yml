@@ -44,6 +44,9 @@ jobs:
           npm run build -w @swiftwc/eslint-plugin
           npm test -w @swiftwc/eslint-plugin
 
+      - name: Component examples lint
+        run: npm run check:examples -w @swiftwc/ui
+
       - name: Example apps lint
         run: npm run lint -w @swiftwc/examples
 

@@ -620,4 +620,37 @@ declare global {
 
 <!-- #region post -->
 
+## Topics
+
+**A scrolling screen with a title in the top bar.**
+
+```html
+<navigation-stack>
+  <scroll-view navigation-inline-title="Inbox">
+    <v-stack padding>Hello</v-stack>
+  </scroll-view>
+</navigation-stack>
+```
+
+**A title with a smaller line below it.**
+
+```html
+<navigation-stack>
+  <scroll-view navigation-inline-title="Inbox" navigation-inline-subtitle="3 unread">
+    <v-stack padding>Hello</v-stack>
+  </scroll-view>
+</navigation-stack>
+```
+
+**Your own content in the middle of the top bar, here a search field. Leave the title attributes off when you do this, or they replace it.**
+
+```html
+<navigation-stack>
+  <scroll-view>
+    <input is="search-view" slot="top-bar-principal" type="search" placeholder="Search" />
+    <v-stack padding>Hello</v-stack>
+  </scroll-view>
+</navigation-stack>
+```
+
 <!-- #endregion post -->

@@ -13,6 +13,9 @@ export type KeyboardType = (typeof keyboardTypes)[number] // 'decimal-pad' | 'nu
 /**
  * @summary A control that displays an editable text area.
  *
+ * @example <navigation-stack><scroll-view navigation-inline-title="Settings"><v-stack padding placement="leading fill"><form is="form-view" form-style="inset-grouped"><section-view><text-field label="Name" prompt="Your name"></text-field></section-view></form></v-stack></scroll-view></navigation-stack> — A single-line text field with a label.
+ * @example <navigation-stack><scroll-view navigation-inline-title="Settings"><v-stack padding placement="leading fill"><form is="form-view" form-style="inset-grouped"><section-view><text-field label="Age" keyboard-type="number-pad" minimum="0" maximum="120"></text-field></section-view></form></v-stack></scroll-view></navigation-stack> — A number field. It shows the number keyboard and only accepts numbers in range.
+ *
  * @fires {{ detail: { text: string } }} commit — Triggered when user interacts with the input area
  *
  * @slot label

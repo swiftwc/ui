@@ -608,4 +608,27 @@ declare global {
 
 <!-- #region post -->
 
+## Topics
+
+**The left-hand list of a split view.**
+
+```html
+<navigation-split-view>
+  <dialog is="sidebar-view">
+    <scroll-view navigation-inline-title="Mailboxes">
+      <v-stack padding placement="leading fill">
+        <list-view list-style="inset-grouped">
+          <button type="button" tabindex="0" navigation-link>
+            <label-view title="Inbox"></label-view>
+          </button>
+          <button type="button" tabindex="0" navigation-link>
+            <label-view title="Sent"></label-view>
+          </button>
+        </list-view>
+      </v-stack>
+    </scroll-view>
+  </dialog>
+</navigation-split-view>
+```
+
 <!-- #endregion post -->

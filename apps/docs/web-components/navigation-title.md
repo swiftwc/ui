@@ -612,4 +612,17 @@ declare global {
 
 <!-- #region post -->
 
+## Topics
+
+**A big title with a smaller line below, which also becomes the title in the bar.**
+
+```html
+<navigation-stack>
+  <scroll-view>
+    <navigation-title value="Settings" subtitle="Your account"></navigation-title>
+    <v-stack padding>Hello</v-stack>
+  </scroll-view>
+</navigation-stack>
+```
+
 <!-- #endregion post -->

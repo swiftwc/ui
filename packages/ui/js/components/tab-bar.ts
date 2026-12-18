@@ -5,6 +5,8 @@ import { DialogBase } from '../internal/polyfill/base.ts'
 /**
  * @summary A container view that groups tab-items together along the top or bottom of the screen.
  *
+ * @example <tab-view><navigation-stack id="home"><scroll-view navigation-inline-title="Home"></scroll-view></navigation-stack><dialog is="tab-bar"><form is="form-view"><button is="tab-item" value="home"><label-view title="Home" system-image="house"></label-view></button></form></dialog></tab-view> — The bar of tab buttons. It sits last inside the tab view and shows at the bottom of a phone or the top of a tablet.
+ *
  * @slot — The default slot
  */
 export class TabBar extends DialogBase {

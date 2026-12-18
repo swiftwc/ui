@@ -617,4 +617,18 @@ declare global {
 
 <!-- #region post -->
 
+## Topics
+
+**A spinner with a label.**
+
+```html
+<progress-view label="Loading"></progress-view>
+```
+
+**A bar instead of a spinner.**
+
+```html
+<progress-view progress-view-style="linear" label="Downloading" frame:width="infinity"></progress-view>
+```
+
 <!-- #endregion post -->

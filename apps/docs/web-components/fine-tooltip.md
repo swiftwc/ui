@@ -606,4 +606,14 @@ declare global {
 
 <!-- #region post -->
 
+## Topics
+
+**Add `help` to any element. Mouse users see the hint when they hover over it.**
+
+```html
+<button is="bordered-button" type="button" help="Add a new item">
+  <label-view title="Add"></label-view>
+</button>
+```
+
 <!-- #endregion post -->

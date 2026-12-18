@@ -620,4 +620,38 @@ declare global {
 
 <!-- #region post -->
 
+## Topics
+
+**Rows and columns. On a phone it turns into a list.**
+
+```html
+<navigation-stack>
+  <scroll-view navigation-inline-title="People">
+    <v-stack padding placement="leading fill">
+      <table-view table-style="inset" preferred-compact-template="title:trailing:subtitle">
+        <button is="table-column" type="button" tabindex="0" slot="column">
+          <label-view><span>First name</span></label-view>
+        </button>
+        <button is="table-column" type="button" tabindex="0" slot="column">
+          <label-view><span>Last name</span></label-view>
+        </button>
+        <button is="table-column" type="button" tabindex="0" slot="column">
+          <label-view><span>Email</span></label-view>
+        </button>
+        <button is="table-row" type="button" tabindex="0">
+          <label-view><span>Ada</span></label-view>
+          <label-view><span>Lovelace</span></label-view>
+          <label-view><span>ada@example.com</span></label-view>
+        </button>
+        <button is="table-row" type="button" tabindex="0">
+          <label-view><span>Alan</span></label-view>
+          <label-view><span>Turing</span></label-view>
+          <label-view><span>alan@example.com</span></label-view>
+        </button>
+      </table-view>
+    </v-stack>
+  </scroll-view>
+</navigation-stack>
+```
+
 <!-- #endregion post -->

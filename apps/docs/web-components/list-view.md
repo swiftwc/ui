@@ -619,4 +619,64 @@ declare global {
 
 <!-- #region post -->
 
+## Topics
+
+**A list of rows. Add `navigation-link` to a row for the arrow on the right.**
+
+```html
+<navigation-stack>
+  <scroll-view navigation-inline-title="Settings">
+    <v-stack padding placement="leading fill">
+      <list-view list-style="inset-grouped">
+        <button type="button" tabindex="0" navigation-link>
+          <label-view title="General"></label-view>
+        </button>
+        <button type="button" tabindex="0" navigation-link>
+          <label-view title="Privacy"></label-view>
+        </button>
+      </list-view>
+    </v-stack>
+  </scroll-view>
+</navigation-stack>
+```
+
+**A list without the grey grouped background.**
+
+```html
+<navigation-stack>
+  <scroll-view navigation-inline-title="Settings">
+    <v-stack padding placement="leading fill">
+      <list-view list-style="inset">
+        <button type="button" tabindex="0">
+          <label-view title="One"></label-view>
+        </button>
+      </list-view>
+    </v-stack>
+  </scroll-view>
+</navigation-stack>
+```
+
+**Rows grouped into sections with a heading each.**
+
+```html
+<navigation-stack>
+  <scroll-view navigation-inline-title="Settings">
+    <v-stack padding placement="leading fill">
+      <list-view list-style="inset-grouped">
+        <section-view header="Account">
+          <button type="button" tabindex="0" navigation-link>
+            <label-view title="Profile"></label-view>
+          </button>
+        </section-view>
+        <section-view header="Help">
+          <button type="button" tabindex="0" navigation-link>
+            <label-view title="Support"></label-view>
+          </button>
+        </section-view>
+      </list-view>
+    </v-stack>
+  </scroll-view>
+</navigation-stack>
+```
+
 <!-- #endregion post -->

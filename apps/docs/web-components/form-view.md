@@ -613,4 +613,23 @@ declare global {
 
 <!-- #region post -->
 
+## Topics
+
+**A settings-style form. Each field sits in a row.**
+
+```html
+<navigation-stack>
+  <scroll-view navigation-inline-title="Settings">
+    <v-stack padding placement="leading fill">
+      <form is="form-view" form-style="inset-grouped">
+        <section-view header="Profile">
+          <text-field label="Name" prompt="Your name"></text-field>
+          <toggle-view label="Notifications"></toggle-view>
+        </section-view>
+      </form>
+    </v-stack>
+  </scroll-view>
+</navigation-stack>
+```
+
 <!-- #endregion post -->

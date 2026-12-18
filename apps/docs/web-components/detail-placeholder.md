@@ -608,4 +608,17 @@ declare global {
 
 <!-- #region post -->
 
+## Topics
+
+**Shows "nothing selected" on the big right-hand area until the user picks something.**
+
+```html
+<navigation-split-view>
+  <dialog is="sidebar-view">
+    <scroll-view navigation-inline-title="Mailboxes"></scroll-view>
+  </dialog>
+  <detail-placeholder></detail-placeholder>
+</navigation-split-view>
+```
+
 <!-- #endregion post -->

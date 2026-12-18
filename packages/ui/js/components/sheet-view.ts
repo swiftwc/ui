@@ -5,6 +5,8 @@ import { DialogBase, type AttributeRecord } from '../internal/polyfill/base.ts'
 /**
  * @summary A dialog that slides up over the current screen.
  *
+ * @example <template><dialog is="sheet-view"><scroll-view data-nav-path="new-note" navigation-inline-title="New Note"><v-stack padding>Write something</v-stack></scroll-view><tool-bar><tool-bar-item slot="cancellation-action"><button type="button" tabindex="0"></button></tool-bar-item><tool-bar-item slot="confirmation-action" title-key="OK"><button type="button" tabindex="0"></button></tool-bar-item></tool-bar></dialog></template> — A sheet that slides up over the screen. Keep it in a template and open it from a button with `data-nav-destination="new-note"`. Give it its own close button: it cannot be dismissed by tapping outside.
+ *
  * @slot — The default slot
  */
 export class SheetView extends DialogBase {

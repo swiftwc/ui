@@ -5,6 +5,8 @@ import { html, queryMorph } from '../internal/template/index.ts'
 /**
  * @summary A container view that groups related content together.
  *
+ * @example <navigation-stack><scroll-view navigation-inline-title="Settings"><v-stack padding placement="leading fill"><list-view list-style="inset-grouped"><section-view header="Account" footer="Changes apply right away."><button type="button" tabindex="0" navigation-link><label-view title="Profile"></label-view></button></section-view></list-view></v-stack></scroll-view></navigation-stack> — A group of rows with a heading above and a note below.
+ *
  * @slot — The default slot
  * @slot header
  * @slot footer

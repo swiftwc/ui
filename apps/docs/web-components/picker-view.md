@@ -638,4 +638,65 @@ declare global {
 
 <!-- #region post -->
 
+## Topics
+
+**A pop-up menu to choose one value.**
+
+```html
+<navigation-stack>
+  <scroll-view navigation-inline-title="Settings">
+    <v-stack padding placement="leading fill">
+      <form is="form-view" form-style="inset-grouped">
+        <section-view>
+          <picker-view label="Fruit" picker-style="menu" selection="Apple">
+            <option slot="list">Apple</option>
+            <option slot="list">Banana</option>
+            <option slot="list">Cherry</option>
+          </picker-view>
+        </section-view>
+      </form>
+    </v-stack>
+  </scroll-view>
+</navigation-stack>
+```
+
+**The same choice on its own screen, for longer lists.**
+
+```html
+<navigation-stack>
+  <scroll-view navigation-inline-title="Settings">
+    <v-stack padding placement="leading fill">
+      <form is="form-view" form-style="inset-grouped">
+        <section-view>
+          <picker-view label="Fruit" picker-style="navigation-link" selection="Apple">
+            <option slot="list">Apple</option>
+            <option slot="list">Banana</option>
+            <option slot="list">Cherry</option>
+          </picker-view>
+        </section-view>
+      </form>
+    </v-stack>
+  </scroll-view>
+</navigation-stack>
+```
+
+**A short list of choices shown all at once.**
+
+```html
+<navigation-stack>
+  <scroll-view navigation-inline-title="Settings">
+    <v-stack padding placement="leading fill">
+      <form is="form-view" form-style="inset-grouped">
+        <section-view>
+          <picker-view label="Size" picker-style="radio-group" selection="Small">
+            <option slot="list">Small</option>
+            <option slot="list">Large</option>
+          </picker-view>
+        </section-view>
+      </form>
+    </v-stack>
+  </scroll-view>
+</navigation-stack>
+```
+
 <!-- #endregion post -->

@@ -604,4 +604,16 @@ declare global {
 
 <!-- #region post -->
 
+## Topics
+
+**A thin line between things side by side.**
+
+```html
+<h-stack padding>
+  <label-view title="Left"></label-view>
+  <v-divider></v-divider>
+  <label-view title="Right"></label-view>
+</h-stack>
+```
+
 <!-- #endregion post -->

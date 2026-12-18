@@ -6,6 +6,8 @@ import { html, queryMorph } from '../internal/template/index.ts'
 /**
  * @summary A control that opens a menu of actions.
  *
+ * @example <menu-view><label-view slot="label" system-image="dots-three"></label-view><button type="button" tabindex="0"><label-view title="Rename"></label-view></button><button type="button" tabindex="0"><label-view title="Delete"></label-view></button></menu-view> — A button that opens a menu of actions.
+ *
  * @slot — The default slot
  * @slot label
  */

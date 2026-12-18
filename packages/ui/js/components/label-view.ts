@@ -5,7 +5,6 @@ import { html, queryMorph } from '../internal/template/index.ts'
 /**
  * @summary A view that labels items with an icon and a title.
  *
- * @example <label-view><span>Hello world!</span></label-view> — Creating a label using a `span` element
  * @example <label-view title="Hello world!"></label-view> — Creating a label using the `title` attribute
  * @example <label-view system-image="hand-waving"><span>Hello world!</span></label-view> — Creating a label with an icon and a title using the `system-image` attribute
  * @example <label-view><i slot="icon" class="ph ph-duotone ph-hand-waving"></i><span>Hello world!</span></label-view> — Creating a label with an icon and a title using the `icon` slot

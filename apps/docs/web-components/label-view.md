@@ -646,12 +646,6 @@ One of the most familiar UI patterns is pairing an icon with a label.
 
 ## Topics
 
-**Creating a label using a `span` element:**
-
-```html
-<label-view><span>Hello world!</span></label-view>
-```
-
 **Creating a label using the `title` attribute:**
 
 ```html

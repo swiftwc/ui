@@ -502,7 +502,10 @@ async function readClassTags(cls: ClassDeclaration, is: string, decl: CustomElem
         break
 
       case 'example':
-        result.examples.push(`**${description ? (/[.!?]$/.test(description) ? description : `${description}:`) : 'Example:'}**`, `\`\`\`html\n${await prettier.format(name ?? '', { parser: 'html', htmlWhitespaceSensitivity: 'ignore' })}\n\`\`\``)
+        result.examples.push(
+          `**${description ? (/[.!?]$/.test(description) ? description : `${description}:`) : 'Example:'}**`,
+          `\`\`\`html\n${await prettier.format(name ?? '', { parser: 'html', htmlWhitespaceSensitivity: 'ignore' })}\n\`\`\``
+        )
         break
 
       case 'event':

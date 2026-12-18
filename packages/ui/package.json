@@ -78,8 +78,6 @@
     "clean": "rm -rf generated",
     "codegen": "npm run codegen:manifest && npm run barrelize",
     "check:examples": "node scripts/check-examples.mts",
-    "check:cssprops": "node scripts/check-cssprops.mts",
-    "check:layers": "node scripts/check-layers.mts",
     "codegen:manifest": "node scripts/make-manifest.mts && prettier --write ./custom-elements/en.json ./html-data/en.json ./css-data/en.json",
     "barrelize": "npm run barrelize:components && npm run barrelize:events && npm run barrelize:buses && npm run barrelize:i18n && npm run barrelize:template && npm run barrelize:decorators && npm run barrelize:utils",
     "barrelize:components": "node scripts/barrelize.mts js/components",

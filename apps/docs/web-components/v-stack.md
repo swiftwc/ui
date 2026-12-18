@@ -598,7 +598,6 @@ type BackgroundStyle = 'initial'
 interface VStackSignature {
   Attributes: {
     readable?: ReadableLength // Shortcut for `placement="leading fill" frame:alignment="center" frame:width="infinity" frame:max-width="{length}"`
-    distribution?: 'leading' | 'leading fill' | 'center' | 'trailing' | 'fill' | 'space-between' // The distribution of cols
     template?: Template // The main-axis grid template
     spacing?: Spacing // The gap between the primary axis
     alignment?: InlineAlignment // The cross-axis alignment

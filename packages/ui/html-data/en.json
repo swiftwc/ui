@@ -1274,30 +1274,6 @@
           "valueSet": "ReadableLength"
         },
         {
-          "name": "distribution",
-          "description": "Value Type: “leading” | “leading fill” | “center” | “trailing” | “fill” | “space-between”\nDescription: The distribution of cols",
-          "values": [
-            {
-              "name": "leading"
-            },
-            {
-              "name": "leading fill"
-            },
-            {
-              "name": "center"
-            },
-            {
-              "name": "trailing"
-            },
-            {
-              "name": "fill"
-            },
-            {
-              "name": "space-between"
-            }
-          ]
-        },
-        {
           "name": "template",
           "description": "Value Type: Template\nDescription: The main-axis grid template",
           "valueSet": "Template"
@@ -1323,7 +1299,7 @@
           "valueSet": "BlockPlacement"
         }
       ],
-      "description": "A view that arranges its children one on top of the other.\n---\n\n```ts\ninterface VStackSignature {\n  Attributes: {\n    readable?: ReadableLength // Shortcut for `placement=\"leading fill\" frame:alignment=\"center\" frame:width=\"infinity\" frame:max-width=\"{length}\"`\n    distribution?:\n      | 'leading'\n      | 'leading fill'\n      | 'center'\n      | 'trailing'\n      | 'fill'\n      | 'space-between' // The distribution of cols\n    template?: Template // The main-axis grid template\n    spacing?: Spacing // The gap between the primary axis\n    alignment?: InlineAlignment // The cross-axis alignment\n    distribution?: BlockAlignment // The main-axis alignment\n    placement?: BlockPlacement // The main-axis alignment\n  }\n\n  Slots: {\n    default: HTMLElement[] // The default slot\n  }\n}\n\nclass VStack extends HTMLElement<VStackSignature> {}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'v-stack': VStack // <v-stack></v-stack>\n  }\n}\n\n```\n\n### **Examples:**\n**Things stacked from top to bottom, centred.**\n```html\n<v-stack padding>Hello</v-stack>\n\n```\n**Wider gaps, and rows that start at the left and stretch the full width.**\n```html\n<v-stack padding spacing=\"20\" placement=\"leading fill\">\n  <label-view title=\"One\"></label-view>\n  <label-view title=\"Two\"></label-view>\n</v-stack>\n\n```\n**A column of text that stops getting wider on large screens.**\n```html\n<v-stack padding readable>\n  <p>A long paragraph of text that stays easy to read on a wide screen.</p>\n</v-stack>\n\n```\n"
+      "description": "A view that arranges its children one on top of the other.\n---\n\n```ts\ninterface VStackSignature {\n  Attributes: {\n    readable?: ReadableLength // Shortcut for `placement=\"leading fill\" frame:alignment=\"center\" frame:width=\"infinity\" frame:max-width=\"{length}\"`\n    template?: Template // The main-axis grid template\n    spacing?: Spacing // The gap between the primary axis\n    alignment?: InlineAlignment // The cross-axis alignment\n    distribution?: BlockAlignment // The main-axis alignment\n    placement?: BlockPlacement // The main-axis alignment\n  }\n\n  Slots: {\n    default: HTMLElement[] // The default slot\n  }\n}\n\nclass VStack extends HTMLElement<VStackSignature> {}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'v-stack': VStack // <v-stack></v-stack>\n  }\n}\n\n```\n\n### **Examples:**\n**Things stacked from top to bottom, centred.**\n```html\n<v-stack padding>Hello</v-stack>\n\n```\n**Wider gaps, and rows that start at the left and stretch the full width.**\n```html\n<v-stack padding spacing=\"20\" placement=\"leading fill\">\n  <label-view title=\"One\"></label-view>\n  <label-view title=\"Two\"></label-view>\n</v-stack>\n\n```\n**A column of text that stops getting wider on large screens.**\n```html\n<v-stack padding readable>\n  <p>A long paragraph of text that stays easy to read on a wide screen.</p>\n</v-stack>\n\n```\n"
     }
   ],
   "globalAttributes": [

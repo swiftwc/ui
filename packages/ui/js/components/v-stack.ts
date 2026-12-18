@@ -8,7 +8,6 @@ import { debug } from '../internal/utils/index.ts'
  * @example <v-stack padding readable><p>A long paragraph of text that stays easy to read on a wide screen.</p></v-stack> — A column of text that stops getting wider on large screens.
  *
  * @attr {@ReadableLength} readable — Shortcut for `placement="leading fill" frame:alignment="center" frame:width="infinity" frame:max-width="{length}"`
- * @attr {leading|"leading fill"|center|trailing|fill|space-between} distribution — The distribution of cols
  *
  * @attr {@Template} template — The main-axis grid template
  *

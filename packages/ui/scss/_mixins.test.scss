@@ -1,0 +1,126 @@
+@use 'pkg:sass-true' as *;
+@use 'mixins';
+
+@include describe('write-props') {
+  @include it('writes each entry as a declaration') {
+    @include assert {
+      @include output {
+        .a {
+          @include mixins.write-props(
+            (
+              --gap: 1rem,
+              color: red,
+            )
+          );
+        }
+      }
+      @include expect {
+        .a {
+          --gap: 1rem;
+          color: red;
+        }
+      }
+    }
+  }
+}
+
+@include describe('write-ifs') {
+  @include it('chains one if() per property, in the order of the variants') {
+    @include assert {
+      @include output {
+        .a {
+          @include mixins.write-ifs(
+            --list-style,
+            (
+              inset: (
+                --pad: 1px,
+              ),
+              sidebar: (
+                --pad: 2px,
+              ),
+            )
+          );
+        }
+      }
+      @include expect {
+        .a {
+          --pad: if(style(--list-style: inset): 1px; style(--list-style: sidebar): 2px;);
+        }
+      }
+    }
+  }
+
+  @include it('ends the chain with the else value of that property') {
+    @include assert {
+      @include output {
+        .a {
+          @include mixins.write-ifs(
+            --list-style,
+            (
+              inset: (
+                --pad: 1px,
+              ),
+            ),
+            (
+              --pad: 9px,
+            )
+          );
+        }
+      }
+      @include expect {
+        .a {
+          --pad: #{'if(style(--list-style: inset): 1px; else: 9px ;)'};
+        }
+      }
+    }
+  }
+
+  @include it('collects properties that only some variants set') {
+    @include assert {
+      @include output {
+        .a {
+          @include mixins.write-ifs(
+            --s,
+            (
+              one: (
+                --a: 1,
+              ),
+              two: (
+                --a: 2,
+                --b: 3,
+              ),
+            )
+          );
+        }
+      }
+      @include expect {
+        .a {
+          --a: if(style(--s: one): 1; style(--s: two): 2;);
+          --b: if(style(--s: two): 3;);
+        }
+      }
+    }
+  }
+}
+
+@include describe('make-template') {
+  @include it('names the selector with spacer for minmax(0, 1fr)') {
+    @include assert {
+      @include output {
+        .a {
+          @include mixins.make-template(((auto minmax(0, 1fr)), (repeat(2, minmax(0, 1fr)) auto)), grid-template-columns);
+        }
+      }
+      @include expect {
+        .a {
+          :where(&[template='auto spacer']) {
+            grid-template-columns: auto minmax(0, 1fr);
+          }
+          :where(&[template='repeat(2,spacer) auto']) {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+          }
+        }
+      }
+    }
+  }
+}

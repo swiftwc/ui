@@ -14,3 +14,10 @@
   background: black;
   padding: 0.5rem;
 }
+
+/* Component tag names in code blocks link to their page; keep the code colours */
+.vp-doc .shiki a.tag-link {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}

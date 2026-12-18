@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="@swiftwc/ui/css" />
+    <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <title>Weather</title>
+    <meta name="theme-color" content="black" />
+    <template>
+      <content-view>
+        <scroll-view navigation-inline-title="Cupertino" data-nav-path="cupertino">
+          <v-stack placement="leading fill" padding>
+            <label-view title="24°" font="extra-large-title"></label-view>
+            <label-view title="Sunny · H:28° L:15°" foreground="secondary"></label-view>
+            <list-view>
+              <section-view>
+                <h-stack distribution="fill" template="spacer auto"><label-view title="Today"></label-view><label-view title="28° / 15°"></label-view></h-stack>
+                <h-stack distribution="fill" template="spacer auto"><label-view title="Tue"></label-view><label-view title="27° / 14°"></label-view></h-stack>
+                <h-stack distribution="fill" template="spacer auto"><label-view title="Wed"></label-view><label-view title="25° / 13°"></label-view></h-stack>
+              </section-view>
+            </list-view>
+          </v-stack>
+        </scroll-view>
+      </content-view>
+    </template>
+
+    <template>
+      <content-view>
+        <scroll-view navigation-inline-title="London" data-nav-path="london">
+          <v-stack placement="leading fill" padding>
+            <label-view title="11°" font="extra-large-title"></label-view>
+            <label-view title="Light rain · H:13° L:8°" foreground="secondary"></label-view>
+            <list-view>
+              <section-view>
+                <h-stack distribution="fill" template="spacer auto"><label-view title="Today"></label-view><label-view title="13° / 8°"></label-view></h-stack>
+                <h-stack distribution="fill" template="spacer auto"><label-view title="Tue"></label-view><label-view title="12° / 7°"></label-view></h-stack>
+                <h-stack distribution="fill" template="spacer auto"><label-view title="Wed"></label-view><label-view title="10° / 6°"></label-view></h-stack>
+              </section-view>
+            </list-view>
+          </v-stack>
+        </scroll-view>
+      </content-view>
+    </template>
+
+    <template>
+      <content-view>
+        <scroll-view navigation-inline-title="Tokyo" data-nav-path="tokyo">
+          <v-stack placement="leading fill" padding>
+            <label-view title="17°" font="extra-large-title"></label-view>
+            <label-view title="Cloudy · H:19° L:12°" foreground="secondary"></label-view>
+            <list-view>
+              <section-view>
+                <h-stack distribution="fill" template="spacer auto"><label-view title="Today"></label-view><label-view title="19° / 12°"></label-view></h-stack>
+                <h-stack distribution="fill" template="spacer auto"><label-view title="Tue"></label-view><label-view title="18° / 11°"></label-view></h-stack>
+                <h-stack distribution="fill" template="spacer auto"><label-view title="Wed"></label-view><label-view title="20° / 13°"></label-view></h-stack>
+              </section-view>
+            </list-view>
+          </v-stack>
+        </scroll-view>
+      </content-view>
+    </template>
+    <script type="module" src="../zz-main.mts"></script>
+  </head>
+  <body>
+    <v-keyboard></v-keyboard>
+
+    <navigation-split-view preferred-compact-column="detail" data-nav-initial="london">
+      <detail-placeholder>
+        <scroll-view>
+          <v-stack>
+            <label-view title="Select a city"></label-view>
+          </v-stack>
+        </scroll-view>
+      </detail-placeholder>
+
+      <dialog is="sidebar-view">
+        <scroll-view navigation-inline-title="Weather">
+          <v-stack placement="leading fill">
+            <form is="form-view"><list-view list-style="sidebar">
+              <button navigation-link data-nav-destination="cupertino" tabindex="0">
+                <h-stack distribution="fill" template="spacer auto">
+                  <v-stack spacing="3" placement="leading fill">
+                    <label-view title="Cupertino" font="headline"></label-view>
+                    <label-view title="Sunny" foreground="secondary" font="caption2"></label-view>
+                  </v-stack>
+                  <label-view title="24°" font="title"></label-view>
+                </h-stack>
+              </button>
+              <button navigation-link data-nav-destination="london" tabindex="0">
+                <h-stack distribution="fill" template="spacer auto">
+                  <v-stack spacing="3" placement="leading fill">
+                    <label-view title="London" font="headline"></label-view>
+                    <label-view title="Light rain" foreground="secondary" font="caption2"></label-view>
+                  </v-stack>
+                  <label-view title="11°" font="title"></label-view>
+                </h-stack>
+              </button>
+              <button navigation-link data-nav-destination="tokyo" tabindex="0">
+                <h-stack distribution="fill" template="spacer auto">
+                  <v-stack spacing="3" placement="leading fill">
+                    <label-view title="Tokyo" font="headline"></label-view>
+                    <label-view title="Cloudy" foreground="secondary" font="caption2"></label-view>
+                  </v-stack>
+                  <label-view title="17°" font="title"></label-view>
+                </h-stack>
+              </button>
+            </list-view></form>
+          </v-stack>
+        </scroll-view>
+
+        <tool-bar>
+          <sidebar-toggle slot="top-bar-leading">
+            <tool-bar-item>
+              <button type="button" tabindex="0">
+                <label-view system-image="sidebar"></label-view>
+              </button>
+            </tool-bar-item>
+          </sidebar-toggle>
+        </tool-bar>
+      </dialog>
+
+      <sidebar-toggle>
+        <tool-bar-item>
+          <button type="button" tabindex="0">
+            <label-view system-image="sidebar"></label-view>
+          </button>
+        </tool-bar-item>
+      </sidebar-toggle>
+    </navigation-split-view>
+  </body>
+</html>

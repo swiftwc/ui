@@ -97,6 +97,6 @@ The `back` class is only a name your own handler looks for. The whole app, with 
 
 - **Several tabs.** [Recipes: a tab bar](/recipes#a-tab-bar): a bottom bar on a phone, a sidebar on a large screen, from the same markup.
 - **A list on the left and a page on the right.** [Recipes: a sidebar with pages](/recipes#a-sidebar-with-pages).
-- **A sheet** that slides up from below: [Recipes: a sheet](/recipes#a-sheet).
+- **A sheet** that slides up from below: [the sheet-view page](/web-components/sheet-view).
 - **A whole app** to read and copy: the [Weather app in the Showcase](/showcase).
 - **Which element goes inside which:** [What goes where](/what-goes-where).

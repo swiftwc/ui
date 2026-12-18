@@ -4,81 +4,11 @@ title: Recipes
 
 # Recipes
 
-###### The app patterns people ask for most, each as a small skeleton you can copy, with why it works and where it is proven.
+###### Screens made of several components working together: tabs, a sidebar with pages, a drawer. Single components have their own examples on their pages.
 
-Every skeleton shows structure only. Page transitions, opening drawers and sheets always go through the client module (`startViewTransition`, `NavigationPath`); see [Pages and navigation](/navigation) and the [Navigation reference](/navigation-reference) for what your own code does and what the library does. How you create pages is up to you. The skeletons below use `<template>` elements and `data-nav-destination`, which is how the examples do it, and the script that clicks them into place is [`apps/examples/main.mts`](https://github.com/swiftwc/ui/blob/main/apps/examples/main.mts): an example to copy, not part of the package. The examples keep their templates in `<head>`.
+Page transitions, opening drawers and sheets always go through the client module; see [Pages and navigation](/navigation) for what your own code does and what the library does. Looking for one component? Open its page under [Web Components](/web-components/): every page has examples that show where it goes. A stack of pages is in [Build your first app](/tutorial), a sheet on the [sheet-view](/web-components/sheet-view) page, and your own content in the title bar (a search field) on the [scroll-view](/web-components/scroll-view) page.
 
 Each recipe names the page in [`apps/v1`](https://github.com/swiftwc/ui/tree/main/apps/v1) that shows it (a playground, so it may hold older markup too) and the end-to-end story in [`apps/e2e`](https://github.com/swiftwc/ui/tree/main/apps/e2e) that checks it at 375, 800 and 1100 px in Chrome and WebKit. Whatever a story asserts is true; anything else here is read from the source.
-
-## A stack of pages
-
-One column that goes as deep as you like. A button pushes the next page. A pushed page has no back button unless you put one in it, as the template below does.
-
-```html
-<head>
-  <template>
-    <content-view>
-      <scroll-view data-nav-path="details" navigation-inline-title="Details">
-        <v-stack placement="leading fill">...</v-stack>
-      </scroll-view>
-      <tool-bar>
-        <tool-bar-item slot="top-bar-leading">
-          <button class="back" type="button" tabindex="0"><label-view system-image="caret-left"></label-view></button>
-        </tool-bar-item>
-      </tool-bar>
-    </content-view>
-  </template>
-</head>
-<body>
-  <v-keyboard></v-keyboard>
-
-  <navigation-stack>
-    <scroll-view navigation-inline-title="Home">
-      <v-stack placement="leading fill">
-        <list-view list-style="inset-grouped">
-          <button navigation-link type="button" data-nav-destination="details" tabindex="0">
-            <label-view title="Open details"></label-view>
-          </button>
-        </list-view>
-      </v-stack>
-    </scroll-view>
-  </navigation-stack>
-</body>
-```
-
-**Why it works.** The row's `data-nav-destination` names a template whose `scroll-view` has the same `data-nav-path`. The example script clones it into the stack inside `startViewTransition`, and the `back` button removes the page the same way. Pages nest (`content-view > scroll-view + content-view …`), so back removes the last one.
-
-**Good to know.** Pressing back while a page is still sliding in is fine: the back transition starts at once. A page pushed six levels deep becomes a sheet instead of a seventh card.
-
-Proof: `apps/v1/vkeyboard.html` · story `v1/vkeyboard.spec.ts`.
-
-## A sheet
-
-A page that comes up from below: full screen on a phone, a centered card on larger screens.
-
-```html
-<template>
-  <dialog is="sheet-view">
-    <scroll-view data-nav-path="settings" navigation-inline-title="Settings">
-      <v-stack placement="leading fill">...</v-stack>
-    </scroll-view>
-
-    <tool-bar>
-      <tool-bar-item slot="confirmation-action">
-        <button class="back" title-key="OK" tabindex="0"></button>
-      </tool-bar-item>
-    </tool-bar>
-  </dialog>
-</template>
-```
-
-Open it with the same `data-nav-destination` button as a page.
-
-**Why it works.** The client copies the template into the current page and opens it. Never call `showModal()` yourself.
-
-**Good to know.** A sheet cannot be dismissed by Escape or by tapping outside it, so give it its own close button, as above. Pages can be pushed inside a sheet.
-
-Proof: `apps/v1/settings/index.html` · story `v1/vkeyboard.spec.ts` (the sheet tests).
 
 ## A tab bar
 
@@ -135,23 +65,7 @@ Proof: `apps/v1/books.html` · story `v1/books.spec.ts` (the More tests).
 
 ## A sidebar with pages
 
-A list of places on the left, the chosen one beside it.
-
-```html
-<navigation-split-view>
-  <dialog is="sidebar-view">
-    <scroll-view navigation-inline-title="Mailboxes">
-      <v-stack placement="leading fill">
-        <list-view list-style="inset-grouped">
-          <button navigation-link type="button" data-nav-destination="inbox" tabindex="0">
-            <label-view title="Inbox"></label-view>
-          </button>
-        </list-view>
-      </v-stack>
-    </scroll-view>
-  </dialog>
-</navigation-split-view>
-```
+A list of places on the left, the chosen one beside it. The markup is on the [navigation-split-view](/web-components/navigation-split-view) and [sidebar-view](/web-components/sidebar-view) pages: a split view holding a `dialog is="sidebar-view"` with a list of `navigation-link` rows, each with a `data-nav-destination`.
 
 **Why it works.** No attributes needed. On a phone the sidebar is the first screen and every page covers it with a back button. From 43rem the sidebar is a fixed panel and the page opens beside it. From 64rem an item opened from that page appears in a third column.
 
@@ -204,20 +118,3 @@ A list of cities in a drawer, one forecast on screen. This is the weather exampl
 **Good to know.** The library does not close the drawer after a pick or open a first page for you; the shared script does (`data-nav-initial` and the drawer close). Do not combine `preferred-compact-column` with `column-visibility="double-column"`.
 
 Proof: [`apps/examples/weather`](https://github.com/swiftwc/ui/tree/main/apps/examples/weather) · story `examples/weather.spec.ts`. See it running on the [showcase](/showcase).
-
-## Your own content in the title bar
-
-A search field in the middle of the navigation bar instead of a title.
-
-```html
-<navigation-stack>
-  <scroll-view>
-    <input is="search-view" slot="top-bar-principal" type="search" />
-    ...
-  </scroll-view>
-</navigation-stack>
-```
-
-**Why it works.** Slots are the real API. Shorthand attributes such as `navigation-inline-title` write into the same slot and replace anything you put there, so leave the attribute off when you fill the slot yourself. The lint rule `swiftwc/no-slot-overwrite` reports the clash.
-
-Proof: the lint rule's tests in `packages/eslint-plugin`.

@@ -5,6 +5,7 @@ import { embed } from '@mdit/plugin-embed'
 import { icon } from '@mdit/plugin-icon'
 import { layout } from '@mdit/plugin-layout'
 import { transformerTwoslash } from '@shikijs/vitepress-twoslash'
+import type { ShikiTransformer } from 'shiki'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { extname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -14,6 +15,7 @@ import { groupIconMdPlugin, groupIconVitePlugin } from 'vitepress-plugin-group-i
 import { tabsMarkdownPlugin } from 'vitepress-plugin-tabs'
 import { generateLlms } from '../scripts/make-llms.mts'
 import data from '../../../packages/ui/custom-elements/en.json' with { type: 'json' }
+import htmlData from '../../../packages/ui/html-data/en.json' with { type: 'json' }
 import pkg from '../../../packages/ui/package.json' with { type: 'json' }
 
 interface SidebarItem {
@@ -131,6 +133,22 @@ const localSwiftwcPlugin = (): Plugin => {
 }
 
 // https://vitepress.dev/reference/site-config
+/** The one-line summary of every component, by tag name (from the editor data), for the tag links in code blocks. */
+const tagSummaries = new Map(htmlData.tags.map((tag) => [tag.name, tag.description.split('\n---')[0].trim()]))
+
+/** Turns the tag name of a known component in an `html` code block into a link to its page, with its summary as the hover text. */
+const linkComponentTags = (): ShikiTransformer => ({
+  name: 'swiftwc-component-links',
+  span(node, _line, _col, _lineEl, token) {
+    if ('html' !== this.options.lang || !tagSummaries.has(token.content)) return
+
+    node.tagName = 'a'
+    node.properties.href = `/web-components/${token.content}`
+    node.properties.title = tagSummaries.get(token.content)
+    node.properties.class = 'tag-link'
+  },
+})
+
 export default defineConfig({
   vite: {
     plugins: [groupIconVitePlugin(), localSwiftwcPlugin()],
@@ -140,7 +158,7 @@ export default defineConfig({
     pageData.frontmatter.version = pkg.version
   },
   markdown: {
-    codeTransformers: [transformerTwoslash()],
+    codeTransformers: [transformerTwoslash(), linkComponentTags()],
     config: (md) => {
       md.use(align)
       md.use(icon)

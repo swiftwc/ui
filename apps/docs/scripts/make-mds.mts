@@ -25,10 +25,16 @@ for (const [i, mod] of data.modules.entries()) {
       topicsMd = -1 < examplesAt ? desc.slice(examplesAt).replaceAll('### **Examples:**', '## Topics') : '',
       declaration = desc.match(/```ts([\s\S]*?)```/)?.[1]
 
-    let partial = ''
+    let partial = '',
+      seeAlso = ''
 
     try {
-      partial = `\n${await readFile(resolve(import.meta.dirname, `../partials/${dec.tagName}.md`), 'utf8')}\n`
+      const text = await readFile(resolve(import.meta.dirname, `../partials/${dec.tagName}.md`), 'utf8'),
+        seeAlsoAt = text.search(/^## See also$/m)
+
+      // "See also" goes last, after the generated Topics
+      partial = `\n${-1 < seeAlsoAt ? text.slice(0, seeAlsoAt) : text}\n`
+      seeAlso = -1 < seeAlsoAt ? `\n${text.slice(seeAlsoAt)}\n` : ''
     } catch {
       // no partial for this component
     }
@@ -51,7 +57,7 @@ ${declaration?.trim()}
 <!-- #endregion pre -->\n${partial}\n<!-- #region post -->
 
 ${topicsMd}
-
+${seeAlso}
 <!-- #endregion post -->`
     )
   }

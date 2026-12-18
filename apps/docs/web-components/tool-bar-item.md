@@ -599,6 +599,14 @@ interface ToolBarItemSignature {
   Slots: {
     default: HTMLElement[] // The default slot
   }
+
+  CSSProperties: {
+    '--liquid-glass-bg-lch'?: color // Colour of every glass surface in light mode (buttons, bars, picker fields), as three `oklch` numbers. The default is `1 0 0` (white).
+    '--liquid-glass-bg-alpha'?: percentage // How see-through the light glass is (default `74.9%`).
+    '--liquid-glass-bg-lch-dark'?: color // The same colour for dark mode (default `0.3171 0 0`).
+    '--liquid-glass-bg-alpha-dark'?: percentage // The same see-through amount for dark mode (default `50.2%`).
+    '--liquid-glass-backdrop-filter'?: string // The blur behind glass (default `saturate(180%) blur(16px)`).
+  }
 }
 
 class ToolBarItem extends HTMLElement<ToolBarItemSignature> {}

@@ -11,6 +11,12 @@ import { I18n } from '../i18n/index.ts'
  * @example <navigation-stack><scroll-view navigation-inline-title="Inbox"></scroll-view><tool-bar><tool-bar-item slot="top-bar-leading"><button type="button" tabindex="0"><label-view title="Edit"></label-view></button></tool-bar-item></tool-bar></navigation-stack> — A button with a word instead of an icon.
  *
  * @slot — The default slot
+ *
+ * @cssprop {color} --liquid-glass-bg-lch — Colour of every glass surface in light mode (buttons, bars, picker fields), as three `oklch` numbers. The default is `1 0 0` (white).
+ * @cssprop {percentage} --liquid-glass-bg-alpha — How see-through the light glass is (default `74.9%`).
+ * @cssprop {color} --liquid-glass-bg-lch-dark — The same colour for dark mode (default `0.3171 0 0`).
+ * @cssprop {percentage} --liquid-glass-bg-alpha-dark — The same see-through amount for dark mode (default `50.2%`).
+ * @cssprop {string} --liquid-glass-backdrop-filter — The blur behind glass (default `saturate(180%) blur(16px)`).
  */
 @adaptiveSlot((el) => !el.closest('tool-bar-item-group'))
 export class ToolBarItem extends HTMLElement {

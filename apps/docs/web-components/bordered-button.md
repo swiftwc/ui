@@ -599,6 +599,11 @@ interface BorderedButtonSignature {
   Slots: {
     overlay: HTMLElement[]
   }
+
+  CSSProperties: {
+    '--regular-btn-padding'?: length // Space between the label and the edge of the button.
+    '--regular-btn-border-radius'?: length // How round the corners are.
+  }
 }
 
 class BorderedButton extends HTMLButtonElement<BorderedButtonSignature> {}

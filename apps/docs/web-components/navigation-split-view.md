@@ -598,6 +598,11 @@ interface NavigationSplitViewSignature {
   Slots: {
     default: HTMLElement[] // The default slot
   }
+
+  CSSProperties: {
+    '--nav-split-view-sidebar-inline-size'?: length // Width of the sidebar (default `20rem`). Set it on the split view or on `:root`; the main area moves with it.
+    '--nav-split-view-content-inline-size'?: length // Width of the middle column in a three column split view (default `25rem`).
+  }
 }
 
 class NavigationSplitView extends HTMLElement<NavigationSplitViewSignature> {}

@@ -12,6 +12,9 @@ import { debug } from '../internal/utils/index.ts'
  * @attr {content|detail} preferred-compact-column — Only `content` and `detail` are implemented. `content` turns the mid-width band into a drawer sidebar. `detail` makes the main area the first screen on small sizes, with the sidebar as a drawer opened by the `sidebar-toggle`, and acts like `column-visibility="double-column"` from the two-column width up. Don't combine it with `column-visibility="double-column"`
  *
  * @slot — The default slot
+ *
+ * @cssprop {length} --nav-split-view-sidebar-inline-size — Width of the sidebar (default `20rem`). Set it on the split view or on `:root`; the main area moves with it.
+ * @cssprop {length} --nav-split-view-content-inline-size — Width of the middle column in a three column split view (default `25rem`).
  */
 export class NavigationSplitView extends NavigationView {
   override attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null) {

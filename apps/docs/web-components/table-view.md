@@ -605,6 +605,12 @@ interface TableViewSignature {
     'footer-principal': HTMLElement[]
     'footer-trailing': HTMLElement[]
   }
+
+  CSSProperties: {
+    '--list-background-color'?: color // Background behind the whole table. A table uses the list hooks, so `--insetgroupedlist-background-color` and the other list-style versions work too.
+    '--list-item-color'?: color // Text colour of the rows.
+    '--list-item-background-color'?: color // Background of each row.
+  }
 }
 
 class TableView extends HTMLElement<TableViewSignature> {}

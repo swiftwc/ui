@@ -12,6 +12,8 @@ import { Snapshot } from '../internal/snapshot/index.ts'
  *
  * @slot overlay
  *
+ * @cssprop {length} --regular-btn-padding — Space between the label and the edge of the button.
+ * @cssprop {length} --regular-btn-border-radius — How round the corners are.
  */
 export class BorderedButton extends ButtonBase {
   static get observedAttributes() {

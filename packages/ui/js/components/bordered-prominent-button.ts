@@ -12,6 +12,7 @@ import { Snapshot } from '../internal/snapshot/index.ts'
  *
  * @slot overlay
  *
+ * @cssprop {length} --regular-btn-padding — Space between the label and the edge of the button.
  */
 export class BorderedProminentButton extends ButtonBase {
   static get observedAttributes() {

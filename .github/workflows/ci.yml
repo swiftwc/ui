@@ -47,6 +47,9 @@ jobs:
       - name: Component examples lint
         run: npm run check:examples -w @swiftwc/ui
 
+      - name: Component CSS properties documented
+        run: npm run check:cssprops -w @swiftwc/ui
+
       - name: Example apps lint
         run: npm run lint -w @swiftwc/examples
 

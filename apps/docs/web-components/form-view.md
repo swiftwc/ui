@@ -598,6 +598,51 @@ interface FormViewSignature {
   Slots: {
     default: HTMLElement[] // The default slot
   }
+
+  CSSProperties: {
+    '--form-background-color'?: color // Background behind the whole form when no `form-style` is set.
+    '--form-item-color'?: color // Text colour of the rows when no `form-style` is set.
+    '--form-item-background-color'?: color // Background of each row when no `form-style` is set.
+    '--insetform-background-color'?: color // Background behind the whole form with `form-style="inset"`.
+    '--insetform-item-color'?: color // Text colour of the rows with `form-style="inset"`.
+    '--insetform-item-background-color'?: color // Background of each row with `form-style="inset"`.
+    '--insetgroupedform-background-color'?: color // Background behind the whole form with `form-style="inset-grouped"`.
+    '--insetgroupedform-item-color'?: color // Text colour of the rows with `form-style="inset-grouped"`.
+    '--insetgroupedform-item-background-color'?: color // Background of each row with `form-style="inset-grouped"`.
+    '--sidebarform-background-color'?: color // Background behind the whole form with `form-style="sidebar"`.
+    '--sidebarform-item-color'?: color // Text colour of the rows with `form-style="sidebar"`.
+    '--sidebarform-item-background-color'?: color // Background of each row with `form-style="sidebar"`.
+    '--form-highlighteditem-color'?: color // Text colour of the row that is selected or pressed when no `form-style` is set.
+    '--form-highlighteditem-background-color'?: color // Background of the row that is selected or pressed when no `form-style` is set.
+    '--insetform-highlighteditem-color'?: color // Text colour of the row that is selected or pressed with `form-style="inset"`.
+    '--insetform-highlighteditem-background-color'?: color // Background of the row that is selected or pressed with `form-style="inset"`.
+    '--insetform-openitem-color'?: color // Text colour of the rows inside an open group with `form-style="inset"`.
+    '--insetform-openitem-background-color'?: color // Background of the rows inside an open group with `form-style="inset"`.
+    '--insetform-opensummary-color'?: color // Text colour of the heading of an open group with `form-style="inset"`.
+    '--insetform-opensummary-background-color'?: color // Background of the heading of an open group with `form-style="inset"`.
+    '--insetgroupedform-highlighteditem-color'?: color // Text colour of the row that is selected or pressed with `form-style="inset-grouped"`.
+    '--insetgroupedform-highlighteditem-background-color'?: color // Background of the row that is selected or pressed with `form-style="inset-grouped"`.
+    '--insetgroupedform-openitem-color'?: color // Text colour of the rows inside an open group with `form-style="inset-grouped"`.
+    '--insetgroupedform-openitem-background-color'?: color // Background of the rows inside an open group with `form-style="inset-grouped"`.
+    '--insetgroupedform-opensummary-color'?: color // Text colour of the heading of an open group with `form-style="inset-grouped"`.
+    '--insetgroupedform-opensummary-background-color'?: color // Background of the heading of an open group with `form-style="inset-grouped"`.
+    '--sidebarform-highlighteditem-color'?: color // Text colour of the row that is selected or pressed with `form-style="sidebar"`.
+    '--sidebarform-highlighteditem-background-color'?: color // Background of the row that is selected or pressed with `form-style="sidebar"`.
+    '--sidebarform-openitem-color'?: color // Text colour of the rows inside an open group with `form-style="sidebar"`.
+    '--sidebarform-openitem-background-color'?: color // Background of the rows inside an open group with `form-style="sidebar"`.
+    '--sidebarform-opensummary-color'?: color // Text colour of the heading of an open group with `form-style="sidebar"`.
+    '--sidebarform-opensummary-background-color'?: color // Background of the heading of an open group with `form-style="sidebar"`.
+    '--insetform-padding-inline'?: length // Space at the left and right inside the form with `form-style="inset"`.
+    '--insetform-padding-block'?: length // Space at the top and bottom inside the form with `form-style="inset"`.
+    '--insetgroupedform-padding-inline'?: length // Space at the left and right inside the form with `form-style="inset-grouped"`.
+    '--insetgroupedform-padding-block'?: length // Space at the top and bottom inside the form with `form-style="inset-grouped"`.
+    '--sidebarform-padding-inline'?: length // Space at the left and right inside the form with `form-style="sidebar"`.
+    '--sidebarform-padding-block'?: length // Space at the top and bottom inside the form with `form-style="sidebar"`.
+    '--form-item-padding-inline-start'?: length // Space inside each row, on the inline start side.
+    '--form-item-padding-inline-end'?: length // Space inside each row, on the inline end side.
+    '--form-item-padding-block-start'?: length // Space inside each row, on the block start side.
+    '--form-item-padding-block-end'?: length // Space inside each row, on the block end side.
+  }
 }
 
 class FormView extends HTMLFormElement<FormViewSignature> {}

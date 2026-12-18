@@ -23,6 +23,10 @@ import type { LabelView } from './label-view.ts'
  * @slot footer-leading
  * @slot footer-principal
  * @slot footer-trailing
+ *
+ * @cssprop {color} --list-background-color — Background behind the whole table. A table uses the list hooks, so `--insetgroupedlist-background-color` and the other list-style versions work too.
+ * @cssprop {color} --list-item-color — Text colour of the rows.
+ * @cssprop {color} --list-item-background-color — Background of each row.
  */
 export class TableView extends HTMLElement {
   #styleObserver?: CSSStyleObserver

@@ -17,7 +17,7 @@ import { html, queryMorph } from '../internal/template/index.ts'
  *
  * @cssprop {length} --label-gap — The gap between the icon and the title.
  * @cssprop {number} --label-image-size — The size of the icon.
- * @cssprop {length}--label-padding-inline — The padding inline of the label.
+ * @cssprop {length} --label-padding-inline — The padding inline of the label.
  *
  */
 export class LabelView extends HTMLElement {

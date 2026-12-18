@@ -603,6 +603,53 @@ interface ListViewSignature {
   CSSProperties: {
     '--list-row-gap'?: length // The gap between rows
     '--list--media-inner-padding-inline-start'?: length // The inline paddint start for each row
+    '--list-background-color'?: color // Background behind the whole list when no `list-style` is set.
+    '--list-item-color'?: color // Text colour of the rows when no `list-style` is set.
+    '--list-item-background-color'?: color // Background of each row when no `list-style` is set.
+    '--insetlist-background-color'?: color // Background behind the whole list with `list-style="inset"`.
+    '--insetlist-item-color'?: color // Text colour of the rows with `list-style="inset"`.
+    '--insetlist-item-background-color'?: color // Background of each row with `list-style="inset"`.
+    '--insetgroupedlist-background-color'?: color // Background behind the whole list with `list-style="inset-grouped"`.
+    '--insetgroupedlist-item-color'?: color // Text colour of the rows with `list-style="inset-grouped"`.
+    '--insetgroupedlist-item-background-color'?: color // Background of each row with `list-style="inset-grouped"`.
+    '--sidebarlist-background-color'?: color // Background behind the whole list with `list-style="sidebar"`.
+    '--sidebarlist-item-color'?: color // Text colour of the rows with `list-style="sidebar"`.
+    '--sidebarlist-item-background-color'?: color // Background of each row with `list-style="sidebar"`.
+    '--list-highlighteditem-color'?: color // Text colour of the row that is selected or pressed when no `list-style` is set.
+    '--list-highlighteditem-background-color'?: color // Background of the row that is selected or pressed when no `list-style` is set.
+    '--list-openitem-color'?: color // Text colour of the rows inside an open group when no `list-style` is set.
+    '--list-openitem-background-color'?: color // Background of the rows inside an open group when no `list-style` is set.
+    '--list-opensummary-color'?: color // Text colour of the heading of an open group when no `list-style` is set.
+    '--list-opensummary-background-color'?: color // Background of the heading of an open group when no `list-style` is set.
+    '--insetlist-highlighteditem-color'?: color // Text colour of the row that is selected or pressed with `list-style="inset"`.
+    '--insetlist-highlighteditem-background-color'?: color // Background of the row that is selected or pressed with `list-style="inset"`.
+    '--insetlist-openitem-color'?: color // Text colour of the rows inside an open group with `list-style="inset"`.
+    '--insetlist-openitem-background-color'?: color // Background of the rows inside an open group with `list-style="inset"`.
+    '--insetlist-opensummary-color'?: color // Text colour of the heading of an open group with `list-style="inset"`.
+    '--insetlist-opensummary-background-color'?: color // Background of the heading of an open group with `list-style="inset"`.
+    '--insetgroupedlist-highlighteditem-color'?: color // Text colour of the row that is selected or pressed with `list-style="inset-grouped"`.
+    '--insetgroupedlist-highlighteditem-background-color'?: color // Background of the row that is selected or pressed with `list-style="inset-grouped"`.
+    '--insetgroupedlist-openitem-color'?: color // Text colour of the rows inside an open group with `list-style="inset-grouped"`.
+    '--insetgroupedlist-openitem-background-color'?: color // Background of the rows inside an open group with `list-style="inset-grouped"`.
+    '--insetgroupedlist-opensummary-color'?: color // Text colour of the heading of an open group with `list-style="inset-grouped"`.
+    '--insetgroupedlist-opensummary-background-color'?: color // Background of the heading of an open group with `list-style="inset-grouped"`.
+    '--sidebarlist-highlighteditem-color'?: color // Text colour of the row that is selected or pressed with `list-style="sidebar"`.
+    '--sidebarlist-highlighteditem-background-color'?: color // Background of the row that is selected or pressed with `list-style="sidebar"`.
+    '--sidebarlist-openitem-color'?: color // Text colour of the rows inside an open group with `list-style="sidebar"`.
+    '--sidebarlist-openitem-background-color'?: color // Background of the rows inside an open group with `list-style="sidebar"`.
+    '--sidebarlist-opensummary-color'?: color // Text colour of the heading of an open group with `list-style="sidebar"`.
+    '--sidebarlist-opensummary-background-color'?: color // Background of the heading of an open group with `list-style="sidebar"`.
+    '--insetlist-padding-inline'?: length // Space at the left and right inside the list with `list-style="inset"`.
+    '--insetlist-padding-block'?: length // Space at the top and bottom inside the list with `list-style="inset"`.
+    '--insetgroupedlist-padding-inline'?: length // Space at the left and right inside the list with `list-style="inset-grouped"`.
+    '--insetgroupedlist-padding-block'?: length // Space at the top and bottom inside the list with `list-style="inset-grouped"`.
+    '--sidebarlist-padding-inline'?: length // Space at the left and right inside the list with `list-style="sidebar"`.
+    '--sidebarlist-padding-block'?: length // Space at the top and bottom inside the list with `list-style="sidebar"`.
+    '--list-item-padding-inline-start'?: length // Space inside each row, on the inline start side.
+    '--list-item-padding-inline-end'?: length // Space inside each row, on the inline end side.
+    '--list-item-padding-block-start'?: length // Space inside each row, on the block start side.
+    '--list-item-padding-block-end'?: length // Space inside each row, on the block end side.
+    '--primary'?: color // The accent colour (set on `:root`). Group headings and other accent text in lists follow it.
   }
 }
 

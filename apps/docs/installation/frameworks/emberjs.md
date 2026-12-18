@@ -198,29 +198,27 @@ const handleClick = async (evt: Event) => {
 <template>
   {{pageTitle "EmberApp"}}
 
-  <body>
-    <!-- [!code ++] -->
-    <v-keyboard system-font="Inter"></v-keyboard>
+  <!-- [!code ++] -->
+  <v-keyboard system-font="Inter"></v-keyboard>
 
+  <!-- [!code ++] -->
+  <navigation-stack>
     <!-- [!code ++] -->
-    <navigation-stack>
+    <scroll-view>
       <!-- [!code ++] -->
-      <scroll-view>
+      <v-stack>
         <!-- [!code ++] -->
-        <v-stack>
+        <button is="borderless-button" type="button" {{on "click" handleClick}}>
           <!-- [!code ++] -->
-          <button is="borderless-button" type="button" {{on "click" handleClick}}>
-            <!-- [!code ++] -->
-            <label-view title="Say hello" system-image="hand-waving"></label-view>
-            <!-- [!code ++] -->
-          </button>
+          <label-view title="Say hello" system-image="hand-waving"></label-view>
           <!-- [!code ++] -->
-        </v-stack>
+        </button>
         <!-- [!code ++] -->
-      </scroll-view>
+      </v-stack>
       <!-- [!code ++] -->
-    </navigation-stack>
-  </body>
+    </scroll-view>
+    <!-- [!code ++] -->
+  </navigation-stack>
 </template> satisfies TOC<S>;
 ```
 
@@ -249,29 +247,27 @@ const handleClick = async (evt) => {
 <template>
   {{pageTitle "EmberApp"}}
 
-  <body>
-    <!-- [!code ++] -->
-    <v-keyboard system-font="Inter"></v-keyboard>
+  <!-- [!code ++] -->
+  <v-keyboard system-font="Inter"></v-keyboard>
 
+  <!-- [!code ++] -->
+  <navigation-stack>
     <!-- [!code ++] -->
-    <navigation-stack>
+    <scroll-view>
       <!-- [!code ++] -->
-      <scroll-view>
+      <v-stack>
         <!-- [!code ++] -->
-        <v-stack>
+        <button is="borderless-button" type="button" {{on "click" handleClick}}>
           <!-- [!code ++] -->
-          <button is="borderless-button" type="button" {{on "click" handleClick}}>
-            <!-- [!code ++] -->
-            <label-view title="Say hello" system-image="hand-waving"></label-view>
-            <!-- [!code ++] -->
-          </button>
+          <label-view title="Say hello" system-image="hand-waving"></label-view>
           <!-- [!code ++] -->
-        </v-stack>
+        </button>
         <!-- [!code ++] -->
-      </scroll-view>
+      </v-stack>
       <!-- [!code ++] -->
-    </navigation-stack>
-  </body>
+    </scroll-view>
+    <!-- [!code ++] -->
+  </navigation-stack>
 </template>;
 ```
 

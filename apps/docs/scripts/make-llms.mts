@@ -256,6 +256,49 @@ const exampleSources = async (srcDir: string): Promise<string> => {
   return parts.join('\n\n')
 }
 
+/** The working starter's own files per framework page (`templates/<name>`), so a model that cannot open the GitHub link still gets the router wiring. Full file only. */
+const TEMPLATE_FILES: Record<string, string[]> = {
+  'installation/frameworks/vite.md': ['vite-app', 'index.html', 'src/main.ts', 'src/style.css', 'src/env.d.ts'],
+  'installation/frameworks/angular.md': [
+    'angular-app',
+    'src/index.html',
+    'src/main.ts',
+    'src/styles.css',
+    'src/app/app.ts',
+    'src/app/app.html',
+    'src/app/app.routes.ts',
+    'src/app/about.component.ts',
+  ],
+  'installation/frameworks/emberjs.md': [
+    'ember-app',
+    'index.html',
+    'app/app.ts',
+    'app/router.ts',
+    'app/styles/app.css',
+    'app/templates/application.gts',
+    'app/templates/about.gts',
+  ],
+}
+
+const templateSources = async (srcDir: string, file: string): Promise<string> => {
+  const [name, ...files] = TEMPLATE_FILES[file] ?? []
+
+  const root = join(srcDir, '..', '..', 'templates', name ?? '')
+
+  if (!name || !existsSync(root)) return ''
+
+  const parts = [
+    `## Starter source code`,
+    `The working starter project \`templates/${name}\` (a button pushes a page; the other pages follow the same pattern). Copy this wiring rather than guessing it.`,
+  ]
+
+  for (const f of files) {
+    if (existsSync(join(root, f))) parts.push(`### ${f}\n\n` + '```' + extname(f).slice(1) + '\n' + (await readFile(join(root, f), 'utf8')).trimEnd() + '\n```')
+  }
+
+  return parts.join('\n\n')
+}
+
 export async function generateLlms({ srcDir, outDir, title, description }: { srcDir: string; outDir: string; title: string; description: string }) {
   const guides = (await Promise.all(GUIDES.map((f) => load(srcDir, f)))).filter((p): p is Page => !!p)
 
@@ -275,6 +318,11 @@ export async function generateLlms({ srcDir, outDir, title, description }: { src
 
   const showcase = guides.find((p) => 'showcase.md' === p.file)
   if (showcase) showcase.body += '\n\n' + (await exampleSources(srcDir))
+
+  for (const g of guides) {
+    const extra = await templateSources(srcDir, g.file)
+    if (extra) g.body += '\n\n' + extra
+  }
 
   const full = head + [...guides, ...components].map((p) => `---\n\nSource: ${p.url}\n\n${p.body}\n`).join('\n')
 

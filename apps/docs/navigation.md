@@ -114,7 +114,16 @@ function showCity(origin: HTMLElement, html: string) {
 
 ## Routers
 
-A router that tears down and rebuilds the whole page on every URL change will break the transition: the old page has to still exist while the new one arrives, and the `tab-view` expects every tab to stay mounted. The shell (the root container, the tab bar, the sidebar) needs to live outside what the router replaces, and the router should only decide what goes inside a page. This has **not been tested** with the Ember or Angular routers yet; treat it as a known constraint, not a promise.
+A router can drive the pages, as long as it makes its change **inside** `startViewTransition` and the shell stays put. The Angular and Ember starter templates (`templates/angular-app`, `templates/ember-app`) do exactly this:
+
+- The root container (`navigation-stack`) and the first page sit in the app's own template. The router's outlet (`<router-outlet />` in Angular, `{{outlet}}` in Ember) is a **child of the `navigation-stack`**, so a route renders as the next page.
+- A click calls `startViewTransition(target, 'forwards', ...)` and the update function navigates (`router.navigate(['/about'])` in Angular, `router.transitionTo('about')` in Ember). In Ember the function then waits for the `afterRender` queue, so the new page exists before the transition looks for it.
+
+What breaks it is a router that replaces the shell itself on a URL change (the old page has to still exist while the new one arrives, and `tab-view` expects every tab to stay mounted). Keep the root container, tab bar and sidebar outside what the router replaces. Only the starter templates' single push was looked at; deep stacks, back through the router and tabs with routes have not been tested with either framework.
+
+## When you need `startViewTransition`
+
+Use it for every change the **user triggers after the first screen is up**: a push, a back, a sheet, switching the open page. Do not use it for the first screen itself: render or insert the initial page directly, so nothing animates when the app starts.
 
 ## See also
 

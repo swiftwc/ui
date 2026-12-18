@@ -14,6 +14,7 @@ SwiftWC is a whole app framework in plain HTML and Sass, not a pick-and-mix kit.
 - How a page opens and closes, and what your code does: https://swiftwc.dev/navigation
 - Copyable patterns (stack, sheet, tab bar, sidebar, drawer): https://swiftwc.dev/recipes
 - Whole working apps, with their code: https://swiftwc.dev/llms-full.txt (the Showcase section)
+- Starter projects for Vite, Angular and Ember (each a small push-a-page example): https://github.com/swiftwc/ui/tree/canary/templates
 - Check your markup with `@swiftwc/eslint-plugin`; it reports wrong parents, wrong attribute values and slot clashes.
 
 Copy the nearest recipe or example before inventing markup. Do not guess slot structure or attribute combinations.
@@ -38,7 +39,7 @@ Rules 1 to 3, 5, 6 and 7 protect the **shell**: containers, navigation, tabs, sh
    Incorrect: `sheet.showModal()`, `el.classList.add('fwn')`
    Correct: a button with `data-nav-destination="settings"` and a `<template>` holding the sheet.
 
-2. **Create pages however you like, but inside `startViewTransition`.** Plain JavaScript, `<template>` elements, a framework component: all fine. The library only needs the page inserted at the position `queryInsertPosition` gives, inside the update function you pass to `startViewTransition`. A pushed page has no back button of its own; put one in the page's `tool-bar` (`<button class="back">`). The examples keep their templates in `<head>`; that is their style, not a rule. See https://swiftwc.dev/navigation. Keep `<body>` to `<v-keyboard>` and the root container.
+2. **Create pages however you like, and wrap every change the user triggers in `startViewTransition`.** The first screen at load is inserted directly, without a transition. Plain JavaScript, `<template>` elements, a framework component or router: all fine (the Angular and Ember starter templates navigate with their router inside the update function, with the router outlet as a child of the `navigation-stack`). The library only needs the page inserted at the position `queryInsertPosition` gives, inside the update function you pass to `startViewTransition` for user changes. A pushed page has no back button of its own; put one in the page's `tool-bar` (`<button class="back">`). The examples keep their templates in `<head>`; that is their style, not a rule. See https://swiftwc.dev/navigation. Keep `<body>` to `<v-keyboard>` and the root container.
 
 3. **Switch tabs through the tab items or `tabView.selectedTab`.** Never set `hidden` on a tab container yourself. `selectedTab` is parent first (`[more, customers]`); the wrong order throws.
 

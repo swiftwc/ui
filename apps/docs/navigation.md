@@ -81,6 +81,31 @@ Checked: this exact pattern pushes one page and removes it again, with no transi
 
 All four are exported by `@swiftwc/ui/client`.
 
+## In a split view with a drawer sidebar
+
+The same calls work when the row that was clicked sits in a `navigation-split-view`'s sidebar: `new NavigationPath(button).hydrate()` and `queryInsertPosition(path.component)` give the right place. Three things are yours to do, because the library does none of them:
+
+- **Replace the open page.** Inserting a second page stacks it. Remove the sibling page first (the page before the sidebar when `queryInsertPosition` returns `'beforebegin'`, otherwise the one after).
+- **Close the drawer.** On a phone the sidebar is a modal `dialog`; call `button.closest('dialog')?.close()` after the transition.
+- **Open the first page at load.** Insert it the same way without `startViewTransition`, so nothing animates on start.
+
+```ts
+function showCity(origin: HTMLElement, html: string) {
+  const path = new NavigationPath(origin).hydrate()
+  const position = queryInsertPosition(path.component)
+  const sibling = 'beforebegin' === position ? 'previousElementSibling' : 'nextElementSibling'
+
+  if (['CONTENT-VIEW', 'DIALOG'].includes(path.page?.[sibling]?.tagName ?? '')) path.page?.[sibling]?.remove()
+
+  path.page?.insertAdjacentHTML(position, html)
+}
+
+// on a click: await startViewTransition(button, 'forwards', async () => showCity(button, pageHtml)); button.closest('dialog')?.close()
+// at load:    showCity(document.querySelector('navigation-split-view > [is=sidebar-view]'), firstPageHtml)
+```
+
+`NavigationPath` takes an `HTMLElement`, not an `Element`. Checked: an app built from these docs this way (pages generated from a data array, Vite, canary build) showed the drawer below 43rem, a fixed sidebar from 800px, and replaced the page on every pick, in Chrome at 375, 800 and 1100px.
+
 ## Other ways to make the page
 
 - **`<template>` elements.** Clone a template into place inside the update function. The examples in this site's Showcase do this; they keep the templates in `<head>` and load one shared script. It is a convenient way to keep page HTML out of JavaScript, not a requirement.

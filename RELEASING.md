@@ -21,7 +21,7 @@ Pick the package or packages and the bump level (patch, minor, major) and write 
 
 ## 2. Canary
 
-Push to the `canary` branch. If it holds changesets, the workflow publishes `@swiftwc/ui@<version>-canary.<timestamp>` to the `canary` tag. The docs showcase loads this build from unpkg, so a `canary` release is also how a new layout reaches the published examples (the `weather` example needs one that has `preferred-compact-column="detail"`).
+Push to the `canary` branch. If it holds changesets, the workflow publishes `@swiftwc/ui@<version>-canary.<timestamp>` to the `canary` tag. The docs showcase loads this build from unpkg, so a `canary` release is also how a new layout reaches the published examples.
 
 ## 3. Stable
 

@@ -258,7 +258,7 @@ $list-item-selector: ':not([slot], section-view, [is="disclosure-group"], picker
           content: '';
           position: absolute;
           inset: 0rem calc(var(--list--item-padding-inline-end, 0rem) + var(--list--media-inner-padding-inline-end, 0rem)) auto
-            calc(var(--list--item-padding-inline-start, 0rem) + var(--list--media-inner-padding-inline-start, 0rem));
+            calc(var(--list--item-padding-inline-start, 0rem) + var(--list-media-inner-padding-inline-start, 0rem));
           block-size: 1px;
           background: var(--list--separator-background-color, var(--separator));
           pointer-events: none;

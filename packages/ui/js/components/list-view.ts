@@ -15,7 +15,7 @@ import { debug, onoff, pressedStateListeners } from '../internal/utils/index.ts'
  * @slot — The default slot
  *
  * @cssprop {length} --list-row-gap — The gap between rows
- * @cssprop {length} --list--media-inner-padding-inline-start — The inline paddint start for each row
+ * @cssprop {length} --list-media-inner-padding-inline-start — The inline paddint start for each row
  * @cssprop {color} --list-background-color — Background behind the whole list when no `list-style` is set.
  * @cssprop {color} --list-item-color — Text colour of the rows when no `list-style` is set.
  * @cssprop {color} --list-item-background-color — Background of each row when no `list-style` is set.

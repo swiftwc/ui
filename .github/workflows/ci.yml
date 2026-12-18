@@ -50,6 +50,9 @@ jobs:
       - name: Component CSS properties documented
         run: npm run check:cssprops -w @swiftwc/ui
 
+      - name: Cascade layers
+        run: npm run check:layers -w @swiftwc/ui
+
       - name: Example apps lint
         run: npm run lint -w @swiftwc/examples
 

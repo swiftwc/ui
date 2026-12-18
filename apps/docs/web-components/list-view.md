@@ -602,7 +602,7 @@ interface ListViewSignature {
 
   CSSProperties: {
     '--list-row-gap'?: length // The gap between rows
-    '--list--media-inner-padding-inline-start'?: length // The inline paddint start for each row
+    '--list-media-inner-padding-inline-start'?: length // The inline paddint start for each row
     '--list-background-color'?: color // Background behind the whole list when no `list-style` is set.
     '--list-item-color'?: color // Text colour of the rows when no `list-style` is set.
     '--list-item-background-color'?: color // Background of each row when no `list-style` is set.

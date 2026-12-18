@@ -1,4 +1,4 @@
-import { createPlugin, getAllowedParents, validate, validateAttributeValue } from '../index.js';
+import { createPlugin, getAllowedParents, validate, validateAttributeValue, validateSlotOverwrite } from '../index.js';
 const getIs = (n) => n.attributes?.find(({ name }) => name === 'is')?.value?.chars;
 /** Nearest real element ancestor; skips {{#let}}/{{#if}}/{{#each}} blocks, mustaches, text. */
 /** This still accepts content-view, div and scroll-view, and rejects Foo, :header, @arg, this.foo and foo.bar. */
@@ -18,6 +18,16 @@ export default createPlugin({
             if (!allowedParents)
                 return;
             validate(is ? `${node.tag}[is=${is}]` : node.tag, getParentName, allowedParents, context, node);
+        },
+    }),
+    noSlotOverwrite: (context) => ({
+        GlimmerElementNode(node) {
+            // a mustache value (`attr={{this.x}}`) counts as set: it fills the slot at runtime too
+            const set = (node.attributes ?? []).filter(({ value }) => !(value?.type === 'GlimmerTextNode' && !value.chars)).map(({ name }) => name);
+            const childSlots = (node.children ?? [])
+                .filter((child) => child.type === 'GlimmerElementNode')
+                .map((child) => child.attributes?.find(({ name }) => name === 'slot')?.value?.chars);
+            validateSlotOverwrite(node.tag, set, childSlots, context, node);
         },
     }),
     validAttributeValues: (context) => ({

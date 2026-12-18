@@ -1,10 +1,11 @@
-import { createPlugin, getAllowedParents, validate, validateAttributeValue } from '../index.js'
+import { createPlugin, getAllowedParents, validate, validateAttributeValue, validateSlotOverwrite } from '../index.js'
 
 type HtmlNode = {
   type: 'Tag'
   name: string
   attributes?: { key: { value: string }; value?: { value: string } }[]
   parent?: { type: string; name?: string }
+  children?: HtmlNode[]
 }
 
 const getIs = (n: HtmlNode) => n.attributes?.find(({ key }) => key.value === 'is')?.value?.value
@@ -19,6 +20,20 @@ export default createPlugin({
       if (!allowedParents) return
 
       validate(is ? `${node.name}[is=${is}]` : node.name, getParentName, allowedParents, context, node)
+    },
+  }),
+
+  noSlotOverwrite: (context) => ({
+    Tag(node: HtmlNode) {
+      const named = (n: HtmlNode, name: string) => n.attributes?.find(({ key }) => key.value === name)?.value?.value
+
+      validateSlotOverwrite(
+        node.name,
+        (node.attributes ?? []).filter(({ value }) => value?.value).map(({ key }) => key.value),
+        (node.children ?? []).filter((child) => child.type === 'Tag').map((child) => named(child, 'slot')),
+        context,
+        node
+      )
     },
   }),
 

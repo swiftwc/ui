@@ -14,6 +14,7 @@ export default [
     rules: {
       'swiftwc/allowed-tags': 'error',
       'swiftwc/valid-attribute-values': 'error',
+      'swiftwc/no-slot-overwrite': 'error',
     },
   },
   ...tseslint.configs.recommended.map((config) => ({ ...config, files: ['**/*.mts'] })),

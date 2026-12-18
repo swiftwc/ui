@@ -77,3 +77,30 @@ describe('swiftwc/valid-attribute-values (html)', () => {
     ].map((c) => ({ ...c, code: page(c.code) })),
   })
 })
+
+describe('swiftwc/no-slot-overwrite (html)', () => {
+  tester.run('no-slot-overwrite', plugin.rules['no-slot-overwrite'] as never, {
+    valid: [
+      '<scroll-view navigation-inline-title="Cities"></scroll-view>',
+      '<scroll-view><input slot="top-bar-principal" /></scroll-view>', // your own child, no shorthand
+      '<scroll-view navigation-inline-title="Cities"><input slot="bottom-bar-principal" /></scroll-view>', // another slot is untouched
+      '<scroll-view navigation-inline-title><input slot="top-bar-principal" /></scroll-view>', // an empty attribute takes nothing
+      '<scroll-view navigation-title="Big"><input slot="top-bar-principal" /></scroll-view>', // owns another child, not verified to clash
+      '<div navigation-inline-title="x"><input slot="top-bar-principal" /></div>', // only the listed elements
+    ].map((code) => ({ code })),
+    invalid: [
+      {
+        code: '<scroll-view navigation-inline-title="Cities"><input slot="top-bar-principal" /></scroll-view>',
+        errors: [{ messageId: 'slotOverwritten', data: { tag: 'scroll-view', attr: 'navigation-inline-title', slot: 'top-bar-principal' } }],
+      },
+      {
+        code: '<scroll-view navigation-inline-subtitle="Sub"><v-stack slot="top-bar-principal"></v-stack></scroll-view>',
+        errors: [{ messageId: 'slotOverwritten', data: { tag: 'scroll-view', attr: 'navigation-inline-subtitle', slot: 'top-bar-principal' } }],
+      },
+      {
+        code: '<progress-view current-value-label="50%"><span slot="current-value">50</span></progress-view>',
+        errors: [{ messageId: 'slotOverwritten', data: { tag: 'progress-view', attr: 'current-value-label', slot: 'current-value' } }],
+      },
+    ],
+  })
+})

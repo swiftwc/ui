@@ -85,6 +85,27 @@ export function validateAttributeValue(tag, is, attr, value, context, node) {
         },
     });
 }
+/**
+ * Shorthand attributes that take over one slot of their element: the lib rewrites (or deletes) the first direct child in that slot to match the attribute,
+ * so custom content put there is lost. Only pairs checked in the browser with static markup belong here; the other shorthands in CLAUDE.md
+ * ("Slots are the real API") are read from code and not verified, so they are not reported.
+ */
+export const SLOT_OWNERS = {
+    'scroll-view': [{ attributes: ['navigation-inline-title', 'navigation-inline-subtitle'], slot: 'top-bar-principal' }],
+    'progress-view': [{ attributes: ['current-value-label'], slot: 'current-value' }],
+};
+/**
+ * Reports an element that has a shorthand attribute and also its own direct child in the slot that attribute owns.
+ * `attributes` are the element's attribute names that carry a value (an empty attribute does not take the slot), `childSlots` the `slot` of its direct element children.
+ */
+export function validateSlotOverwrite(tag, attributes, childSlots, context, node) {
+    for (const owner of SLOT_OWNERS[tag] ?? []) {
+        const attr = owner.attributes.find((name) => attributes.includes(name));
+        if (!attr || !childSlots.includes(owner.slot))
+            continue;
+        context.report({ node: node, messageId: 'slotOverwritten', data: { tag, attr, slot: owner.slot } });
+    }
+}
 const { name, version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 export function createPlugin(create) {
     const plugin = {
@@ -109,10 +130,26 @@ export function createPlugin(create) {
                 },
                 create: create.validAttributeValues,
             },
+            'no-slot-overwrite': {
+                meta: {
+                    type: 'problem',
+                    docs: { description: 'Do not fill a slot that a shorthand attribute on the same element already owns', url: 'https://github.com/swiftwc/ui' },
+                    schema: [],
+                    messages: {
+                        slotOverwritten: '<{{tag}}> has {{attr}}, which takes over slot="{{slot}}" and replaces your own child there. Remove the attribute to keep your content.',
+                    },
+                },
+                create: create.noSlotOverwrite,
+            },
         },
     };
     Object.assign(plugin.configs, {
-        recommended: [{ plugins: { swiftwc: plugin }, rules: { 'swiftwc/allowed-tags': 'error', 'swiftwc/valid-attribute-values': 'error' } }],
+        recommended: [
+            {
+                plugins: { swiftwc: plugin },
+                rules: { 'swiftwc/allowed-tags': 'error', 'swiftwc/valid-attribute-values': 'error', 'swiftwc/no-slot-overwrite': 'error' },
+            },
+        ],
     });
     return plugin;
 }

@@ -139,11 +139,41 @@ export function validateAttributeValue(
   })
 }
 
+/**
+ * Shorthand attributes that take over one slot of their element: the lib rewrites (or deletes) the first direct child in that slot to match the attribute,
+ * so custom content put there is lost. Only pairs checked in the browser with static markup belong here; the other shorthands in CLAUDE.md
+ * ("Slots are the real API") are read from code and not verified, so they are not reported.
+ */
+export const SLOT_OWNERS: Record<string, { attributes: string[]; slot: string }[]> = {
+  'scroll-view': [{ attributes: ['navigation-inline-title', 'navigation-inline-subtitle'], slot: 'top-bar-principal' }],
+  'progress-view': [{ attributes: ['current-value-label'], slot: 'current-value' }],
+}
+
+/**
+ * Reports an element that has a shorthand attribute and also its own direct child in the slot that attribute owns.
+ * `attributes` are the element's attribute names that carry a value (an empty attribute does not take the slot), `childSlots` the `slot` of its direct element children.
+ */
+export function validateSlotOverwrite<N extends BaseNode>(
+  tag: string,
+  attributes: string[],
+  childSlots: (string | undefined)[],
+  context: RuleContext<string, readonly unknown[]>,
+  node: N
+) {
+  for (const owner of SLOT_OWNERS[tag] ?? []) {
+    const attr = owner.attributes.find((name) => attributes.includes(name))
+
+    if (!attr || !childSlots.includes(owner.slot)) continue
+
+    context.report({ node: node as unknown as TSESTree.Node, messageId: 'slotOverwritten', data: { tag, attr, slot: owner.slot } })
+  }
+}
+
 const { name, version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
 
 type Create = (context: Readonly<RuleContext<string, readonly unknown[]>>) => RuleListener
 
-export function createPlugin(create: { allowedTags: Create; validAttributeValues: Create }) {
+export function createPlugin(create: { allowedTags: Create; validAttributeValues: Create; noSlotOverwrite: Create }) {
   const plugin = {
     meta: { name, version, namespace: 'swiftwc' },
     configs: {},
@@ -166,11 +196,28 @@ export function createPlugin(create: { allowedTags: Create; validAttributeValues
         },
         create: create.validAttributeValues,
       },
+      'no-slot-overwrite': {
+        meta: {
+          type: 'problem',
+          docs: { description: 'Do not fill a slot that a shorthand attribute on the same element already owns', url: 'https://github.com/swiftwc/ui' },
+          schema: [],
+          messages: {
+            slotOverwritten:
+              '<{{tag}}> has {{attr}}, which takes over slot="{{slot}}" and replaces your own child there. Remove the attribute to keep your content.',
+          },
+        },
+        create: create.noSlotOverwrite,
+      },
     },
   } satisfies Linter.Plugin
 
   Object.assign(plugin.configs, {
-    recommended: [{ plugins: { swiftwc: plugin }, rules: { 'swiftwc/allowed-tags': 'error', 'swiftwc/valid-attribute-values': 'error' } }],
+    recommended: [
+      {
+        plugins: { swiftwc: plugin },
+        rules: { 'swiftwc/allowed-tags': 'error', 'swiftwc/valid-attribute-values': 'error', 'swiftwc/no-slot-overwrite': 'error' },
+      },
+    ],
   })
 
   return plugin

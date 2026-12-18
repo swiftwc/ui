@@ -4,7 +4,7 @@ import plugin from './en.ts'
 // The Glimmer parser lives in the Ember app, not here, so the listeners are called with the node shapes the parser produces.
 type Report = { messageId: string; data?: Record<string, string> }
 
-const run = (rule: 'allowed-tags' | 'valid-attribute-values', node: object) => {
+const run = (rule: 'allowed-tags' | 'valid-attribute-values' | 'no-slot-overwrite', node: object) => {
   const reports: Report[] = [],
     context = { report: (r: Report) => reports.push(r) },
     listeners = plugin.rules[rule].create(context as never) as Record<string, (n: object) => void>
@@ -18,7 +18,7 @@ const text = (chars: string) => ({ type: 'GlimmerTextNode', chars }),
   mustache = { type: 'GlimmerMustacheStatement' },
   concat = { type: 'GlimmerConcatStatement' },
   attr = (name: string, value?: object) => ({ name, value }),
-  el = (tag: string, attributes: object[], parent?: object) => ({ type: 'GlimmerElementNode', tag, attributes, parent })
+  el = (tag: string, attributes: object[], parent?: object, children: object[] = []) => ({ type: 'GlimmerElementNode', tag, attributes, parent, children })
 
 describe('swiftwc/valid-attribute-values (emberjs)', () => {
   it('accepts allowed static values', () => {
@@ -68,5 +68,29 @@ describe('swiftwc/allowed-tags (emberjs)', () => {
 
     expect(report.messageId).toBe('disallowedTag')
     expect(report.data).toMatchObject({ tag: 'scroll-view' })
+  })
+})
+
+describe('swiftwc/no-slot-overwrite (emberjs)', () => {
+  const slotted = (slot: string) => el('input', [attr('slot', text(slot))])
+
+  it('reports your own child in the slot a shorthand attribute owns', () => {
+    const reports = run('no-slot-overwrite', el('scroll-view', [attr('navigation-inline-title', text('Cities'))], undefined, [slotted('top-bar-principal')]))
+
+    expect(reports).toEqual([
+      { messageId: 'slotOverwritten', node: expect.anything(), data: { tag: 'scroll-view', attr: 'navigation-inline-title', slot: 'top-bar-principal' } },
+    ])
+  })
+
+  it('counts a mustache value as set', () => {
+    const node = el('scroll-view', [attr('navigation-inline-title', mustache)], undefined, [slotted('top-bar-principal')])
+
+    expect(run('no-slot-overwrite', node)).toHaveLength(1)
+  })
+
+  it('accepts another slot, an empty attribute, or no attribute', () => {
+    expect(run('no-slot-overwrite', el('scroll-view', [attr('navigation-inline-title', text('x'))], undefined, [slotted('bottom-bar-principal')]))).toEqual([])
+    expect(run('no-slot-overwrite', el('scroll-view', [attr('navigation-inline-title', text(''))], undefined, [slotted('top-bar-principal')]))).toEqual([])
+    expect(run('no-slot-overwrite', el('scroll-view', [], undefined, [slotted('top-bar-principal')]))).toEqual([])
   })
 })

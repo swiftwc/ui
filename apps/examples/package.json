@@ -4,10 +4,21 @@
   "type": "module",
   "scripts": {
     "start": "vite",
-    "lint": "prettier . --check",
-    "format": "prettier . --write"
+    "lint": "eslint . && prettier . --check",
+    "format": "prettier . --write",
+    "lint:fix": "eslint . --fix"
   },
   "devDependencies": {
+    "@babel/core": "^8.0.9",
+    "@babel/plugin-proposal-decorators": "^8.0.2",
+    "@eslint/js": "^10.0.1",
+    "@html-eslint/eslint-plugin": "^0.60.0",
+    "@html-eslint/parser": "^0.60.0",
+    "@rolldown/plugin-babel": "^0.2.4",
+    "@swiftwc/eslint-plugin": "*",
+    "eslint": "^10.3.0",
+    "sass": "^1.98.0",
+    "typescript-eslint": "^8.59.2",
     "vite": "^8.1.0"
   }
 }

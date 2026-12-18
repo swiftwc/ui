@@ -3,14 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <link rel="stylesheet" href="%VITE_STYLES_URL%" />
-    <link rel="stylesheet" href="/dev.css" media="(prefers-contrast:more)" />
+    <link rel="stylesheet" href="https://unpkg.com/@swiftwc/ui@canary/css" />
     <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <title>weather</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <title>Weather</title>
     <meta name="theme-color" content="black" />
     <template>
       <content-view>
@@ -65,34 +64,10 @@
         </scroll-view>
       </content-view>
     </template>
-    <script type="module">
-      import { NavigationPath } from '%VITE_CLIENT_URL%'
-      import { modifyDOMforwards, queryTemplate, navHandler } from '%VITE_SCRIPT_URL%'
-
-      // PROTOTYPE: `data-nav-initial="id id2"` on a navigation-split-view plays the listed
-      // destinations through modifyDOMforwards once, without a transition. It is our own
-      // attribute (SwiftUI has no equivalent, it comes from @State selection), so it is `data-`.
-      // With preferred-compact-column="detail" the main area is the first screen on every width, so it always runs.
-      for (const sv of document.querySelectorAll('navigation-split-view[data-nav-initial]')) {
-        let page = sv.querySelector(':scope > [is=sidebar-view]')
-
-        for (const id of (sv.dataset.navInitial ?? '').split(/\s+/).filter(Boolean)) {
-          const tpl = queryTemplate(id)
-          if (!page || !tpl) break
-
-          modifyDOMforwards(undefined, new NavigationPath(page).hydrate(), tpl)
-
-          page = sv.querySelector(`[data-nav-path="${CSS.escape(id)}"]`) // next level hangs off the page we just added
-        }
-      }
-
-      void navHandler(new Event('initial')) // aria-selected on rows
-
-      // The sidebar is a drawer on small screens: close it once a city is picked.
-      document.addEventListener('click', (evt) => {
-        if (evt.target instanceof Element) evt.target.closest('[is=sidebar-view] [data-nav-destination]')?.closest('dialog')?.close()
-      })
+    <script type="importmap">
+      { "imports": { "@swiftwc/ui/client": "https://unpkg.com/@swiftwc/ui@canary/client" } }
     </script>
+    <script type="module" src="../main.mjs"></script>
   </head>
   <body>
     <v-keyboard></v-keyboard>

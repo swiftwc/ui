@@ -162,6 +162,12 @@ export default defineConfig({
               `<iframe src="/demos/${id.split(' ').shift()}" frameborder="0" loading="lazy" class="rounded-t-xl w-full ${id.split(' ').pop()} mt-2"></iframe>`,
           },
           {
+            // A whole example app from apps/examples, published by scripts/make-showcase.mts
+            name: 'showcase',
+            setup: (id: string) =>
+              `<iframe src="/showcase/${id.split(' ').shift()}/" frameborder="0" loading="lazy" class="rounded-xl w-full ${id.split(' ').pop()} mt-2"></iframe>`,
+          },
+          {
             name: 'icon',
             allowInline: true,
             setup: (name: string) => `<i class="ph ph-${name}"></i>`,
@@ -227,6 +233,7 @@ export default defineConfig({
     nav: [
       { text: 'Home', link: '/' },
       { text: 'Docs', link: '/installation/' },
+      { text: 'Showcase', link: '/showcase' },
       {
         text: `v${pkg.version}`,
         items: [

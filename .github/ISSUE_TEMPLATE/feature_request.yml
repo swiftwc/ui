@@ -1,0 +1,16 @@
+name: Feature request
+description: An attribute, a value or a behaviour you are missing.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you want to build
+      description: Describe the app or screen. If SwiftUI has an equivalent, name it.
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you tried
+      description: Which components, attributes and pages you looked at, and what was missing.

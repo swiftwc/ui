@@ -282,7 +282,8 @@ const attrValueDescriptions: Record<string, Record<string, string>> = {
   'column-visibility': { 'double-column': 'Two columns on large screens: the sidebar and one content area that fills the rest' },
   'preferred-compact-column': {
     content: 'The content column is the first screen on small sizes, and the sidebar becomes a drawer in the mid-width band',
-    detail: 'The detail (the one main area) is the first screen on small sizes, and the sidebar becomes a drawer opened by the sidebar-toggle. From the two-column width up it is the same as double-column',
+    detail:
+      'The detail (the one main area) is the first screen on small sizes, and the sidebar becomes a drawer opened by the sidebar-toggle. From the two-column width up it is the same as double-column',
   },
   role: {
     destructive: 'A destructive action. Gets the destructive look and a "Delete" label',

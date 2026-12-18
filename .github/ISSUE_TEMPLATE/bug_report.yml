@@ -1,0 +1,44 @@
+name: Bug report
+description: Something looks or behaves wrong.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What you did, what you expected and what you got. A screenshot or screen recording helps a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: markup
+    attributes:
+      label: Smallest markup that shows it
+      description: Paste the HTML, or a link to a page in `apps/v1` or `apps/examples` that shows it. Use the library's own components only.
+      render: html
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "@swiftwc/ui version"
+      description: Stable, or the canary build (for example `1.0.1-canary.20261218082052`).
+    validations:
+      required: true
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Where it happens
+      multiple: true
+      options:
+        - Chrome
+        - Safari (macOS)
+        - Safari (iOS)
+        - Firefox
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: viewport
+    attributes:
+      label: Screen width
+      description: Layout changes at 43rem and 64rem. Say the exact width in pixels, or whether it is a phone, a tablet or a desktop.

@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, canary]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Lint, types, build and unit tests of the packages.
+  packages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: Lint and types (@swiftwc/ui)
+        run: npm run lint -w @swiftwc/ui
+
+      - name: Build (@swiftwc/ui)
+        run: npm run build -w @swiftwc/ui
+
+      - name: Unit tests (@swiftwc/ui)
+        run: |
+          npx playwright install --with-deps chromium
+          npm test -w @swiftwc/ui
+
+      # The plugin's own `lint:js` is left out: the package has no eslint config yet.
+      - name: Lint plugin (types, format, tests)
+        run: |
+          npm run lint:types -w @swiftwc/eslint-plugin
+          npm run lint:format -w @swiftwc/eslint-plugin
+          npm run build -w @swiftwc/eslint-plugin
+          npm test -w @swiftwc/eslint-plugin
+
+      - name: Example apps lint
+        run: npm run lint -w @swiftwc/examples
+
+  # Fails when the generated editor data and docs pages are out of date after a change to a component.
+  # (The `barrelize` index files are left out: their file order differs between machines.)
+  generated:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build -w @swiftwc/eslint-plugin
+      - name: Regenerate
+        run: |
+          npm run codegen:manifest -w @swiftwc/ui
+          npm run codegen:attributes -w @swiftwc/docs
+          npm run codegen:what-goes-where -w @swiftwc/docs
+      - name: Nothing may change
+        run: |
+          git diff --exit-code -- packages/ui/custom-elements packages/ui/html-data packages/ui/css-data apps/docs/attributes.md apps/docs/what-goes-where.md \
+            || { echo '::error::Generated files are out of date. Run `npm run codegen:manifest -w @swiftwc/ui`, then `npm run codegen:attributes` and `npm run codegen:what-goes-where` in apps/docs, and commit the result.'; exit 1; }
+
+  # A small end-to-end run on every pull request: Chrome at phone width. The full matrix (both engines, three widths) is run by hand.
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build -w @swiftwc/eslint-plugin
+      - name: Run Chrome at 375
+        run: npm test -w @swiftwc/e2e -- --project='v1-375' --project='examples-375'
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-traces
+          path: apps/e2e/test-results
+          retention-days: 7

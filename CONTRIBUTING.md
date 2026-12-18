@@ -141,6 +141,10 @@ When adding or modifying components, please ensure that:
 2. You update the documentation.
 3. You run `npm run barrelize -w @swiftwc/ui` to update the registry.
 
+## Releasing
+
+See [RELEASING.md](./RELEASING.md). Add a changeset (`npx changeset`) with every change that should publish.
+
 ## Commit Convention
 
 Before you create a Pull Request, please check whether your commits comply with

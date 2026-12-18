@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question or request a component
+    url: https://github.com/swiftwc/ui/discussions
+    about: Questions, ideas and requests for new components belong in Discussions.

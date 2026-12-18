@@ -449,7 +449,6 @@
           }
         }
 
-
         // leave room for the sidebar-toggle at the top-left of the main area's navigation bar
         > content-view > scroll-view {
           @include mixins.create-sidebar-measure;

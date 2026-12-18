@@ -23,6 +23,10 @@ type Part = ChildPart | AttrPart
 
 const MARKER = '\uD83D\uDD25PART\uD83D\uDD25' // unlikely-collision sentinel
 
+// What a part holds before its first commit. It is not `undefined`, so a first value of `undefined`, `null` or `false`
+// still runs (an attribute part has to remove the placeholder attribute value; otherwise the sentinel text stays in the page).
+const UNCOMMITTED = Symbol('uncommitted')
+
 interface PreparedTemplate {
   element: HTMLTemplateElement
   // ordered list describing how to build a Part for each value index
@@ -87,7 +91,7 @@ function createInstance(prepared: PreparedTemplate): { fragment: DocumentFragmen
     if (descriptorIndex >= descriptors.length) break
 
     if (node.nodeType === Node.COMMENT_NODE && (node as Comment).data === MARKER) {
-      parts.push({ type: 'child', anchor: node as Comment, nodes: [], committed: undefined })
+      parts.push({ type: 'child', anchor: node as Comment, nodes: [], committed: UNCOMMITTED })
       descriptorIndex++
     } else if (node.nodeType === Node.ELEMENT_NODE) {
       const el = node as Element
@@ -95,7 +99,7 @@ function createInstance(prepared: PreparedTemplate): { fragment: DocumentFragmen
         if (attr.value === MARKER) {
           const desc = descriptors[descriptorIndex]
           if (desc.type === 'attr') {
-            parts.push({ type: 'attr', el, name: desc.name, committed: undefined })
+            parts.push({ type: 'attr', el, name: desc.name, committed: UNCOMMITTED })
             descriptorIndex++
           }
         }

@@ -95,10 +95,14 @@ test('switching cities quickly ends on the last one', async ({ page }) => {
   expect(await transitionClasses(page)).toEqual([])
 })
 
-test('the list highlights the tapped city at once, not a frame after the page', async ({ page }) => {
-  // click from script and look straight away: the row is highlighted in the same turn as the tap, whatever the page is doing
-  await cityRow(page, 'tokyo').evaluate((row: HTMLElement) => row.click())
-  expect((await weatherState(page)).selected).toEqual(['tokyo'])
+test('the list highlights the tapped city in the same turn as the tap', async ({ page }) => {
+  // click and read in one script turn, before any frame or lifecycle event can run
+  const selectedRightAfterTap = await cityRow(page, 'tokyo').evaluate((row: HTMLElement) => {
+    row.click()
+    return [...document.querySelectorAll<HTMLElement>('navigation-split-view > dialog[is=sidebar-view] [data-nav-destination][aria-selected=true]')].map((el) => el.dataset.navDestination)
+  })
+  expect(selectedRightAfterTap).toEqual(['tokyo'])
+
   await settled(page)
   expect((await weatherState(page)).pages).toEqual(['tokyo'])
 })

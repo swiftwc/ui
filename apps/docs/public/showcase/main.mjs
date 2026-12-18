@@ -35,6 +35,12 @@ const markSelectedRows = () => {
 
 for (const type of ['pageshow', 'pagehide']) lifecycleObserver.addEventListener(type, markSelectedRows)
 
+// Those events arrive a frame after the page changes, so on a tap the list would still show the old row for a moment.
+// Highlight the tapped row right away; the events above keep it right for everything else (back, the initial page).
+const selectRow = (row) => {
+  for (const el of row.closest('list-view')?.querySelectorAll('[data-nav-destination]') ?? []) el.ariaSelected = `${el === row}`
+}
+
 document.body.addEventListener('click', async (evt) => {
   if (!(evt.target instanceof HTMLElement)) return
 
@@ -48,6 +54,8 @@ document.body.addEventListener('click', async (evt) => {
   const row = evt.target.closest('button[data-nav-destination]')
   const tpl = queryTemplate(row?.dataset.navDestination)
   if (!row || !tpl) return
+
+  selectRow(row)
 
   const path = new NavigationPath(evt.target).hydrate()
   await startViewTransition(evt.target, 'forwards', async () => pushPage(path, tpl))

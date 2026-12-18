@@ -14,4 +14,4 @@ A list of cities and one forecast. On a phone the forecast fills the screen and 
 
 {% showcase weather h-150 %}
 
-[Open it full screen](/showcase/weather/)
+<a href="/showcase/weather/" target="_blank" rel="noopener">Open it full screen</a>

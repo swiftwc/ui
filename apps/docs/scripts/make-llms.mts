@@ -223,6 +223,30 @@ const load = async (srcDir: string, file: string): Promise<Page | undefined> => 
   return { file, url: urlFor(file), title, summary: summaryOf(body), body }
 }
 
+/** The source of every example app (`apps/examples`), so a model reading llms-full.txt gets the code, not only the description. Full file only. */
+const exampleSources = async (srcDir: string): Promise<string> => {
+  const root = join(srcDir, '..', 'examples')
+
+  if (!existsSync(root)) return ''
+
+  const fence = async (file: string) => '```' + extname(file).slice(1) + '\n' + (await readFile(join(root, file), 'utf8')).trimEnd() + '\n```'
+
+  const apps = (await readdir(root, { withFileTypes: true }))
+    .filter((d) => d.isDirectory() && existsSync(join(root, d.name, 'index.html')))
+    .map((d) => d.name)
+    .sort()
+
+  const parts = [
+    '## Example source code',
+    'The files of each example app, as in `apps/examples`. Every app loads the same script, `main.mts`; the pages need nothing else to work.',
+    `### main.mts (shared by every app)\n\n${await fence('main.mts')}`,
+  ]
+
+  for (const name of apps) parts.push(`### ${name}/index.html\n\n${await fence(`${name}/index.html`)}`)
+
+  return parts.join('\n\n')
+}
+
 export async function generateLlms({ srcDir, outDir, title, description }: { srcDir: string; outDir: string; title: string; description: string }) {
   const guides = (await Promise.all(GUIDES.map((f) => load(srcDir, f)))).filter((p): p is Page => !!p)
 
@@ -239,6 +263,9 @@ export async function generateLlms({ srcDir, outDir, title, description }: { src
     `The full documentation in a single file: ${SITE}/llms-full.txt\n\n` +
     `## Guides\n\n${guides.map(line).join('\n')}\n\n` +
     `## Web components\n\n${components.map(line).join('\n')}\n`
+
+  const showcase = guides.find((p) => 'showcase.md' === p.file)
+  if (showcase) showcase.body += '\n\n' + (await exampleSources(srcDir))
 
   const full = head + [...guides, ...components].map((p) => `---\n\nSource: ${p.url}\n\n${p.body}\n`).join('\n')
 

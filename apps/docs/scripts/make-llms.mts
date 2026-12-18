@@ -20,6 +20,7 @@ const GUIDES = [
   'installation/app-layout.md',
   'what-goes-where.md',
   'attributes.md',
+  'recipes.md',
   'showcase.md',
   'installation/html-data.json.md',
 ]

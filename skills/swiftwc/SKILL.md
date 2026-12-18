@@ -39,7 +39,7 @@ Rules 1 to 3, 5, 6 and 7 protect the **shell**: containers, navigation, tabs, sh
    Incorrect: `sheet.showModal()`, `el.classList.add('fwn')`
    Correct: a button with `data-nav-destination="settings"` and a `<template>` holding the sheet.
 
-2. **Create pages however you like, and wrap every change the user triggers in `startViewTransition`.** The first screen at load is inserted directly, without a transition. Plain JavaScript, `<template>` elements, a framework component or router: all fine (the Angular and Ember starter templates navigate with their router inside the update function, with the router outlet as a child of the `navigation-stack`). The library only needs the page inserted at the position `queryInsertPosition` gives, inside the update function you pass to `startViewTransition` for user changes. A pushed page has no back button of its own; put one in the page's `tool-bar` (`<button class="back">`). The examples keep their templates in `<head>`; that is their style, not a rule. See https://swiftwc.dev/navigation. Keep `<body>` to `<v-keyboard>` and the root container.
+2. **Create pages however you like, and wrap every change the user triggers in `startViewTransition`.** The first screen at load is inserted directly, without a transition. Plain JavaScript, `<template>` elements, a framework component or router: all fine (the Angular and Ember starter templates navigate with their router inside the update function, with the router outlet as a child of the `navigation-stack`). The library only needs the page inserted at the position `queryInsertPosition` gives, inside the update function you pass to `startViewTransition` for user changes. A pushed page has no back button of its own; put one in the page's `tool-bar` (`<button class="back" tabindex="0">`). The examples keep their templates in `<head>`; that is their style, not a rule. See https://swiftwc.dev/navigation. Keep `<body>` to `<v-keyboard>` and the root container.
 
 3. **Switch tabs through the tab items or `tabView.selectedTab`.** Never set `hidden` on a tab container yourself. `selectedTab` is parent first (`[more, customers]`); the wrong order throws.
 
@@ -53,7 +53,7 @@ Rules 1 to 3, 5, 6 and 7 protect the **shell**: containers, navigation, tabs, sh
 
 8. **Use a value from the list.** Every value set is closed: an unknown `list-style`, `picker-style` or `control-size` silently does nothing. The lint rule `swiftwc/valid-attribute-values` reports it.
 
-9. **Buttons are `<button is="...">`.** Without `is` a button is plain and unstyled. `tint` is for buttons only; rows in a list use `list-item-tint`.
+9. **Buttons are `<button is="...">`.** Without `is` a button is plain and unstyled. `tint` is for buttons only; rows in a list use `list-item-tint`. A plain `<button>` (list rows, toolbar items, back buttons) needs `tabindex="0"`, or Safari gives it no focus on tap and skips it with Tab; the `is=` variants set it themselves.
 
 ## When a layout looks wrong
 

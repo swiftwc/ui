@@ -623,7 +623,7 @@ declare global {
   <scroll-view navigation-inline-title="Inbox"></scroll-view>
   <tool-bar>
     <tool-bar-item slot="top-bar-trailing">
-      <button type="button">
+      <button type="button" tabindex="0">
         <label-view system-image="share"></label-view>
       </button>
     </tool-bar-item>
@@ -638,7 +638,9 @@ declare global {
   <scroll-view navigation-inline-title="Inbox"></scroll-view>
   <tool-bar>
     <tool-bar-item slot="top-bar-leading">
-      <button type="button"><label-view title="Edit"></label-view></button>
+      <button type="button" tabindex="0">
+        <label-view title="Edit"></label-view>
+      </button>
     </tool-bar-item>
   </tool-bar>
 </navigation-stack>

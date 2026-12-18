@@ -23,7 +23,7 @@ One column that goes as deep as you like. A button pushes the next page. A pushe
       </scroll-view>
       <tool-bar>
         <tool-bar-item slot="top-bar-leading">
-          <button class="back" type="button"><label-view system-image="caret-left"></label-view></button>
+          <button class="back" type="button" tabindex="0"><label-view system-image="caret-left"></label-view></button>
         </tool-bar-item>
       </tool-bar>
     </content-view>
@@ -36,7 +36,7 @@ One column that goes as deep as you like. A button pushes the next page. A pushe
     <scroll-view navigation-inline-title="Home">
       <v-stack placement="leading fill">
         <list-view list-style="inset-grouped">
-          <button navigation-link type="button" data-nav-destination="details">
+          <button navigation-link type="button" data-nav-destination="details" tabindex="0">
             <label-view title="Open details"></label-view>
           </button>
         </list-view>
@@ -65,7 +65,7 @@ A page that comes up from below: full screen on a phone, a centered card on larg
 
     <tool-bar>
       <tool-bar-item slot="confirmation-action">
-        <button class="back" title-key="OK"></button>
+        <button class="back" title-key="OK" tabindex="0"></button>
       </tool-bar-item>
     </tool-bar>
   </dialog>
@@ -95,7 +95,7 @@ A bottom bar on a phone, a bar at the top on a tablet, a sidebar on a large scre
 
   <sidebar-toggle>
     <tool-bar-item
-      ><button type="button"><label-view system-image="sidebar"></label-view></button
+      ><button type="button" tabindex="0"><label-view system-image="sidebar"></label-view></button
     ></tool-bar-item>
   </sidebar-toggle>
 
@@ -143,7 +143,7 @@ A list of places on the left, the chosen one beside it.
     <scroll-view navigation-inline-title="Mailboxes">
       <v-stack placement="leading fill">
         <list-view list-style="inset-grouped">
-          <button navigation-link type="button" data-nav-destination="inbox">
+          <button navigation-link type="button" data-nav-destination="inbox" tabindex="0">
             <label-view title="Inbox"></label-view>
           </button>
         </list-view>
@@ -175,7 +175,7 @@ A list of cities in a drawer, one forecast on screen. This is the weather exampl
     <scroll-view navigation-inline-title="Weather">
       <v-stack placement="leading fill">
         <list-view list-style="sidebar">
-          <button navigation-link type="button" data-nav-destination="london">
+          <button navigation-link type="button" data-nav-destination="london" tabindex="0">
             <label-view title="London"></label-view>
           </button>
         </list-view>
@@ -185,7 +185,7 @@ A list of cities in a drawer, one forecast on screen. This is the weather exampl
     <tool-bar>
       <sidebar-toggle slot="top-bar-leading">
         <tool-bar-item
-          ><button type="button"><label-view system-image="sidebar"></label-view></button
+          ><button type="button" tabindex="0"><label-view system-image="sidebar"></label-view></button
         ></tool-bar-item>
       </sidebar-toggle>
     </tool-bar>
@@ -193,7 +193,7 @@ A list of cities in a drawer, one forecast on screen. This is the weather exampl
 
   <sidebar-toggle>
     <tool-bar-item
-      ><button type="button"><label-view system-image="sidebar"></label-view></button
+      ><button type="button" tabindex="0"><label-view system-image="sidebar"></label-view></button
     ></tool-bar-item>
   </sidebar-toggle>
 </navigation-split-view>

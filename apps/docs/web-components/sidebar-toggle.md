@@ -619,7 +619,7 @@ declare global {
   </dialog>
   <sidebar-toggle>
     <tool-bar-item>
-      <button type="button">
+      <button type="button" tabindex="0">
         <label-view system-image="sidebar"></label-view>
       </button>
     </tool-bar-item>

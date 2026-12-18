@@ -618,12 +618,12 @@ declare global {
   <tool-bar>
     <tool-bar-item-group slot="top-bar-trailing">
       <tool-bar-item>
-        <button type="button">
+        <button type="button" tabindex="0">
           <label-view system-image="folder-plus"></label-view>
         </button>
       </tool-bar-item>
       <tool-bar-item>
-        <button type="button">
+        <button type="button" tabindex="0">
           <label-view system-image="share"></label-view>
         </button>
       </tool-bar-item>
@@ -640,17 +640,17 @@ declare global {
   <tool-bar>
     <tool-bar-item-group slot="top-bar-trailing">
       <tool-bar-item>
-        <button type="button">
+        <button type="button" tabindex="0">
           <label-view system-image="plus"></label-view>
         </button>
       </tool-bar-item>
       <tool-bar-item>
         <menu-view>
           <label-view slot="label" system-image="dots-three"></label-view>
-          <button type="button">
+          <button type="button" tabindex="0">
             <label-view title="Sort by Name"></label-view>
           </button>
-          <button type="button">
+          <button type="button" tabindex="0">
             <label-view title="Sort by Date"></label-view>
           </button>
         </menu-view>

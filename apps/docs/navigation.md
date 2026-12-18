@@ -34,7 +34,7 @@ No templates, no framework. A click on a city pushes a page, and the back button
              </scroll-view>
              <tool-bar>
                <tool-bar-item slot="top-bar-leading">
-                 <button class="back" type="button"><label-view system-image="caret-left"></label-view></button>
+                 <button class="back" type="button" tabindex="0"><label-view system-image="caret-left"></label-view></button>
                </tool-bar-item>
              </tool-bar>
            </content-view>`
@@ -50,7 +50,7 @@ No templates, no framework. A click on a city pushes a page, and the back button
     <scroll-view navigation-inline-title="Cities">
       <v-stack placement="leading fill">
         <list-view list-style="inset-grouped">
-          <button navigation-link type="button" data-city="Tokyo"><label-view title="Tokyo"></label-view></button>
+          <button navigation-link type="button" data-city="Tokyo" tabindex="0"><label-view title="Tokyo"></label-view></button>
         </list-view>
       </v-stack>
     </scroll-view>

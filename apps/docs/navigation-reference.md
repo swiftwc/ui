@@ -14,7 +14,7 @@ Start with [Pages and navigation](/navigation) if you want to see it working fir
 2. **The library says where it goes.** `NavigationPath` finds the page the user acted in, and `queryInsertPosition` says on which side of it a new page is inserted (a split view inserts before the sidebar, a stack after the current page).
 3. **You wrap the change in `startViewTransition`.** Pass the element that was acted on, the direction (`'forwards'` or `'backwards'`) and a function that makes the change. The library runs your function, then animates the old and new pages.
 4. **Going back removes the page.** Call `startViewTransition(..., 'backwards', ...)` and remove the page inside it.
-5. **A pushed page has no back button of its own.** If you want one, put it in the page: a `<tool-bar>` with a `<tool-bar-item slot="top-bar-leading">` holding `<button class="back">`. The `back` class is only a name your own click handler looks for.
+5. **A pushed page has no back button of its own.** If you want one, put it in the page: a `<tool-bar>` with a `<tool-bar-item slot="top-bar-leading">` holding `<button class="back" tabindex="0">`. The `back` class is only a name your own click handler looks for.
 
 Never add or remove the transition classes yourself and never write your own animation code around a page change: the library's transitions are plain CSS transitions it starts itself, and your own code would fight them.
 

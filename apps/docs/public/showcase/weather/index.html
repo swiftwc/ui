@@ -86,7 +86,7 @@
         <scroll-view navigation-inline-title="Weather">
           <v-stack placement="leading fill">
             <list-view list-style="sidebar">
-              <button navigation-link type="button" data-nav-destination="cupertino">
+              <button navigation-link type="button" data-nav-destination="cupertino" tabindex="0">
                 <h-stack distribution="fill" template="spacer auto">
                   <v-stack spacing="3" placement="leading fill">
                     <label-view title="Cupertino" font="headline"></label-view>
@@ -95,7 +95,7 @@
                   <label-view title="24°" font="title"></label-view>
                 </h-stack>
               </button>
-              <button navigation-link type="button" data-nav-destination="london">
+              <button navigation-link type="button" data-nav-destination="london" tabindex="0">
                 <h-stack distribution="fill" template="spacer auto">
                   <v-stack spacing="3" placement="leading fill">
                     <label-view title="London" font="headline"></label-view>
@@ -104,7 +104,7 @@
                   <label-view title="11°" font="title"></label-view>
                 </h-stack>
               </button>
-              <button navigation-link type="button" data-nav-destination="tokyo">
+              <button navigation-link type="button" data-nav-destination="tokyo" tabindex="0">
                 <h-stack distribution="fill" template="spacer auto">
                   <v-stack spacing="3" placement="leading fill">
                     <label-view title="Tokyo" font="headline"></label-view>
@@ -120,7 +120,7 @@
         <tool-bar>
           <sidebar-toggle slot="top-bar-leading">
             <tool-bar-item>
-              <button type="button">
+              <button type="button" tabindex="0">
                 <label-view system-image="sidebar"></label-view>
               </button>
             </tool-bar-item>
@@ -130,7 +130,7 @@
 
       <sidebar-toggle>
         <tool-bar-item>
-          <button type="button">
+          <button type="button" tabindex="0">
             <label-view system-image="sidebar"></label-view>
           </button>
         </tool-bar-item>

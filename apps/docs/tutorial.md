@@ -20,8 +20,8 @@ Every app starts with one container. `navigation-stack` holds pages, and a page 
     <scroll-view navigation-inline-title="Cities">
       <v-stack placement="leading fill">
         <list-view list-style="inset-grouped">
-          <button navigation-link type="button" data-city="Tokyo"><label-view title="Tokyo"></label-view></button>
-          <button navigation-link type="button" data-city="Paris"><label-view title="Paris"></label-view></button>
+          <button navigation-link type="button" data-city="Tokyo" tabindex="0"><label-view title="Tokyo"></label-view></button>
+          <button navigation-link type="button" data-city="Paris" tabindex="0"><label-view title="Paris"></label-view></button>
         </list-view>
       </v-stack>
     </scroll-view>
@@ -29,7 +29,7 @@ Every app starts with one container. `navigation-stack` holds pages, and a page 
 </body>
 ```
 
-`navigation-inline-title` is the title in the bar at the top. `navigation-link` adds the chevron on the right of a row. Nothing opens yet.
+`navigation-inline-title` is the title in the bar at the top. `navigation-link` adds the chevron on the right of a row. `tabindex="0"` on every plain button lets Safari focus it by tap and keyboard, as Chrome does (buttons with `is="..."` add it themselves). Nothing opens yet.
 
 ## 2. Open a page when a row is tapped
 
@@ -74,7 +74,7 @@ A back button is part of the page. Give the page a `tool-bar` with a button in i
   <scroll-view navigation-inline-title="Tokyo">...</scroll-view>
   <tool-bar>
     <tool-bar-item slot="top-bar-leading">
-      <button class="back" type="button"><label-view system-image="caret-left"></label-view></button>
+      <button class="back" type="button" tabindex="0"><label-view system-image="caret-left"></label-view></button>
     </tool-bar-item>
   </tool-bar>
 </content-view>

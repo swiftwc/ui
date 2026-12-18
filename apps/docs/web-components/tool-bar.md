@@ -626,7 +626,7 @@ declare global {
   <scroll-view navigation-inline-title="Inbox"></scroll-view>
   <tool-bar>
     <tool-bar-item slot="top-bar-trailing">
-      <button type="button">
+      <button type="button" tabindex="0">
         <label-view system-image="plus"></label-view>
       </button>
     </tool-bar-item>
@@ -641,10 +641,12 @@ declare global {
   <scroll-view navigation-inline-title="Inbox"></scroll-view>
   <tool-bar>
     <tool-bar-item slot="top-bar-leading">
-      <button type="button"><label-view title="Edit"></label-view></button>
+      <button type="button" tabindex="0">
+        <label-view title="Edit"></label-view>
+      </button>
     </tool-bar-item>
     <tool-bar-item slot="top-bar-trailing">
-      <button type="button">
+      <button type="button" tabindex="0">
         <label-view system-image="plus"></label-view>
       </button>
     </tool-bar-item>
@@ -659,7 +661,7 @@ declare global {
   <scroll-view navigation-inline-title="Inbox"></scroll-view>
   <tool-bar>
     <tool-bar-item slot="bottom-bar-trailing">
-      <button type="button">
+      <button type="button" tabindex="0">
         <label-view system-image="pencil-simple-line"></label-view>
       </button>
     </tool-bar-item>
@@ -675,10 +677,10 @@ declare global {
     <scroll-view navigation-inline-title="New Note"></scroll-view>
     <tool-bar>
       <tool-bar-item slot="cancellation-action">
-        <button type="button"></button>
+        <button type="button" tabindex="0"></button>
       </tool-bar-item>
       <tool-bar-item slot="confirmation-action" title-key="OK">
-        <button type="button"></button>
+        <button type="button" tabindex="0"></button>
       </tool-bar-item>
     </tool-bar>
   </dialog>

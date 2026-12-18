@@ -44,7 +44,7 @@ const selectRow = (row) => {
 document.body.addEventListener('click', async (evt) => {
   if (!(evt.target instanceof HTMLElement)) return
 
-  // The back button the library puts on every pushed page.
+  // A page's own back button (`class="back"` in its tool-bar).
   if (evt.target.closest('.back')) {
     const path = new NavigationPath(evt.target).hydrate()
     await startViewTransition(evt.target, 'backwards', async () => popPage(path))

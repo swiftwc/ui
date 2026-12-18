@@ -342,7 +342,7 @@ export default class BackButton extends Component {
   <template>
     <tool-bar>
       <tool-bar-item slot="top-bar-leading">
-        <button class="back" type="button" {{on "click" this.onClick}}>
+        <button class="back" type="button" {{on "click" this.onClick}} tabindex="0">
           <label-view system-image="caret-left"></label-view>
         </button>
       </tool-bar-item>
@@ -389,7 +389,7 @@ export default class Application extends Component {
         <scroll-view navigation-inline-title="Home">
           <v-stack placement="leading fill" padding>
             <list-view list-style="inset-grouped">
-              <button navigation-link type="button" data-route="about" {{on "click" this.go}}>
+              <button navigation-link type="button" data-route="about" {{on "click" this.go}} tabindex="0">
                 <label-view title="About" system-image="user"></label-view>
               </button>
             </list-view>

@@ -248,7 +248,7 @@ import { Nav } from '../nav'
     </scroll-view>
     <tool-bar>
       <tool-bar-item slot="top-bar-leading">
-        <button class="back" type="button" (click)="nav.back($event)">
+        <button class="back" type="button" (click)="nav.back($event)" tabindex="0">
           <label-view system-image="caret-left"></label-view>
         </button>
       </tool-bar-item>
@@ -274,7 +274,7 @@ export const routes: Routes = [{ path: 'about', component: About }]
   <scroll-view navigation-inline-title="Home">
     <v-stack padding placement="leading fill">
       <list-view list-style="inset-grouped">
-        <button navigation-link type="button" (click)="nav.push($event, '/about')">
+        <button navigation-link type="button" (click)="nav.push($event, '/about')" tabindex="0">
           <label-view title="About" system-image="user"></label-view>
         </button>
       </list-view>

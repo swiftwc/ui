@@ -63,6 +63,18 @@
           --nav-split-view--detail-placeholder-visibility: collapse;
         }
       }
+
+      // The detail area is the whole screen in 1 column. With the detail layout (main area first, sidebar as a drawer)
+      // and no page open yet, the placeholder fills it.
+      &[preferred-compact-column='detail']:has(> [is='sidebar-view']):not(:has(> content-view)) {
+        detail-placeholder {
+          :where(&) {
+            --nav-split-view--detail-placeholder-visibility: visible;
+            --nav-split-view--detail-placeholder-inset: 0;
+            --nav-split-view--detail-placeholder-inline-size: 100%;
+          }
+        }
+      }
     }
 
     // ANCHOR: Sizing

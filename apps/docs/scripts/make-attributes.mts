@@ -1,6 +1,6 @@
 // Regenerates the docs page "Attributes" (apps/docs/attributes.md) from the editor data of @swiftwc/ui (packages/ui/html-data/en.json),
 // the same file the lint rule `swiftwc/valid-attribute-values` and the editors read, so the page cannot drift from them.
-// Usage (in apps/docs): npm run codegen:attributes
+// Usage (in apps/docs): npm run codegen:pages
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 
 type Attr = { name: string; description?: string; values?: { name: string | number }[]; valueSet?: string }

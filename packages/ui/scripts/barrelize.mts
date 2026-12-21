@@ -1,35 +1,31 @@
-import { Barrelsby } from 'barrelsby/bin/index.js'
-import { readFile, writeFile } from 'node:fs/promises'
-import { join, resolve } from 'node:path'
-import { parseArgs } from 'node:util'
+// Writes the `index.ts` barrel of each folder below: one `export * from './file.ts'` per file, sorted by name,
+// so the output is the same on every machine. Run it with `npm run codegen` after adding, removing or renaming a file.
+// `defaultExports` folders hold one default export per file (a util, a decorator, a locale ...), so each file is
+// also re-exported under its camelCase name: `export { default as clampInt } from './clamp-int.ts'`.
+import { readdirSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { camelCase } from 'es-toolkit'
 
-// usage: node scripts/barrelize.mts <dir> [--exportDefault] [--fullPathname]
-const { values, positionals: dirs } = parseArgs({
-  allowPositionals: true,
-  options: {
-    exportDefault: { type: 'boolean', default: false },
-    fullPathname: { type: 'boolean', default: false },
-  },
-})
+const FOLDERS = [
+  { dir: 'js/components' },
+  { dir: 'js/events' },
+  { dir: 'js/buses', defaultExports: true },
+  { dir: 'js/i18n/locales', defaultExports: true },
+  { dir: 'js/internal/template', defaultExports: true },
+  { dir: 'js/internal/decorators', defaultExports: true },
+  { dir: 'js/internal/utils', defaultExports: true },
+]
 
-for (const dir of dirs) {
-  Barrelsby({
-    directory: [dir],
-    name: 'index',
-    location: 'top',
-    // structure: 'flat',
-    delete: true,
-    noHeader: true,
-    singleQuotes: true,
-    noSemicolon: true,
-    exclude: ['.\\.test\\.ts'],
-    ...(values.exportDefault && { exportDefault: true }),
-    ...(values.fullPathname && { fullPathname: true }),
+for (const { dir, defaultExports } of FOLDERS) {
+  const files = readdirSync(dir)
+    .filter((name) => name.endsWith('.ts') && name !== 'index.ts' && !name.endsWith('.test.ts'))
+    .sort() // plain code-unit order, not locale order, so it never differs between machines
+
+  const lines = files.flatMap((file) => {
+    const name = file.slice(0, -'.ts'.length)
+    return [...(defaultExports ? [`export { default as ${name === '$' ? '$' : camelCase(name)} } from './${file}'`] : []), `export * from './${file}'`]
   })
 
-  // barrelsby strips extensions; Node-style resolution needs them
-  const file = join(resolve(dir), 'index.ts')
-  const src = await readFile(file, 'utf8')
-  await writeFile(file, src.replace(/(from '\.\/[^']+?)(?:\.ts)?'/g, "$1.ts'"))
-  console.log(file)
+  writeFileSync(join(dir, 'index.ts'), `${lines.join('\n')}\n`)
+  console.log(`${dir}/index.ts (${files.length} files)`)
 }

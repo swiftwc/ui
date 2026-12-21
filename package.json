@@ -7,8 +7,9 @@
   "scripts": {
     "release": "changeset version",
     "codegen:templates": "node scripts/make-templates.mts",
-    "codegen": "npm run codegen:manifest -w @swiftwc/ui && npm run codegen:attributes -w @swiftwc/docs && npm run codegen:what-goes-where -w @swiftwc/docs",
-    "check:generated": "npm run build -w @swiftwc/eslint-plugin && npm run codegen && git diff --exit-code -- packages/ui/custom-elements packages/ui/html-data packages/ui/css-data apps/docs/attributes.md apps/docs/what-goes-where.md",
+    "codegen": "npm run codegen -w @swiftwc/ui && npm run codegen:attributes -w @swiftwc/docs && npm run codegen:what-goes-where -w @swiftwc/docs",
+    "barrelize": "npm run codegen:barrels -ws --if-present",
+    "check:generated": "npm run build -w @swiftwc/eslint-plugin && npm run codegen && git diff --exit-code -- packages/ui/custom-elements packages/ui/html-data packages/ui/css-data packages/ui/js apps/docs/attributes.md apps/docs/what-goes-where.md",
     "lint": "npm run lint -ws --if-present",
     "test": "npm test -ws --if-present",
     "test:e2e": "npm run test:e2e -w @swiftwc/e2e -- --project='v1-375' --project='examples-375'",
@@ -20,7 +21,6 @@
   "devDependencies": {
     "@changesets/cli": "^3.0.3",
     "@types/node": "^26.6.6",
-    "barrelsby": "^2.8.1",
     "prettier": "^3.8.1",
     "typescript": "^6.0.3"
   }

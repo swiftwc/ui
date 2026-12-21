@@ -51,8 +51,7 @@ jobs:
       - name: Playground lint and types (apps/v1)
         run: npm run lint -w v1
 
-  # Fails when the generated editor data and docs pages are out of date after a change to a component.
-  # (The `barrelize` index files are left out: their file order differs between machines.)
+  # Fails when the generated files (editor data, docs pages, `index.ts` barrels) are out of date after a change to a component.
   generated:
     runs-on: ubuntu-latest
     steps:

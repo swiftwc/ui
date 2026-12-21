@@ -146,7 +146,7 @@ When adding or modifying components, please ensure that:
 
 1. You make the changes for every style.
 2. You update the documentation.
-3. You run `npm run barrelize -w @swiftwc/ui` to update the registry.
+3. You run `npm run codegen` to update the registry (the `index.ts` barrel files and the editor data).
 
 ## Releasing
 

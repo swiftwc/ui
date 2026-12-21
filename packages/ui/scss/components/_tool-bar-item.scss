@@ -51,6 +51,12 @@
       place-content: center;
     }
 
+    // NOTE: Safari does not stretch the menu to the picker's box (`align-self: stretch` is ignored), which leaves the label at
+    // the top and only a strip of it tappable. An explicit size works in every browser.
+    :where(& > picker-view > menu-view) {
+      block-size: 100%;
+    }
+
     > button {
       @include mixins.takeover-button-slots;
 

@@ -610,7 +610,7 @@
   list-view:not(list-view list-view, [is=form-view] list-view, table-view list-view) [is=disclosure-group] > :not([slot]) ~ :not([slot], section-view, menu-view *))::before {
     content: "";
     position: absolute;
-    inset: 0rem calc(var(--list--item-padding-inline-end, 0rem) + var(--list--media-inner-padding-inline-end, 0rem)) auto calc(var(--list--item-padding-inline-start, 0rem) + var(--list--media-inner-padding-inline-start, 0rem));
+    inset: 0rem calc(var(--list--item-padding-inline-end, 0rem) + var(--list--media-inner-padding-inline-end, 0rem)) auto calc(var(--list--item-padding-inline-start, 0rem) + var(--list-media-inner-padding-inline-start, 0rem));
     block-size: 1px;
     background: var(--list--separator-background-color, var(--separator));
     pointer-events: none;
@@ -1894,6 +1894,16 @@
       }
     }
   }
+  @supports (hanging-punctuation: first) {
+    :where([is=sheet-view]:has(> tool-bar menu-view[open])) {
+      overflow: visible;
+    }
+    @media (pointer: coarse) and (orientation: portrait) {
+      :where([is=sheet-view]:has(tool-bar menu-view[open])) {
+        overflow: visible;
+      }
+    }
+  }
 }
 @layer sw.sw-components {
   :where(content-unavailable) {
@@ -2657,6 +2667,9 @@
   :where(tool-bar-item > button), :where(tool-bar-item > picker-view > menu-view)::part(menu-summary), :where(tool-bar-item > menu-view)::part(menu-summary) {
     place-items: center;
     place-content: center;
+  }
+  :where(tool-bar-item > picker-view > menu-view) {
+    block-size: 100%;
   }
   :where(tool-bar-item > button > [slot]) {
     position: absolute;

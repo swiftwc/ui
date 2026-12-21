@@ -6,10 +6,6 @@ import { settled, top } from "../helpers/stack.ts";
 // a group of two, and a search field. That is every kind of toolbar item in one place.
 // Only the toolbar of the page on top shows. The ones under it are still in the page, just not on screen.
 
-// The menu and picker popups never show in Playwright's WebKit (the menu gets its `open` attribute, but nothing is drawn, and a tap on
-// an entry lands on the page under it). Chrome draws them. Not checked in real Safari yet, so it is marked "fixme" rather than skipped.
-const popupsMissingInWebKit = (name: string) => name.endsWith("-webkit");
-
 const SLOTS = [
   "top-bar-leading",
   "top-bar-leading",
@@ -131,11 +127,7 @@ test.describe("the toolbar on a deep page", () => {
 
   test("the menu opens with its entries and closes on a choice", async ({
     page,
-  }, info) => {
-    test.fixme(
-      popupsMissingInWebKit(info.project.name),
-      "popups are not drawn in Playwright WebKit",
-    );
+  }) => {
     const menu = bar(page).locator("tool-bar-item-group menu-view");
     await menu.locator(":scope > [slot=label]").click();
 
@@ -149,19 +141,19 @@ test.describe("the toolbar on a deep page", () => {
 
   test("the picker lists its options and shows the chosen one", async ({
     page,
-  }, info) => {
-    test.fixme(
-      popupsMissingInWebKit(info.project.name),
-      "popups are not drawn in Playwright WebKit",
-    );
+  }) => {
     const picker = bar(page).locator("picker-view");
     await picker.click();
 
-    await expect(
-      bar(page).getByText("Very Generous").locator("visible=true"),
-    ).toBeVisible();
-    await bar(page).getByText("Standard").locator("visible=true").click();
+    // the picker builds a menu of its own from the options
+    const entries = picker.locator(":scope > menu-view > button");
+    await expect(entries).toHaveCount(5);
+    await expect(picker.locator(":scope > menu-view")).toHaveAttribute(
+      "open",
+      "",
+    );
 
-    await expect(picker).toHaveAttribute("aria-current", "20");
+    await entries.nth(3).click();
+    await expect(picker).toHaveAttribute("aria-current", "Generous");
   });
 });

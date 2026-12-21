@@ -99,5 +99,22 @@
         // }
       }
     }
+
+    // A menu opened from a sheet's toolbar is a modal dialog inside that sheet. Safari clips it with the sheet's
+    // `overflow: clip` (it animates in, then disappears and takes no taps), so lift the clip while one is open.
+    // Only while open: the clip also hides the pages nested inside the sheet.
+    @supports (hanging-punctuation: first) {
+      :where(&:has(> tool-bar menu-view[open])) {
+        overflow: visible;
+      }
+
+      // A sheet inside a sheet clips the menu too. On a phone every sheet is full screen and covers the one below, so lift the
+      // clip on all of them; where sheets are cards the one below would show around the top one, so only the top one is lifted.
+      @media (pointer: coarse) and (orientation: portrait) {
+        :where(&:has(tool-bar menu-view[open])) {
+          overflow: visible;
+        }
+      }
+    }
   }
 }

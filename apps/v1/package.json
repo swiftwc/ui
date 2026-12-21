@@ -4,8 +4,6 @@
   "type": "module",
   "scripts": {
     "start": "vite",
-    "build:scss": "sass dev.scss:dev.css",
-    "start:scss": "sass dev.scss:dev.css --watch",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "lint:test": "npx eslint --debug index.html"

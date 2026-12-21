@@ -128,7 +128,7 @@ The public example apps, **one folder per app**, plus **one shared script, `apps
 ## Running and building
 
 - **Run v1** with the `v1` entry in the repo-root `.claude/launch.json` (`npm run start --prefix ui/apps/v1`, port 5173, falls back to 5174 if taken). `apps/v1/vite.config.js` aliases `@swiftwc/ui/client` and `@swiftwc/ui/css` to the library source (same as `apps/examples`), so JS and SCSS edits are live. Pages import the library by those package names. No `.env` files.
-- **CSS for v1 is compiled by Vite** from `packages/ui/scss/index.scss` (the `swiftwc-css-link` plugin). Only `dev.css` (from `dev.scss`) is a separate build: `npm run build:scss` / `start:scss` in `apps/v1`.
+- **CSS for v1 is compiled by Vite** from `packages/ui/scss/index.scss` (the `swiftwc-css-link` plugin). No separate CSS build.
 - **Library build** (`packages/ui`): `npm run build` = `tsc` + `sass` + CSS types; `npm run verify` = codegen + lint + test + build. Tests: `npm run test` (Vitest browser mode with Playwright, SCSS compiled on the fly).
 - Page-load debugging: `js/internal/dev-flags.ts` has `DEBUG`; the build flips it to `false`.
 

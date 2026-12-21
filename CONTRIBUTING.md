@@ -99,7 +99,7 @@ npm install -w @swiftwc/ui
 npm run start -w v1
 ```
 
-The library JS and SCSS load from source, so edits show up live. (`npm run start:scss -w v1` only rebuilds `dev.css`.)
+The library JS and SCSS load from source, so edits show up live.
 
 To test on a phone, tunnel the dev server (run `ngrok config add-authtoken <token>` once):
 

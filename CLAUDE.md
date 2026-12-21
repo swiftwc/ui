@@ -82,7 +82,7 @@ How to apply that when working here:
 - `apps/docs/scripts/make-llms.mts` — generates `llms.txt` (index of every page with a one-line summary) and `llms-full.txt` (all pages in one Markdown file) at the end of every docs build (`buildEnd` in `.vitepress/config.ts`), into the build output: https://swiftwc.dev/llms.txt and https://swiftwc.dev/llms-full.txt. For the Showcase page only, the full file also appends the source of every example app (`apps/examples/main.mts` and each `<app>/index.html`, read from `apps/examples`, `exampleSources` in the script), so a model can copy a whole app. It also strips the Vue parts of a page (`<script setup>`, `<style>`, `<VPTeamPage>`: `stripVue`). Nothing generated is committed. The full file drops frontmatter, comments, demo embeds and the "Try It" sections, resolves `<!--@include-->` and `<<<` code imports, and keeps only the part of each twoslash block after `// ---cut---`. The 203-value `FrameInlineLength` enum (and `ReadableLength`, the same without `infinity`) is collapsed to three lines (`infinity`, `'0'`..`'100'` rem, `'0cqi'`..`'100cqi'`) in the full file only. Summaries come from each page's `######` line; pages without one (e.g. `color-scheme`) get no summary. After a docs rebuild, restart `vitepress preview` (it indexes files at start, so new files 404 until then). Guide order is the `GUIDES` list in the script; a new guide page must be added there.
 - `skills/swiftwc/` — the Claude Code skill for people who build apps with the lib (see the TODO).
 - `.github/` — CI (`ci.yml`: lint, build, unit tests, a generated-files drift check and a small e2e run on pull requests), the canary and stable release workflows, the docs deploy, issue and PR templates. `RELEASING.md` explains the two release channels. None of the new workflows has run on GitHub yet; their commands were run locally (the unit-test step needs a Playwright Chromium install, which was not available here).
-- `templates/` — `vite-app`, `angular-app`, `ember-app` starters; root script `npm run templates:rebuild` (`scripts/make-templates.mts`) appears to generate them (not checked).
+- `templates/` — `vite-app`, `angular-app`, `ember-app` starters; root script `npm run sync:templates` (`scripts/make-templates.mts`) appears to generate them (not checked).
 
 ## End-to-end tests (`apps/e2e`)
 
@@ -131,6 +131,16 @@ The public example apps, **one folder per app**, plus **one shared script, `apps
 - **CSS for v1 is compiled by Vite** from `packages/ui/scss/index.scss` (the `swiftwc-css-link` plugin). No separate CSS build.
 - **Library build** (`packages/ui`): `npm run build` = `tsc` + `sass` + CSS types; `npm run verify` at the repo root = lint + build + test + generated check. Tests: `npm run test` (Vitest browser mode with Playwright, SCSS compiled on the fly).
 - Page-load debugging: `js/internal/dev-flags.ts` has `DEBUG`; the build flips it to `false`.
+
+### Scripts: keep them simple (author's rules)
+
+The model is one line: the lint plugin builds, then `packages/ui` generates and builds, then `apps/docs` is fed that output and does the same. `apps/v1` and the other apps are internal and don't take part. Don't add interdependencies beyond that.
+
+- **Root scripts are the only entry points a contributor needs:** `codegen`, `build`, `lint`, `lint:fix`, `format`, `test`, `test:e2e`, `check:generated`, `verify` (and `sync:templates`, which is slow and stays out of the rest). Names follow shadcn and others: `<thing>:<verb>` for one-off tasks, `check:*` for read-only checks.
+- **Inside a package, collapse `:` families with `concurrently "npm:name:*(!fix)"`** (as `lint` and `codegen` in `packages/ui` do). A new check is a new `lint:something` script, with no edit to a chain of `&&`. Use `&&` only when the order really matters (docs `codegen`, `ui` `build`).
+- **At the root, run what each workspace defines with `npm run <name> -ws --if-present`.** A new package or app takes part by defining a script with that name; the root is not edited. `codegen` and `build` rely on `workspaces` listing `packages/*` before `apps/*` and on `precodegen` / `prelint` building the plugin first: don't reorder that list. A workspace that must not join a root run names its script differently (`example-change-config` uses `build:css`).
+- **Generated files** are marked in `.gitattributes` (`linguist-generated`) and have a "Generated … Do not edit by hand" header where the format allows. `npm run check:generated` (run by `verify` and CI) fails when they are out of date.
+- **Don't pile on more glue.** If the ordering or caching needs outgrow this (more chains, steps that depend on each other across packages, slow reruns), don't add more `&&` chains, `pre*` scripts or workspace-order tricks. Adopt a task-runner library instead: Wireit (declares per-script dependencies, runs steps in parallel and skips unchanged ones; Lit and Material Web use it), or Turborepo / Nx for a bigger monorepo. Say so to the author first.
 
 ## Working here
 

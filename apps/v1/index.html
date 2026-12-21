@@ -2,30 +2,93 @@
 <html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
-    <link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web/src/regular/style.css" />
-    <link rel="stylesheet" href="@swiftwc/ui/css" />
-    <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <title>living-standard</title>
-    <script type="module">
-      document.querySelector('nav[popover]').showPopover()
-    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SwiftWC v1 playground</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      body {
+        max-inline-size: 40rem;
+        margin: 2rem auto;
+        padding-inline: 1rem;
+      }
+      h2 {
+        margin-block: 2rem 0.5rem;
+        font-size: 1.1rem;
+      }
+      li {
+        margin-block: 0.25rem;
+      }
+      small {
+        opacity: 0.7;
+      }
+    </style>
   </head>
   <body>
-    <nav popover>
-      <a href="hello.html">Hello</a>
-      <a href="vkeyboard.html">Keyboard</a>
-      <a href="/tab-view/">TabView</a>
-      <a href="/sink.html">Sink</a>
-      <a href="/button.html">Buttons</a>
-      <a href="/books.html">Books</a>
-      <a href="/navigation-split-view/">NSp</a>
-      <a href="/navigation-split-view/sidebar/">Sidebar</a>
-      <a href="/navigation-split-view/sidebar/preferred-compact-column.html">SidebarCp</a>
-      <a href="/games.html">Games</a>
-    </nav>
+    <h1>SwiftWC v1 playground</h1>
+    <p>
+      One small page per container or component, used to develop the library and as the pages the end-to-end tests drive. Open a page, then view its source:
+      each is plain HTML that you can copy. For finished example apps see <code>apps/examples</code>.
+    </p>
+
+    <h2>Start here</h2>
+    <ul>
+      <li><a href="hello.html">Hello world</a> <small>the smallest page: a navigation stack with one button</small></li>
+      <li><a href="vkeyboard.html">Navigation stack</a> <small>push and back, deep jumps and sheets</small></li>
+      <li><a href="books.html">Books</a> <small>tab view with a More tab</small></li>
+      <li><a href="mail.html">Mail</a> <small>split view with a sidebar, content and detail</small></li>
+    </ul>
+
+    <h2>Components</h2>
+    <ul>
+      <li><a href="button.html">Buttons</a></li>
+      <li><a href="input.html">Inputs</a> <small>text fields, pickers, date pickers</small></li>
+      <li><a href="list.html">Lists</a></li>
+      <li><a href="stacks.html">Stacks</a></li>
+      <li><a href="picker/">Picker</a></li>
+      <li><a href="navigation-title/">Navigation title</a> <small>large title, attribute and slot variants</small></li>
+      <li><a href="sink.html">Kitchen sink</a> <small>many components on one page</small></li>
+    </ul>
+
+    <h2>Containers</h2>
+    <ul>
+      <li>
+        Tab view
+        <ul>
+          <li><a href="tab-view/">Tab view</a></li>
+          <li><a href="tab-view/tab-bar-only.html">Tab bar only</a></li>
+          <li><a href="tab-view/sidebar-nav.html">Sidebar</a>, <a href="tab-view/sidebar-nav-title.html">with a navigation title</a></li>
+          <li><a href="tab-view/disclosure-group/">Disclosure group</a></li>
+          <li><a href="tab-view/navigation-split-view/">Split view in a tab</a></li>
+          <li><a href="tab-view/navigation-split-view/sidebar/">Split view with a sidebar in a tab</a></li>
+        </ul>
+      </li>
+      <li>
+        Navigation split view
+        <ul>
+          <li><a href="navigation-split-view/">Split view</a></li>
+          <li><a href="navigation-split-view/sidebar/">With a sidebar</a></li>
+          <li><a href="navigation-split-view/sidebar/double-column.html">Double column</a></li>
+          <li><a href="navigation-split-view/sidebar/preferred-compact-column.html">Preferred compact column</a></li>
+        </ul>
+      </li>
+    </ul>
+
+    <h2>Whole apps</h2>
+    <ul>
+      <li><a href="files.html">Files</a></li>
+      <li><a href="games.html">Games</a></li>
+      <li><a href="welcome/">Welcome flow</a></li>
+    </ul>
+
+    <h2>Loading the library without this setup</h2>
+    <ul>
+      <li><a href="cdn/unpkg.html">From unpkg</a></li>
+      <li><a href="cdn/vite.html">With Vite</a></li>
+    </ul>
   </body>
 </html>

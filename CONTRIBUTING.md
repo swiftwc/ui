@@ -48,7 +48,7 @@ templates
 | Path                        | Description                                                                                                         |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | `apps/docs`                 | The documentation website.                                                                                          |
-| `apps/v1`                   | The living standard app for development.                                                                            |
+| `apps/v1`                   | The playground: one small page per container or component, driven by the e2e tests.                                 |
 | `apps/examples`             | The public example apps (`hello-world`, `weather`), one folder each, with one shared script.                        |
 | `apps/e2e`                  | End-to-end tests (Playwright, Chrome and WebKit) that drive `apps/v1` and `apps/examples`.                          |
 | `templates`                 | Starter apps for Vite, Angular and Ember.                                                                           |

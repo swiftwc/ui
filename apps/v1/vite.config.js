@@ -1,37 +1,31 @@
 import babel from '@rolldown/plugin-babel'
 import { fileURLToPath } from 'node:url'
-import { defineConfig, loadEnv } from 'vite'
+import { defineConfig } from 'vite'
 
-export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), '')
-  return {
-    plugins: [
-      babel({
-        presets: [
-          {
-            preset: () => ({
-              plugins: [['@babel/plugin-proposal-decorators', { version: '2023-11' }]],
-            }),
-            rolldown: {
-              filter: { code: /^\s*@[A-Za-z_$]/m }, // Only run this transform if the file contains a decorator.
-            },
-          },
-        ],
-      }),
-    ],
-    // resolve: {
-    //   alias: {
-    //     'virtual:app-script': resolve(import.meta.dirname, env.VITE_SCRIPT_URL),
-    //   },
-    // },
-    resolve: {
-      alias: {
-        'virtual:app-script': fileURLToPath(new URL(env.VITE_SCRIPT_URL, import.meta.url)),
-        'virtual:@swiftwc/ui/client': fileURLToPath(new URL(env.VITE_CLIENT_URL, import.meta.url)),
-      },
+// Pages import the library by its package names. This config points those names at the library
+// source in this repo, so JS and SCSS edits show up live (no separate CSS build step).
+const ui = (path) => fileURLToPath(new URL(`../../packages/ui/${path}`, import.meta.url))
+
+export default defineConfig({
+  plugins: [
+    {
+      // Vite does not resolve package names in `<link href>`, so give the stylesheet link the same alias as the scripts.
+      name: 'swiftwc-css-link',
+      transformIndexHtml: (html) => html.replaceAll('href="@swiftwc/ui/css"', `href="/@fs${ui('scss/index.scss')}"`),
     },
-    server: {
-      allowedHosts: ['jumpier-emersyn-unrued.ngrok-free.dev'],
+    babel({
+      presets: [
+        {
+          preset: () => ({ plugins: [['@babel/plugin-proposal-decorators', { version: '2023-11' }]] }),
+          rolldown: { filter: { code: /^\s*@[A-Za-z_$]/m } }, // only files with a decorator
+        },
+      ],
+    }),
+  ],
+  resolve: {
+    alias: {
+      '@swiftwc/ui/client': ui('js/client/index.ts'),
+      '@swiftwc/ui/css': ui('scss/index.scss'),
     },
-  }
+  },
 })

@@ -3,7 +3,6 @@
   "name": "@swiftwc/e2e",
   "type": "module",
   "scripts": {
-    "pretest": "npm run build:scss --prefix ../v1",
     "test": "playwright test",
     "test:ui": "playwright test --ui"
   },

@@ -4,6 +4,6 @@
     "noEmit": true,
     "experimentalDecorators": false
   },
-  "include": ["**/*.ts", "**/*.mts", "vite-env.d.ts"],
+  "include": ["**/*.ts", "**/*.mts"],
   "exclude": ["node_modules", "cdn", "public"]
 }

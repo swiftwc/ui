@@ -12,10 +12,10 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <title>mail</title>
     <meta name="theme-color" content="black" />
-    <link rel="stylesheet" href="%VITE_STYLES_URL%" />
+    <link rel="stylesheet" href="@swiftwc/ui/css" />
     <script type="module">
-      import { modifyDOMforwards, modifyDOMbackwards } from '%VITE_SCRIPT_URL%'
-      import { startViewTransition, NavigationPath } from '%VITE_CLIENT_URL%'
+      import { modifyDOMforwards, modifyDOMbackwards } from '/main.mts'
+      import { startViewTransition, NavigationPath } from '@swiftwc/ui/client'
 
       // lifecycleObserver.addEventListener('pageshow', navHandler)
       // lifecycleObserver.addEventListener('pagehide', navHandler)

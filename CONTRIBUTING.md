@@ -97,7 +97,14 @@ npm install -w @swiftwc/ui
 
 ```bash
 npm run start -w v1
-npm run start:scss -w v1
+```
+
+The library JS and SCSS load from source, so edits show up live. (`npm run start:scss -w v1` only rebuilds `dev.css`.)
+
+To test on a phone, tunnel the dev server (run `ngrok config add-authtoken <token>` once):
+
+```bash
+ngrok http 5173 --host-header=rewrite
 ```
 
 2. To run the example apps (open `/weather/`):

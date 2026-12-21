@@ -1,5 +1,5 @@
 import { stress } from './stress.mts'
-import { alert, confirmationDialog, lifecycleObserver, NavigationPath, queryInsertPosition, startViewTransition } from 'virtual:@swiftwc/ui/client'
+import { alert, confirmationDialog, lifecycleObserver, NavigationPath, queryInsertPosition, startViewTransition } from '@swiftwc/ui/client'
 
 // import { alert, confirmationDialog, lifecycleObserver, NavigationPath, queryInsertPosition, startViewTransition } from '../../packages/ui/js/client'
 

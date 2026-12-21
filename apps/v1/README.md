@@ -39,8 +39,8 @@ To start your own app, copy `hello.html` (the smallest page) or an app in `apps/
 
 ```bash
 npm run lint -w v1                # structure lint for the HTML pages
-npx tsc -p apps/v1                # type-check main.mts
-npm test -w @swiftwc/e2e          # end-to-end tests, see apps/e2e/README.md
+npm run lint:types -w v1         # type-check main.mts
+npm run test:e2e -w @swiftwc/e2e          # end-to-end tests, see apps/e2e/README.md
 ```
 
 ## Folders

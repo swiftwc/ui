@@ -186,6 +186,18 @@ https://www.conventionalcommits.org/.
 
 If you have a request for a new component, please open a discussion on GitHub. We’ll be happy to help you out.
 
+## Before you open a pull request
+
+One command runs the same checks as CI, except the end-to-end tests:
+
+```bash
+npm run verify
+```
+
+It lints everything (library, lint plugin, example apps, `apps/v1` including its types), builds the library, runs the unit tests and checks that the generated files are up to date. Unit tests need Chromium once: `npx playwright install chromium`.
+
+Generated files (`custom-elements/`, `html-data/`, `css-data/`, `apps/docs/attributes.md`, `apps/docs/what-goes-where.md`, `apps/docs/web-components/`) are marked as generated on GitHub and must never be edited by hand. After changing a component, run `npm run codegen` and commit the result. For the end-to-end smoke run CI does, use `npm run test:e2e`.
+
 ## Testing
 
 Tests are written using [Vitest](https://vitest.dev). You can run all the tests from the root of the repository.
@@ -209,7 +221,7 @@ npm test -w @swiftwc/eslint-plugin
 ```bash
 npx playwright install webkit   # one time, for the WebKit projects
 
-npm test -w @swiftwc/e2e
+npm run test:e2e -w @swiftwc/e2e
 ```
 
 The whole suite takes a few minutes. While working, run only what your change touches, for example one spec in one browser:

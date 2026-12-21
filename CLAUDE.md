@@ -99,7 +99,7 @@ How to apply that when working here:
 **How it runs**
 
 - It starts `apps/v1` (port 5273) and `apps/examples` (port 5280) **in place** with their own Vite servers on their own ports, so a dev server you already run is never reused by mistake. Nothing is copied and tests never import app files. `/` is a 404 on both servers, so the readiness URLs are `/index.html` (v1) and `/hello-world/` (examples).
-- `npm test --workspace @swiftwc/e2e` starts v1 and the examples with their own dev servers; the library's JS and SCSS load from source, so no CSS build step is needed.
+- `npm run test:e2e --workspace @swiftwc/e2e` starts v1 and the examples with their own dev servers; the library's JS and SCSS load from source, so no CSS build step is needed.
 - Projects are generated per app x browser x width in `playwright.config.ts`: `v1-375` / `v1-800` / `v1-1100` and `examples-*` (Chrome: Pixel 7 emulation at 375, Desktop Chrome otherwise) and the same with a `-webkit` suffix (iPhone 13 / Desktop Safari). Run Chrome only with `--project='*-375' --project='*-800' --project='*-1100'`.
 - WebKit needs a one-time `npx playwright install webkit` (about 81 MiB, not part of `npm install`); until then the `-webkit` projects fail with a missing-executable error. WebKit's emulated iPhone reports `maxTouchPoints` 0 (Chrome's Pixel 7 reports 1), so don't assert on that.
 - Folders: `v1/` and `examples/` (stories as `*.spec.ts`), `smoke/` (every `.html` page of an app, found on disk, must load, render a root container and throw nothing; v1's `index.html` link menu and `picker/dict.html` at 17,000 lines are skipped on purpose), `helpers/` (a `test` that fails on page exceptions and `console.error`, the page finder, and one helper file per container).

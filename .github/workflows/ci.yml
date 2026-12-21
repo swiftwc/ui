@@ -50,6 +50,11 @@ jobs:
       - name: Example apps lint
         run: npm run lint -w @swiftwc/examples
 
+      - name: Playground lint and types (apps/v1)
+        run: |
+          npm run lint -w v1
+          npm run lint:types -w v1
+
   # Fails when the generated editor data and docs pages are out of date after a change to a component.
   # (The `barrelize` index files are left out: their file order differs between machines.)
   generated:
@@ -61,16 +66,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run build -w @swiftwc/eslint-plugin
-      - name: Regenerate
+      - name: Regenerate, then nothing may change
         run: |
-          npm run codegen:manifest -w @swiftwc/ui
-          npm run codegen:attributes -w @swiftwc/docs
-          npm run codegen:what-goes-where -w @swiftwc/docs
-      - name: Nothing may change
-        run: |
-          git diff --exit-code -- packages/ui/custom-elements packages/ui/html-data packages/ui/css-data apps/docs/attributes.md apps/docs/what-goes-where.md \
-            || { echo '::error::Generated files are out of date. Run `npm run codegen:manifest -w @swiftwc/ui`, then `npm run codegen:attributes` and `npm run codegen:what-goes-where` in apps/docs, and commit the result.'; exit 1; }
+          npm run check:generated \
+            || { echo '::error::Generated files are out of date. Run `npm run codegen`, then commit the result.'; exit 1; }
 
   # A small end-to-end run on every pull request: Chrome at phone width. The full matrix (both engines, three widths) is run by hand.
   e2e:
@@ -84,7 +83,7 @@ jobs:
       - run: npm ci
       - run: npm run build -w @swiftwc/eslint-plugin
       - name: Run Chrome at 375
-        run: npm test -w @swiftwc/e2e -- --project='v1-375' --project='examples-375'
+        run: npm run test:e2e -w @swiftwc/e2e -- --project='v1-375' --project='examples-375'
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

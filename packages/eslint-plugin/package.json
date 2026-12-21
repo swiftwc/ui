@@ -37,7 +37,7 @@
     "build:ts:watch": "tsc --watch",
     "prepublishOnly": "npm run build",
     "clean": "rm -rf generated",
-    "lint": "npm run lint:types && npm run lint:js && npm run lint:format",
+    "lint": "concurrently \"npm:lint:*(!fix)\" --kill-others-on-fail --prefix-colors auto",
     "lint:fix": "npm run lint:js:fix && npm run format",
     "lint:types": "tsc --noEmit",
     "lint:js": "eslint . --cache",
@@ -49,6 +49,7 @@
     "@html-eslint/eslint-plugin": "^0.60.0",
     "@html-eslint/parser": "^0.60.0",
     "@typescript-eslint/utils": "^8.59.2",
+    "concurrently": "^10.1.0",
     "vitest": "^4.1.12"
   }
 }

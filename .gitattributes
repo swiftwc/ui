@@ -1,2 +1,18 @@
 package.json merge=keepVersion
 package-lock.json merge=keepVersion
+
+# Generated files: GitHub collapses them in pull request diffs. Regenerate, never edit by hand.
+packages/ui/custom-elements/*.json linguist-generated
+packages/ui/html-data/*.json linguist-generated
+packages/ui/css-data/*.json linguist-generated
+apps/docs/attributes.md linguist-generated
+apps/docs/what-goes-where.md linguist-generated
+apps/docs/web-components/*.md linguist-generated
+apps/docs/generated/** linguist-generated
+packages/ui/js/components/index.ts linguist-generated
+packages/ui/js/events/index.ts linguist-generated
+packages/ui/js/buses/index.ts linguist-generated
+packages/ui/js/i18n/locales/index.ts linguist-generated
+packages/ui/js/internal/template/index.ts linguist-generated
+packages/ui/js/internal/decorators/index.ts linguist-generated
+packages/ui/js/internal/utils/index.ts linguist-generated

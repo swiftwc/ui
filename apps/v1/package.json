@@ -6,7 +6,8 @@
     "start": "vite",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "lint:test": "npx eslint --debug index.html"
+    "lint:test": "npx eslint --debug index.html",
+    "lint:types": "tsc --noEmit"
   },
   "devDependencies": {
     "@babel/core": "^8.0.9",

@@ -6,7 +6,13 @@
   ],
   "scripts": {
     "release": "changeset version",
-    "codegen:templates": "node scripts/make-templates.mts"
+    "codegen:templates": "node scripts/make-templates.mts",
+    "codegen": "npm run codegen:manifest -w @swiftwc/ui && npm run codegen:attributes -w @swiftwc/docs && npm run codegen:what-goes-where -w @swiftwc/docs",
+    "check:generated": "npm run build -w @swiftwc/eslint-plugin && npm run codegen && git diff --exit-code -- packages/ui/custom-elements packages/ui/html-data packages/ui/css-data apps/docs/attributes.md apps/docs/what-goes-where.md",
+    "lint": "npm run build -w @swiftwc/eslint-plugin && npm run lint -w @swiftwc/ui && npm run lint:types -w @swiftwc/eslint-plugin && npm run lint:format -w @swiftwc/eslint-plugin && npm run lint -w @swiftwc/examples && npm run lint -w v1 && npm run lint:types -w v1 && npm run check:examples -w @swiftwc/ui",
+    "test": "npm test -ws --if-present",
+    "test:e2e": "npm run test:e2e -w @swiftwc/e2e -- --project='v1-375' --project='examples-375'",
+    "verify": "npm run lint && npm run build -w @swiftwc/ui && npm run test && npm run check:generated"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",

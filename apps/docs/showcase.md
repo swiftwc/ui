@@ -23,3 +23,11 @@ A settings app in the style of System Settings: a searchable list of sections on
 {% showcase settings h-150 %}
 
 <a href="/showcase/settings/" target="_blank" rel="noopener">Open it full screen</a>
+
+## Onboarding
+
+A first-run flow like the one a new device shows: language, region, appearance, data and privacy, age range, terms in a sheet, location, analytics and a welcome page. It is a plain `navigation-stack` where each "Continue" or row opens the next page, with one `<template>` per page. The folder is called `welcome`, so its address is `/showcase/welcome/`.
+
+{% showcase welcome h-150 %}
+
+<a href="/showcase/welcome/" target="_blank" rel="noopener">Open it full screen</a>

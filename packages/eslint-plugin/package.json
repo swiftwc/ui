@@ -57,15 +57,7 @@
   },
   "wireit": {
     "build": {
-      "command": "npm run clean && npm run build:ts",
-      "files": [
-        "src/**",
-        "tsconfig.json",
-        "../../.config/tsconfig*.json"
-      ],
-      "output": [
-        "generated/**"
-      ]
+      "command": "npm run clean && npm run build:ts"
     }
   }
 }

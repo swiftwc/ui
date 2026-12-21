@@ -115,16 +115,6 @@
       "command": "npm run clean && npm run build:ts && npm run build:scss && npm run build:css-types",
       "dependencies": [
         "codegen"
-      ],
-      "files": [
-        "js/**",
-        "scss/**",
-        "scripts/make-css-types.mts",
-        "tsconfig.json",
-        "../../.config/tsconfig*.json"
-      ],
-      "output": [
-        "generated/**"
       ]
     },
     "lint": {

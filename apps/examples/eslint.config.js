@@ -4,7 +4,7 @@ import swiftwc from '@swiftwc/eslint-plugin/html/en'
 import tseslint from 'typescript-eslint'
 
 export default [
-  { ignores: ['node_modules/**', '.wireit/**'] },
+  { ignores: ['node_modules/**'] },
   {
     // Structure and attribute values of the example pages
     files: ['**/*.html'],

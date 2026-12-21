@@ -28,7 +28,8 @@
     "lint": {
       "command": "concurrently \"npm:lint:*(!fix)\" --kill-others-on-fail --prefix-colors auto",
       "dependencies": [
-        "../../packages/eslint-plugin:build"
+        "../../packages/eslint-plugin:build",
+        "../../packages/ui:build"
       ]
     }
   }

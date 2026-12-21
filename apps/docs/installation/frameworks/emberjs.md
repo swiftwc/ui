@@ -73,10 +73,20 @@ bun add --exact @swiftwc/ui@canary @phosphor-icons/web @fontsource-variable/inte
 
 :::
 
-::: warning Link `app/styles/app.css` from `index.html`
-Keep all your CSS in `app/styles/app.css`, with the `@layer` line first (see below), and link that file directly from `index.html`: `<link rel="stylesheet" href="/app/styles/app.css">`, as our starter does. Vite then resolves the `@import` lines (no Tailwind needed). The current Ember scaffold links `/@embroider/virtual/app.css` instead; that file is not run through Vite's CSS pipeline, so the `@import` stays unresolved in the build and the app ships unstyled, with no build error. Checked on a fresh scaffold.
+**Link your file from `index.html` instead of the scaffold's:**
 
-You can also import `@swiftwc/ui/css` from `app/app.ts` (the layers came out in the right order with Tailwind, in both `vite` and `vite build`, on a fresh scaffold). Prefer the single CSS file anyway: the layer order is set by the first `@layer` statement the browser sees, and with stylesheets imported from JavaScript that depends on how the bundler orders them.
+::: code-group
+
+```html [index.html]
+<head>
+  <link integrity="" rel="stylesheet" href="/@embroider/virtual/vendor.css" />
+  <!-- [!code --] -->
+  <link integrity="" rel="stylesheet" href="/@embroider/virtual/app.css" />
+  <!-- [!code ++] -->
+  <link integrity="" rel="stylesheet" href="/app/styles/app.css" />
+</head>
+```
+
 :::
 
 == If you are using SCSS
@@ -88,6 +98,22 @@ You can also import `@swiftwc/ui/css` from `app/app.ts` (the layers came out in 
 ```scss [styles/app.scss]
 // [!code ++]
 @forward '@swiftwc/ui/scss';
+```
+
+:::
+
+**Link your file from `index.html` instead of the scaffold's:**
+
+::: code-group
+
+```html [index.html]
+<head>
+  <link integrity="" rel="stylesheet" href="/@embroider/virtual/vendor.css" />
+  <!-- [!code --] -->
+  <link integrity="" rel="stylesheet" href="/@embroider/virtual/app.css" />
+  <!-- [!code ++] -->
+  <link integrity="" rel="stylesheet" href="/app/styles/app.scss" />
+</head>
 ```
 
 :::

@@ -27,19 +27,46 @@ function popPage(path) {
   path.component?.remove()
 }
 
+// Taps that are still waiting for their page swap to settle.
+let tapsInFlight = 0
+
 // Marks the row of the open page (`aria-selected`) so the list highlights it.
 const markSelectedRows = () => {
+  // A tap has already decided the selection, and these events arrive a frame after the page changes. During quick taps they
+  // would show the previous page's row again for a moment, so wait: this runs once more when the last tap has settled.
+  if (tapsInFlight) return
+
   for (const el of document.querySelectorAll('[data-nav-destination]'))
     el.ariaSelected = `${Boolean(document.querySelector(`[data-nav-path="${CSS.escape(el.dataset.navDestination ?? '')}"]`))}`
 }
 
 for (const type of ['pageshow', 'pagehide']) lifecycleObserver.addEventListener(type, markSelectedRows)
 
-// Those events arrive a frame after the page changes, so on a tap the list would still show the old row for a moment.
-// Highlight the tapped row right away; the events above keep it right for everything else (back, the initial page).
+// A tap changes the selection at once: the tapped row turns blue and the others turn back, with no fade on any of them
+// (the lib's 300ms fade stays for everything else, such as going back).
+const rowsWithoutFade = new Set()
+
 const selectRow = (row) => {
-  for (const el of row.closest('list-view, [is=form-view]')?.querySelectorAll('[data-nav-destination]') ?? []) el.ariaSelected = `${el === row}`
+  for (const el of row.closest('list-view, [is=form-view]')?.querySelectorAll('[data-nav-destination]') ?? []) {
+    el.style.transitionDuration = '0ms'
+    rowsWithoutFade.add(el)
+    el.ariaSelected = `${el === row}`
+  }
 }
+
+// Once the last tap has settled, derive the selection from the open pages again, then bring the fade back a frame later.
+const settleTap = () =>
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      if (--tapsInFlight) return
+
+      markSelectedRows()
+      requestAnimationFrame(() => {
+        for (const el of rowsWithoutFade) el.style.removeProperty('transition-duration')
+        rowsWithoutFade.clear()
+      })
+    })
+  )
 
 document.body.addEventListener('click', async (evt) => {
   if (!(evt.target instanceof HTMLElement)) return
@@ -55,10 +82,15 @@ document.body.addEventListener('click', async (evt) => {
   const tpl = queryTemplate(row?.dataset.navDestination)
   if (!row || !tpl) return
 
+  tapsInFlight++
   selectRow(row)
 
   const path = new NavigationPath(evt.target).hydrate()
-  await startViewTransition(evt.target, 'forwards', async () => pushPage(path, tpl))
+  try {
+    await startViewTransition(evt.target, 'forwards', async () => pushPage(path, tpl))
+  } finally {
+    settleTap()
+  }
 })
 
 // `data-nav-initial="london"` on a navigation-split-view opens those pages once at load,

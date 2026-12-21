@@ -1,8 +1,8 @@
 ---
-title: For AI tools
+title: AI Assistants
 ---
 
-# For AI tools
+# AI Assistants
 
 ###### Everything an AI coding assistant needs to build an app with SwiftWC, in one place.
 

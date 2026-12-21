@@ -312,12 +312,11 @@ These work on any element.
 
 ### [v-stack](/web-components/v-stack)
 
-| Attribute      | Values                                                                   | Description                                                                                                        |
-| -------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| `readable`     | [`ReadableLength`](/installation/html-data.json) (202 values)            | Shortcut for `placement="leading fill" frame:alignment="center" frame:width="infinity" frame:max-width="{length}"` |
-| `distribution` | `leading`, `leading fill`, `center`, `trailing`, `fill`, `space-between` | The distribution of cols                                                                                           |
-| `template`     | [`Template`](/installation/html-data.json) (48 values)                   | The main-axis grid template                                                                                        |
-| `spacing`      | [`Spacing`](/installation/html-data.json) (51 values)                    | The gap between the primary axis                                                                                   |
-| `alignment`    | [`InlineAlignment`](/installation/html-data.json) (6 values)             | The cross-axis alignment                                                                                           |
-| `distribution` | [`BlockAlignment`](/installation/html-data.json) (6 values)              | The main-axis alignment                                                                                            |
-| `placement`    | [`BlockPlacement`](/installation/html-data.json) (4 values)              | The main-axis alignment                                                                                            |
+| Attribute      | Values                                                        | Description                                                                                                        |
+| -------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `readable`     | [`ReadableLength`](/installation/html-data.json) (202 values) | Shortcut for `placement="leading fill" frame:alignment="center" frame:width="infinity" frame:max-width="{length}"` |
+| `template`     | [`Template`](/installation/html-data.json) (48 values)        | The main-axis grid template                                                                                        |
+| `spacing`      | [`Spacing`](/installation/html-data.json) (51 values)         | The gap between the primary axis                                                                                   |
+| `alignment`    | [`InlineAlignment`](/installation/html-data.json) (6 values)  | The cross-axis alignment                                                                                           |
+| `distribution` | [`BlockAlignment`](/installation/html-data.json) (6 values)   | The main-axis alignment                                                                                            |
+| `placement`    | [`BlockPlacement`](/installation/html-data.json) (4 values)   | The main-axis alignment                                                                                            |

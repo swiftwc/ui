@@ -109,7 +109,7 @@
       }
     }
 
-    // FIXME: Add live tooltip
+    // No live tooltip yet
     // NOTE: By default top bar items with icons, prefer only icon to be shown, (except if they define/force w/ labelStyle)
     > [slot^='top-bar-'],
     > [slot='cancellation-action'],

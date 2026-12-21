@@ -65,7 +65,7 @@
         @include mixins.make-scrollable;
 
         &::before {
-          block-size: calc(100% + var(--safe-area-inset-bottom) + 1px); //????? FIXME:
+          block-size: calc(100% + var(--safe-area-inset-bottom) + 1px);
 
           // outline: #c4e412 solid 10px;
           // box-shadow: inset 0 0 0 6px #c4e412;

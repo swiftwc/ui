@@ -5,7 +5,7 @@
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <!-- <link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web/src/regular/style.css" /> -->
     <link rel="stylesheet" href="@swiftwc/ui/css" />
-    <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -20,7 +20,7 @@
     <v-keyboard></v-keyboard>
 
     <tab-view>
-      <navigation-split-view column-visibility="double-column" id="ns1">
+      <navigation-split-view id="ns1" column-visibility="double-column">
         <detail-placeholder>
           <scroll-view>
             <v-stack>
@@ -32,7 +32,7 @@
           <scroll-view navigation-inline-title="ghjf0">
             <v-stack>
               <p>...</p>
-              ns1section0<button type="button" class="fw">→</button>
+              ns1section0<button class="fw" type="button">→</button>
               <p>...</p>
               <p>...</p>
               <p>...</p>
@@ -97,7 +97,7 @@
       <navigation-stack id="ns2" hidden>
         <scroll-view>
           <v-stack>
-            ns2section0<button type="button" class="fw">→</button>
+            ns2section0<button class="fw" type="button">→</button>
             <p>...</p>
             <p>...</p>
             <p>...</p>
@@ -155,7 +155,7 @@
       <navigation-stack id="more" hidden>
         <scroll-view>
           <v-stack>
-            MOREsection0<button type="button" class="fw" data-tag="ns3">→</button>
+            MOREsection0<button class="fw" type="button" data-tag="ns3">→</button>
             <p>...</p>
             <p>...</p>
             <p>...</p>
@@ -204,7 +204,7 @@
           <scroll-view>
             <v-stack>
               <p>...</p>
-              ns3section0<button type="button" class="bw">🔙</button><button type="button" class="fw">→</button>
+              ns3section0<button class="bw" type="button">🔙</button><button class="fw" type="button">→</button>
               <p>...</p>
               <p>...</p>
               <p>...</p>
@@ -448,7 +448,6 @@
         </form>
       </dialog>
     </tab-view>
-
 
     <nav popover>
       <a href="/index.html">Back</a>

@@ -43,7 +43,7 @@
         @include mixins.create-v-scroll-view;
 
         &::before {
-          block-size: calc(100% + var(--safe-area-inset-bottom) + 1px); //????? FIXME:
+          block-size: calc(100% + var(--safe-area-inset-bottom) + 1px);
         }
 
         --face: transparent;

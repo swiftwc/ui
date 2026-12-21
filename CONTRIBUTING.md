@@ -101,11 +101,7 @@ npm run start -w v1
 
 The library JS and SCSS load from source, so edits show up live.
 
-To test on a phone, tunnel the dev server (run `ngrok config add-authtoken <token>` once):
-
-```bash
-ngrok http 5173 --host-header=rewrite
-```
+To test on a phone, open the dev server from the phone (same Wi-Fi), or tunnel port 5173 with any tunnelling tool.
 
 2. To run the example apps (open `/weather/`):
 

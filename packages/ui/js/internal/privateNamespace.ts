@@ -150,7 +150,7 @@ export const startViewTransition = async (target: HTMLElement, type: TransitionT
     to.body?.dispatchEvent(new CustomEvent<PageRevealSwapDetail>('pagereveal', { detail: { page: to.body }, bubbles: true, composed: true }))
 
     // prepare old
-    const inbetweenModals = froms.map((item) => item.component).filter((item): item is NavigationHost => !!item && item.matches('dialog[open]')), // FIXME: TEst this, added oldHost too
+    const inbetweenModals = froms.map((item) => item.component).filter((item): item is NavigationHost => !!item && item.matches('dialog[open]')),
       toolbarExclusion =
         0 < inbetweenModals.length
           ? (value: Element, index: number, array: Element[]) => value.parentElement?.matches('tool-bar:not(dialog tool-bar)')

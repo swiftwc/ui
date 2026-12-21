@@ -198,7 +198,7 @@ $form-elses: (
       }
 
       // FINALLY AFTER ALL IFS
-      // TODO: Also apply this on state of sidebar w/ full-screen detail 2/2
+      // Not applied yet when the sidebar sits beside a full-screen detail (2/2)
       @include mixins.if-content-view-list {
         :where(&) {
           --list--accessories-size: 0rem;

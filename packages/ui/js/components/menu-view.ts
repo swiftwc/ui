@@ -153,7 +153,6 @@ export class MenuView extends HTMLElement {
     })
 
     if (!target.closest('button')) return
-    // TODO: Handle btns this.toggleAttribute('open', false)
 
     this.toggleAttribute('open', false)
 

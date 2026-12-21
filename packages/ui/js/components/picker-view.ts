@@ -223,7 +223,7 @@ export class PickerView extends FormAssociatedBase {
               </sticky-container>`
       )
 
-      const searchInput = sv?.querySelector('input') // FIXME: compoennt is=search-view??
+      const searchInput = sv?.querySelector('input')
 
       searchInput?.addEventListener('focus', ({ target }: Event) => {
         if (this.#spawn)
@@ -356,7 +356,6 @@ export class PickerView extends FormAssociatedBase {
         )
 
         this.#resyncSpawnedPages(source)
-        // // FIXME:
         // for (const el of this.#spawn.querySelectorAll<HTMLElement>('content-view')) {
         //   const depth = $.ancestors('content-view,[is=sheet-view]', el).indexOf(this.#spawn)
         //   if (0 >= depth) continue
@@ -618,8 +617,6 @@ export class PickerView extends FormAssociatedBase {
         if (oldValue === newValue) break
 
         this.#selection = newValue ?? ''
-
-        // FIXME: What about other callbacks from this.#selection=???? Somehow they run correctly
 
         this.#sendValueToForm(false)
 

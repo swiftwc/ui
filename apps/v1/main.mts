@@ -4,14 +4,15 @@ import { alert, confirmationDialog, lifecycleObserver, NavigationPath, queryInse
 // import { alert, confirmationDialog, lifecycleObserver, NavigationPath, queryInsertPosition, startViewTransition } from '../../packages/ui/js/client'
 
 document.addEventListener('commit', async (evt) => {
-  console.log('commit!!!', evt.detail, evt.target)
+  console.log('commit!!!', (evt as CustomEvent).detail, evt.target)
 
   // alert(event.detail)
 })
 document.addEventListener('selection', async (evt) => {
-  console.log('selection!!!', evt.detail, evt.target)
+  const { detail } = evt as CustomEvent
+  console.log('selection!!!', detail, evt.target)
 
-  if (evt.detail.selection) console.log(evt.detail.selection)
+  if (detail.selection) console.log(detail.selection)
 })
 
 const toggleHandler = async (evt: ToggleEvent) => {
@@ -138,7 +139,7 @@ document.body.addEventListener('click', async (evt) => {
 
     const parent = [...path.parents()].at(0)?.hydrate()
 
-    if (navDest && parent?.body) parent.component.inert = true
+    if (navDest && parent?.body && parent.component) parent.component.inert = true
 
     await startViewTransition(evt.target, 'backwards', async () => {
       modifyDOMbackwards(path)
@@ -278,12 +279,14 @@ document.body.addEventListener('click', async (evt) => {
       // { page, host } = getComputedView(sv) //{ scene, frame } = queryFrameToolbars(sv),
       // position = queryInsertPosition(host)
 
+      const target = evt.target // keep the narrowed type inside the callback
+
       if (path.body)
         await startViewTransition(path.body, 'forwards', async () => {
           modifyDOMforwards(
-            evt.target?.closest('button'),
+            target.closest('button') ?? undefined,
             path,
-            stress({ label: root?.querySelectorAll('scroll-view').length }, { sheets: !!evt.target.closest('.dlg') })
+            stress({ label: root?.querySelectorAll('scroll-view').length }, { sheets: !!target.closest('.dlg') })
           )
         })
     }
@@ -309,6 +312,8 @@ document.body.addEventListener('click', async (evt) => {
         .map((item) => item.component)
         .filter((item) => item?.matches('navigation-stack,navigation-split-view'))
         .at(0)
+      const controllerId = controller?.id
+      const sceneCount = controller?.querySelectorAll('scroll-view').length ?? 0
 
       // const sv = closestBody(event.target), //event.target.closest('scroll-view') ?? event.target.closest('tool-bar')?.previousElementSibling,
       //   root = getRootViewController(sv), //sv.closest('navigation-stack,navigation-split-view'),
@@ -320,9 +325,9 @@ document.body.addEventListener('click', async (evt) => {
       // console.log(99, lm, frame, queryFrameToolbars(sv).scene)
       await startViewTransition(evt.target, 'forwards', async () => {
         const tag =
-          6 === controller?.querySelectorAll('scroll-view').length
+          6 === sceneCount
             ? 'dialog'
-            : 10 <= (controller?.querySelectorAll('scroll-view').length ?? 0)
+            : 10 <= sceneCount
               ? 'dialog'
               : 'content-view'
 
@@ -334,9 +339,7 @@ document.body.addEventListener('click', async (evt) => {
                     <scroll-view>
                       <v-stack padding placement="leading fill">
                         <navigation-title value="dds"></navigation-title>
-                        ${controller.id}section${
-                          controller.querySelectorAll('scroll-view').length
-                        }<button type="button" class="bw">🔙</button><button type="button" class="fw">→</button><p>...</p><p>...</p><button type="button" class="bww">🔚</button><form method="dialog"><button>close</button></form><p>...</p><input type="text" /><p>...</p>
+                        ${controllerId}section${sceneCount}<button type="button" class="bw">🔙</button><button type="button" class="fw">→</button><p>...</p><p>...</p><button type="button" class="bww">🔚</button><form method="dialog"><button>close</button></form><p>...</p><input type="text" /><p>...</p>
                         
                         <menu-view tabindex="0"><label-view slot="label"><i slot="icon" class="ph ph-smiley"></i></label-view><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button></menu-view>
                         
@@ -356,8 +359,8 @@ document.body.addEventListener('click', async (evt) => {
                         
                         <p>...</p><p>...</p><p>...</p><p>...</p><p>...</p><p>...</p><p>...</p><p>...</p><p>...</p><p>...</p><p>...</p><p>...</p><p>...</p><p>...</p><p>...</p><p>...</p><p>...</p><p>...</p><p>...</p><p>...</p><p>...</p><p>...</p><p>...</p><p>...</p><p>...</p><p>...</p><p>...</p><input type="text" /><p>...</p><p>...</p><p>...</p>
                       </v-stack>
-                      <label-view slot="top-bar-principal"><span>principal${controller.querySelectorAll('scroll-view').length}</span></label-view>
-                      <label-view slot="bottom-bar-principal"><span>principal${controller.querySelectorAll('scroll-view').length}</span></label-view>
+                      <label-view slot="top-bar-principal"><span>principal${sceneCount}</span></label-view>
+                      <label-view slot="bottom-bar-principal"><span>principal${sceneCount}</span></label-view>
                     </scroll-view>
                     <tool-bar>
                       <tool-bar-item tint="red" slot="top-bar-leading"><button type="button" tabindex="0"><label-view><image-view slot="icon" system-name="smiley"></image-view></label-view></button></tool-bar-item>
@@ -383,8 +386,8 @@ document.body.addEventListener('click', async (evt) => {
                       <tool-bar-item slot="top-bar-leading"><button type="button" tabindex="0" disabled><label-view><i slot="icon" class="ph ph-smiley"></i></label-view></button></tool-bar-item>
 
                       <tool-bar-item-group tint="red" slot="top-bar-leading"><tool-bar-item><menu-view tabindex="0"><label-view slot="label"><i slot="icon" class="ph ph-smiley"></i></label-view><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button></menu-view></tool-bar-item><tool-bar-item><button type="button" tabindex="0"><label-view><svg slot="icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216ZM80,108a12,12,0,1,1,12,12A12,12,0,0,1,80,108Zm96,0a12,12,0,1,1-12-12A12,12,0,0,1,176,108Zm-1.07,48c-10.29,17.79-27.4,28-46.93,28s-36.63-10.2-46.92-28a8,8,0,1,1,13.84-8c7.47,12.91,19.21,20,33.08,20s25.61-7.1,33.07-20a8,8,0,0,1,13.86,8Z"></path></svg></label-view></button></tool-bar-item><tool-bar-item><button type="button" tabindex="0"><label-view><i slot="icon" class="ph ph-smiley"></i></label-view></button></tool-bar-item></tool-bar-item-group>
-                      <tool-bar-item slot="top-bar-trailing"><input is="search-view" value="ssssss${controller.querySelectorAll('scroll-view').length}"></tool-bar-item>
-                      <tool-bar-item slot="bottom-bar-leading"><button type="button" tabindex="0"><label-view><span>a${controller.querySelectorAll('scroll-view').length}</span></label-view></button></tool-bar-item>
+                      <tool-bar-item slot="top-bar-trailing"><input is="search-view" value="ssssss${sceneCount}"></tool-bar-item>
+                      <tool-bar-item slot="bottom-bar-leading"><button type="button" tabindex="0"><label-view><span>a${sceneCount}</span></label-view></button></tool-bar-item>
                       <tool-bar-item slot="bottom-bar-leading">
                       <menu-view tabindex="0">
                       <label-view slot="label"><i slot="icon" class="ph ph-smiley"></i></label-view>
@@ -395,9 +398,9 @@ document.body.addEventListener('click', async (evt) => {
                       <button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button><button tabindex="0"><label-view><span>ddd</span></label-view></button>
                       </menu-view>
                       </tool-bar-item>
-                      <tool-bar-item slot="bottom-bar-leading"><button type="button" tabindex="0" disabled>d${controller.querySelectorAll('scroll-view').length}</button></tool-bar-item>
-                      <tool-bar-item-group slot="bottom-bar-leading"><tool-bar-item><button type="button" tabindex="0"><label-view><svg slot="icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216ZM80,108a12,12,0,1,1,12,12A12,12,0,0,1,80,108Zm96,0a12,12,0,1,1-12-12A12,12,0,0,1,176,108Zm-1.07,48c-10.29,17.79-27.4,28-46.93,28s-36.63-10.2-46.92-28a8,8,0,1,1,13.84-8c7.47,12.91,19.21,20,33.08,20s25.61-7.1,33.07-20a8,8,0,0,1,13.86,8Z"></path></svg></label-view></button></tool-bar-item><tool-bar-item><button type="button" tabindex="0">d${controller.querySelectorAll('scroll-view').length}</button></tool-bar-item></tool-bar-item-group>
-                      <tool-bar-item slot="bottom-bar-trailing"><input is="search-view" value="ssssss${controller.querySelectorAll('scroll-view').length}"></tool-bar-item>
+                      <tool-bar-item slot="bottom-bar-leading"><button type="button" tabindex="0" disabled>d${sceneCount}</button></tool-bar-item>
+                      <tool-bar-item-group slot="bottom-bar-leading"><tool-bar-item><button type="button" tabindex="0"><label-view><svg slot="icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216ZM80,108a12,12,0,1,1,12,12A12,12,0,0,1,80,108Zm96,0a12,12,0,1,1-12-12A12,12,0,0,1,176,108Zm-1.07,48c-10.29,17.79-27.4,28-46.93,28s-36.63-10.2-46.92-28a8,8,0,1,1,13.84-8c7.47,12.91,19.21,20,33.08,20s25.61-7.1,33.07-20a8,8,0,0,1,13.86,8Z"></path></svg></label-view></button></tool-bar-item><tool-bar-item><button type="button" tabindex="0">d${sceneCount}</button></tool-bar-item></tool-bar-item-group>
+                      <tool-bar-item slot="bottom-bar-trailing"><input is="search-view" value="ssssss${sceneCount}"></tool-bar-item>
                       <!---->
                     </tool-bar>
                   </${tag}>
@@ -497,10 +500,11 @@ function buildTemplateIndex() {
 
 buildTemplateIndex()
 
-export function queryTemplate(navPath?: string) {
-  if (!navPath) return document.getElementById('')
+export function queryTemplate(navPath?: string): HTMLTemplateElement {
+  const template = navPath ? (templateIndex.get(navPath) ?? document.getElementById(navPath)) : null
+  if (!(template instanceof HTMLTemplateElement)) throw new Error(`No <template> found for navigation destination "${navPath}"`)
 
-  return templateIndex.get(navPath) ?? document.getElementById(navPath)
+  return template
 
   // return (
   //   Array.from(document.querySelectorAll('template')).find((t) => t.innerHTML.includes(`data-nav-path="${navPath}"`)) ?? document.getElementById(navPath ?? '')
@@ -539,14 +543,14 @@ export function modifyDOMforwards(trigger: HTMLElement | undefined, path: Naviga
   let node
 
   if (htmlorTpl instanceof HTMLTemplateElement) {
-    node = htmlorTpl.content.cloneNode(true).firstElementChild
+    node = (htmlorTpl.content.cloneNode(true) as DocumentFragment).firstElementChild
   } else {
     scratchTpl.innerHTML = htmlorTpl // reused element, still parses the string once
     node = scratchTpl.content.firstElementChild
     scratchTpl.innerHTML = '' // release refs so cloned subtree isn't shared
   }
 
-  path.page?.insertAdjacentElement(position, node)
+  if (node) path.page?.insertAdjacentElement(position, node)
   // if ('DIALOG' === scene[lookFor]?.tagName) scene[lookFor].showModal()
   // console.log(99, node.tagName, scene[lookFor]?.tagName)
   // lm.insertAdjacentHTML(position, ``)

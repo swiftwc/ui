@@ -8,7 +8,6 @@
     "start": "vitepress dev",
     "codegen": "npm run codegen:pages && npm run codegen:showcase && npm run codegen:src && npm run codegen:snippets",
     "codegen:src": "node -e \"for(const f of fs.globSync('src/public/**/*.mts'))fs.rmSync(f.slice(4).replace(/\\.mts$/,'.mjs'),{force:true})\" && tsc -p src && prettier ./public/demos ./public/showcase --write",
-    "codegen:src:watch": "true",
     "codegen:pages": "node scripts/make-mds.mts && prettier ./web-components ./generated --write",
     "codegen:attributes": "node scripts/make-attributes.mts && prettier attributes.md --write",
     "codegen:what-goes-where": "node scripts/make-what-goes-where.mts && prettier what-goes-where.md --write",

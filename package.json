@@ -13,7 +13,9 @@
     "test": "npm test -ws --if-present",
     "test:e2e": "npm run test:e2e -w @swiftwc/e2e -- --project='v1-375' --project='examples-375'",
     "verify": "npm run lint && npm run build -w @swiftwc/ui && npm test && npm run check:generated",
-    "prelint": "npm run build -w @swiftwc/eslint-plugin"
+    "prelint": "npm run build -w @swiftwc/eslint-plugin",
+    "format": "npm run format -ws --if-present",
+    "lint:fix": "npm run lint:fix -ws --if-present"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",

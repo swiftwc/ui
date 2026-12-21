@@ -38,6 +38,6 @@ Both workflows publish with npm trusted publishing (the `id-token: write` permis
 ## Before a major release
 
 - CI is green on `main`.
-- `npm run verify -w @swiftwc/ui` passes locally.
+- `npm run verify` passes locally (repo root).
 - The docs build (`npm run build -w @swiftwc/docs`) passes and the showcase works against the new canary.
 - Run the full end-to-end suite once by hand (see `CONTRIBUTING.md`).

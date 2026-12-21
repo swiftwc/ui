@@ -4,9 +4,9 @@
   "type": "module",
   "scripts": {
     "start": "vite",
-    "lint": "eslint . && npm run lint:types",
+    "lint": "concurrently \"npm:lint:*(!fix)\" --kill-others-on-fail --prefix-colors auto",
+    "lint:js": "eslint .",
     "lint:fix": "eslint . --fix",
-    "lint:test": "npx eslint --debug index.html",
     "lint:types": "tsc --noEmit"
   },
   "devDependencies": {
@@ -17,6 +17,7 @@
     "@html-eslint/parser": "^0.60.0",
     "@rolldown/plugin-babel": "^0.2.4",
     "@swiftwc/eslint-plugin": "*",
+    "concurrently": "^10.1.0",
     "eslint": "^10.3.0",
     "prettier-plugin-organize-attributes": "^1.0.0",
     "sass": "^1.98.0",

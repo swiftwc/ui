@@ -68,7 +68,7 @@ Checked: this exact pattern pushes one page and removes it again, with no transi
 
 ## Routers
 
-A router can drive the pages, as long as it makes its change **inside** `startViewTransition` and the shell stays put. The Angular and Ember starter templates (`templates/angular-app`, `templates/ember-app`) do exactly this, and the full code is in step 7 of the [Angular](/installation/frameworks/angular#_7-open-pages-with-the-router) and [Ember](/installation/frameworks/emberjs#_7-open-pages-with-the-router) install pages:
+A router can drive the pages, as long as it makes its change **inside** `startViewTransition` and the shell stays put. The Angular and Ember starter templates (`templates/angular-app`, `templates/ember-app`) do exactly this, and the full code is in step 7 of the [Angular](/installation/frameworks/angular#_7-open-pages-with-the-router) install page and in the Ember template:
 
 - The root container (`navigation-stack`) and the first page sit in the app's own template. The router's outlet (`<router-outlet />` in Angular, `{{outlet}}` in Ember) is a **child of the `navigation-stack`**, so a route renders as the next page.
 - A click calls `startViewTransition(target, 'forwards', ...)` and the update function navigates (`router.navigate(['/about'])` in Angular, `router.transitionTo('about')` in Ember). In Ember the function then waits for the `afterRender` queue, so the new page exists before the transition looks for it.

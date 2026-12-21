@@ -217,12 +217,13 @@ const tidy = (text: string): string => {
   return one.length <= 200 ? one : one.slice(0, 200).replace(/\s+\S*$/, '') + '…'
 }
 
-/** Drops the Vue parts of a VitePress page (`<script setup>`, `<style>`, `<VPTeam…>` components): they mean nothing to a reader of the plain Markdown. */
+/** Drops the Vue parts of a VitePress page (`<script setup>`, `<style>`, `<VPTeam…>` components, `<Badge>`): they mean nothing to a reader of the plain Markdown. */
 const stripVue = (text: string): string =>
   text
     .replace(/<script setup[\s\S]*?<\/script>\s*/g, '')
     .replace(/<style[\s\S]*?<\/style>\s*/g, '')
     .replace(/<VPTeamPage>[\s\S]*?<\/VPTeamPage>\s*/g, '')
+    .replace(/ <Badge [^>]*\/>/g, '')
 
 const load = async (srcDir: string, file: string): Promise<Page | undefined> => {
   const path = join(srcDir, file)

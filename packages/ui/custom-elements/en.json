@@ -2082,6 +2082,11 @@
               }
             }
           ],
+          "attributes": [
+            {
+              "name": "tab-view-style"
+            }
+          ],
           "slots": [
             {
               "name": "",
@@ -2091,26 +2096,28 @@
           "events": [
             {
               "name": "tabshow",
-              "description": "A Tab is shown",
+              "description": "A tab is shown",
               "type": {
                 "text": "Event"
               }
             },
             {
               "name": "tabhide",
-              "description": "A Tab is hidden",
+              "description": "A tab is hidden",
               "type": {
                 "text": "Event"
               }
             },
             {
               "name": "tab-view:toggle",
+              "description": "A tab was switched (a tab became visible or hidden)",
               "type": {
                 "text": "Event"
               }
             },
             {
               "name": "tab-view:adaptable-tab-bar-placement-change",
+              "description": "The tab bar moved, for example when a phone is turned sideways",
               "type": {
                 "text": "Event"
               }

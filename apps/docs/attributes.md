@@ -253,6 +253,12 @@ These work on any element.
 | --------- | -------- | ------------------------------------------- |
 | `edge`    | `navbar` | Pins the container under the navigation bar |
 
+### [tab-view](/web-components/tab-view)
+
+| Attribute        | Values         | Description                                                                                                                                                                                     |
+| ---------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tab-view-style` | `tab-bar-only` | Never turns the tab bar into a sidebar. A touch screen gets the bottom bar and a mouse or trackpad gets the bar at the top. Without it the tab bar adapts to the device, see the overview above |
+
 ### [table-view](/web-components/table-view)
 
 | Attribute                    | Values                                                                                                 | Description                                               |

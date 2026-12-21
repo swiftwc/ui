@@ -16,14 +16,16 @@ export type TabBarPlacement = (typeof TAB_BAR_PLACEMENTS)[number]
  *
  * @example <tab-view><navigation-stack id="home"><scroll-view navigation-inline-title="Home"></scroll-view></navigation-stack><navigation-stack id="search" hidden><scroll-view navigation-inline-title="Search"></scroll-view></navigation-stack><dialog is="tab-bar"><form is="form-view"><button is="tab-item" value="home"><label-view title="Home" system-image="house"></label-view></button><button is="tab-item" value="search"><label-view title="Search" system-image="magnifying-glass"></label-view></button></form></dialog></tab-view> — Two tabs. Each tab button names the tab it shows with `value`. Only the first tab starts visible.
  *
+ * @attr {tab-bar-only} tab-view-style — Never turns the tab bar into a sidebar. A touch screen gets the bottom bar and a mouse or trackpad gets the bar at the top. Without it the tab bar adapts to the device, see the overview above
+ *
  * @slot — The default slot
  *
- * @cssprop --adaptable-tab-bar-placement
+ * @cssprop --adaptable-tab-bar-placement — Where the tab bar sits right now: `bottom-bar`, `ornament`, `top-bar` or `sidebar`. Read it with `getComputedStyle`; the library sets it from the screen size
  *
- * @fires tabshow — A Tab is shown
- * @fires tabhide — A Tab is hidden
- * @fires tab-view:toggle
- * @fires tab-view:adaptable-tab-bar-placement-change
+ * @fires tabshow — A tab is shown
+ * @fires tabhide — A tab is hidden
+ * @fires tab-view:toggle — A tab was switched (a tab became visible or hidden)
+ * @fires tab-view:adaptable-tab-bar-placement-change — The tab bar moved, for example when a phone is turned sideways
  */
 export class TabView extends HTMLElement {
   #debouncedHandler

@@ -76,6 +76,31 @@
           }
         }
 
+        // The placeholder only starts after the content column when that column really exists and a detail area sits beside it
+        // (3 columns and a content-view). In 2 columns (no detail area) or without a content-view there is no column to skip,
+        // so it starts at the sidebar's edge instead of being pushed to (or past) the right edge of the screen.
+        @include mixins.ifnot-3col-split-view-fits {
+          detail-placeholder {
+            :where(&) {
+              --nav-split-view--detail-placeholder-inset: 0 0 0 calc(var(--nav-split-view-sidebar-inline-size) + var(--sidebar-inline-spacing));
+
+              --nav-split-view--detail-placeholder-inline-size: calc(100lvw - var(--nav-split-view-sidebar-inline-size) - var(--sidebar-inline-spacing));
+            }
+          }
+        }
+
+        @include mixins.if-3col-split-view-fits {
+          &:not(:has(> content-view)) {
+            detail-placeholder {
+              :where(&) {
+                --nav-split-view--detail-placeholder-inset: 0 0 0 calc(var(--nav-split-view-sidebar-inline-size) + var(--sidebar-inline-spacing));
+
+                --nav-split-view--detail-placeholder-inline-size: calc(100lvw - var(--nav-split-view-sidebar-inline-size) - var(--sidebar-inline-spacing));
+              }
+            }
+          }
+        }
+
         &:not(#{vars.$double-column}) {
           @include mixins.ifnot-3col-split-view-fits {
             &[preferred-compact-column='content'] {
@@ -118,6 +143,17 @@
           // hide when no content view
           &[preferred-compact-column='content'] {
             &:not(:has(> content-view)) {
+              detail-placeholder {
+                :where(&) {
+                  --nav-split-view--detail-placeholder-visibility: collapse;
+                }
+              }
+            }
+          }
+          // also hide when in 2col mode with a content view: it fills the whole area, so there is no detail area left to show
+          // (the placeholder would only sit behind the page and show through while it moves in)
+          @include mixins.ifnot-3col-split-view-fits {
+            &:not([preferred-compact-column='content']):has(> content-view) {
               detail-placeholder {
                 :where(&) {
                   --nav-split-view--detail-placeholder-visibility: collapse;

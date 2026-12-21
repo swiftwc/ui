@@ -18,7 +18,7 @@
     "check:generated": "npm run codegen && git diff --exit-code -- packages/ui/custom-elements packages/ui/html-data packages/ui/css-data packages/ui/js apps/docs/attributes.md apps/docs/what-goes-where.md apps/docs/web-components apps/docs/generated apps/docs/public apps/docs/snippets",
     "verify": "npm run lint && npm run build && npm test && npm run check:generated",
     "barrelize": "npm run codegen:barrels -ws --if-present",
-    "precodegen": "npm run build -w @swiftwc/eslint-plugin"
+    "precodegen": "npm run build -w @swiftwc/eslint-plugin && npm run build -w @swiftwc/ui"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",

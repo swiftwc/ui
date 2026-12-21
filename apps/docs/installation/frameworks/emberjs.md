@@ -290,38 +290,38 @@ The router can drive your pages. Three things make it work: `{{outlet}}` is a **
 ::: code-group
 
 ```ts [app/router.ts]
-import EmberRouter from '@embroider/router';
-import config from 'ember-app/config/environment';
+import EmberRouter from '@embroider/router'
+import config from 'ember-app/config/environment'
 
 export default class Router extends EmberRouter {
-  location = config.locationType;
-  rootURL = config.rootURL;
+  location = config.locationType
+  rootURL = config.rootURL
 }
 
 Router.map(function () {
-  this.route('about');
-});
+  this.route('about')
+})
 ```
 
 ```ts [app/utils/navigate.ts]
-import { startViewTransition } from '@swiftwc/ui/client';
-import { schedule } from '@ember/runloop';
-import type RouterService from '@ember/routing/router-service';
+import { startViewTransition } from '@swiftwc/ui/client'
+import { schedule } from '@ember/runloop'
+import type RouterService from '@ember/routing/router-service'
 
-const afterRender = () => new Promise<void>((resolve) => schedule('afterRender', resolve));
+const afterRender = () => new Promise<void>((resolve) => schedule('afterRender', resolve))
 
 export async function push(router: RouterService, origin: HTMLElement, route: string) {
   await startViewTransition(origin, 'forwards', async () => {
-    await router.transitionTo(route);
-    await afterRender();
-  });
+    await router.transitionTo(route)
+    await afterRender()
+  })
 }
 
 export async function back(router: RouterService, origin: HTMLElement) {
   await startViewTransition(origin, 'backwards', async () => {
-    await router.transitionTo('index');
-    await afterRender();
-  });
+    await router.transitionTo('index')
+    await afterRender()
+  })
 }
 ```
 

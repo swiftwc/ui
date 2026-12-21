@@ -43,15 +43,13 @@ jobs:
           npm test -w @swiftwc/eslint-plugin
 
       - name: Component examples lint
-        run: npm run check:examples -w @swiftwc/ui
+        run: npm run lint:examples -w @swiftwc/ui
 
       - name: Example apps lint
         run: npm run lint -w @swiftwc/examples
 
       - name: Playground lint and types (apps/v1)
-        run: |
-          npm run lint -w v1
-          npm run lint:types -w v1
+        run: npm run lint -w v1
 
   # Fails when the generated editor data and docs pages are out of date after a change to a component.
   # (The `barrelize` index files are left out: their file order differs between machines.)

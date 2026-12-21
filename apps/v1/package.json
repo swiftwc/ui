@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "start": "vite",
-    "lint": "eslint .",
+    "lint": "eslint . && npm run lint:types",
     "lint:fix": "eslint . --fix",
     "lint:test": "npx eslint --debug index.html",
     "lint:types": "tsc --noEmit"

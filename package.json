@@ -6,17 +6,18 @@
   ],
   "scripts": {
     "release": "changeset version",
+    "codegen": "npm run build -w @swiftwc/eslint-plugin && npm run codegen -w @swiftwc/ui && npm run codegen -w @swiftwc/docs",
     "codegen:templates": "node scripts/make-templates.mts",
-    "codegen": "npm run codegen -w @swiftwc/ui && npm run codegen:attributes -w @swiftwc/docs && npm run codegen:what-goes-where -w @swiftwc/docs",
-    "barrelize": "npm run codegen:barrels -ws --if-present",
-    "check:generated": "npm run build -w @swiftwc/eslint-plugin && npm run codegen && git diff --exit-code -- packages/ui/custom-elements packages/ui/html-data packages/ui/css-data packages/ui/js apps/docs/attributes.md apps/docs/what-goes-where.md",
+    "build": "npm run build -w @swiftwc/eslint-plugin && npm run build -w @swiftwc/ui && npm run build -w @swiftwc/docs",
     "lint": "npm run lint -ws --if-present",
+    "prelint": "npm run build -w @swiftwc/eslint-plugin",
+    "lint:fix": "npm run lint:fix -ws --if-present",
+    "format": "npm run format -ws --if-present",
     "test": "npm test -ws --if-present",
     "test:e2e": "npm run test:e2e -w @swiftwc/e2e -- --project='v1-375' --project='examples-375'",
-    "verify": "npm run lint && npm run build -w @swiftwc/ui && npm test && npm run check:generated",
-    "prelint": "npm run build -w @swiftwc/eslint-plugin",
-    "format": "npm run format -ws --if-present",
-    "lint:fix": "npm run lint:fix -ws --if-present"
+    "check:generated": "npm run codegen && git diff --exit-code -- packages/ui/custom-elements packages/ui/html-data packages/ui/css-data packages/ui/js apps/docs/attributes.md apps/docs/what-goes-where.md apps/docs/web-components apps/docs/generated apps/docs/public apps/docs/snippets",
+    "verify": "npm run lint && npm run build && npm test && npm run check:generated",
+    "barrelize": "npm run codegen:barrels -ws --if-present"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",

@@ -194,9 +194,9 @@ One command runs the same checks as CI, except the end-to-end tests:
 npm run verify
 ```
 
-It lints everything (library, lint plugin, example apps, `apps/v1` including its types), builds the library, runs the unit tests and checks that the generated files are up to date. Unit tests need Chromium once: `npx playwright install chromium`.
+It lints everything (library, lint plugin, example apps, `apps/v1` including its types), builds the plugin, the library and the docs, runs the unit tests and checks that the generated files are up to date. Unit tests need Chromium once: `npx playwright install chromium`.
 
-Generated files (`custom-elements/`, `html-data/`, `css-data/`, `apps/docs/attributes.md`, `apps/docs/what-goes-where.md`, `apps/docs/web-components/`) are marked as generated on GitHub and must never be edited by hand. After changing a component, run `npm run codegen` and commit the result. For the end-to-end smoke run CI does, use `npm run test:e2e`.
+Generated files (`custom-elements/`, `html-data/`, `css-data/`, the `index.ts` barrels, and in `apps/docs` the component pages, `attributes.md`, `what-goes-where.md`, the showcase and the snippets) are marked as generated on GitHub and must never be edited by hand. The pipeline is one line: the plugin builds, then `packages/ui` generates and builds, then `apps/docs` is fed that output and does the same. After changing a component, run `npm run codegen` and commit the result. For the end-to-end smoke run CI does, use `npm run test:e2e`.
 
 ## Testing
 

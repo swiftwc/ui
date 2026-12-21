@@ -6,7 +6,7 @@
     "build": "vitepress build",
     "preview": "vitepress preview",
     "start": "vitepress dev",
-    "codegen": "npm run codegen:pages && npm run codegen:showcase && npm run codegen:src && npm run codegen:snippets",
+    "codegen": "npm run codegen:pages && npm run codegen:attributes && npm run codegen:what-goes-where && npm run codegen:showcase && npm run codegen:src && npm run codegen:snippets",
     "codegen:src": "node -e \"for(const f of fs.globSync('src/public/**/*.mts'))fs.rmSync(f.slice(4).replace(/\\.mts$/,'.mjs'),{force:true})\" && tsc -p src && prettier ./public/demos ./public/showcase --write",
     "codegen:pages": "node scripts/make-mds.mts && prettier ./web-components ./generated --write",
     "codegen:attributes": "node scripts/make-attributes.mts && prettier attributes.md --write",

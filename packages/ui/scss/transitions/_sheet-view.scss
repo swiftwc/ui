@@ -5,6 +5,13 @@
   [is='sheet-view'] {
     &:not([open]) {
       z-index: var(--top-layer-polyfill-z-index);
+
+      // Safari takes a closing dialog out of the top layer, so its `::backdrop` (the dimming behind the sheet) vanishes the
+      // moment it starts to close and the sheet, now the same gray as the page, looks like it lost its background.
+      // Keep the dimming with a shadow around the sheet instead and fade it out like the backdrop does elsewhere.
+      @supports (hanging-punctuation: first) {
+        animation: sheet-view-closing-dim var(--view-transition-duration) ease-out forwards;
+      }
     }
 
     &[open] {
@@ -25,6 +32,16 @@
           --sheet-view-translate: translateY(var(--view-transition-dialog-offscreen-y));
         }
       }
+    }
+  }
+
+  @keyframes sheet-view-closing-dim {
+    from {
+      box-shadow: 0 0 0 100vmax var(--view-transition-dialog-onscreen-backdrop-bg);
+    }
+
+    to {
+      box-shadow: 0 0 0 100vmax transparent;
     }
   }
 }

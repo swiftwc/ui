@@ -3,10 +3,10 @@
   "name": "@swiftwc/docs",
   "type": "module",
   "scripts": {
-    "build": "vitepress build",
+    "build": "wireit",
     "preview": "vitepress preview",
     "start": "vitepress dev",
-    "codegen": "concurrently \"npm:codegen:*\" --kill-others-on-fail --prefix-colors auto",
+    "codegen": "wireit",
     "codegen:pages": "node scripts/make-mds.mts && node scripts/make-attributes.mts && prettier ./web-components ./generated attributes.md --write",
     "codegen:what-goes-where": "node scripts/make-what-goes-where.mts && prettier what-goes-where.md --write",
     "codegen:showcase": "node scripts/make-showcase.mts && node -e \"for(const f of fs.globSync('src/public/**/*.mts'))fs.rmSync(f.slice(4).replace(/\\.mts$/,'.mjs'),{force:true})\" && tsc -p src && prettier ./public/demos ./public/showcase --write",
@@ -36,6 +36,22 @@
     },
     "@mdit/plugin-dl": {
       "markdown-it": "$markdown-it"
+    }
+  },
+  "wireit": {
+    "codegen": {
+      "command": "concurrently \"npm:codegen:*\" --kill-others-on-fail --prefix-colors auto",
+      "dependencies": [
+        "../../packages/ui:codegen",
+        "../../packages/ui:build",
+        "../../packages/eslint-plugin:build"
+      ]
+    },
+    "build": {
+      "command": "vitepress build",
+      "dependencies": [
+        "../../packages/ui:build"
+      ]
     }
   }
 }

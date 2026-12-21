@@ -30,7 +30,7 @@
     "./emberjs/en": "./generated/emberjs/en.js"
   },
   "scripts": {
-    "build": "npm run clean && npm run build:ts",
+    "build": "wireit",
     "build:ts": "tsc",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -54,5 +54,18 @@
     "eslint": "^10.17.0",
     "typescript-eslint": "^8.76.0",
     "vitest": "^4.1.12"
+  },
+  "wireit": {
+    "build": {
+      "command": "npm run clean && npm run build:ts",
+      "files": [
+        "src/**",
+        "tsconfig.json",
+        "../../.config/tsconfig*.json"
+      ],
+      "output": [
+        "generated/**"
+      ]
+    }
   }
 }

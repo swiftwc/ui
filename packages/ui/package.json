@@ -67,7 +67,7 @@
     "swiftwc": "./generated/index.js"
   },
   "scripts": {
-    "build": "npm run clean && npm run build:ts && npm run build:scss && npm run build:css-types",
+    "build": "wireit",
     "postbuild": "node -e \"const fs=require('node:fs');const f='./generated/internal/dev-flags.js';const s=fs.readFileSync(f,'utf8');fs.writeFileSync(f,s.replace(/DEBUG:\\s*(true|false)/, 'DEBUG: false'))\"",
     "build:ts": "tsc",
     "build:ts:watch": "tsc --watch",
@@ -75,11 +75,11 @@
     "build:css-types": "node scripts/make-css-types.mts",
     "prepublishOnly": "npm run build",
     "clean": "rm -rf generated",
-    "codegen": "concurrently \"npm:codegen:*\" --kill-others-on-fail --prefix-colors auto",
+    "codegen": "wireit",
     "lint:examples": "node scripts/check-examples.mts",
     "codegen:manifest": "node scripts/make-manifest.mts && prettier --write ./custom-elements/en.json ./html-data/en.json ./css-data/en.json",
     "codegen:barrels": "node scripts/barrelize.mts",
-    "lint": "concurrently \"npm:lint:*(!fix)\" --kill-others-on-fail --prefix-colors auto",
+    "lint": "wireit",
     "lint:fix": "npm run format",
     "lint:types": "tsc --noEmit",
     "lint:types:scripts": "tsc -p scripts/tsconfig.json --noEmit",
@@ -106,5 +106,32 @@
     "ts-morph": "^28.0.0",
     "vitest": "^4.1.12"
   },
-  "customElements": "custom-elements/en.json"
+  "customElements": "custom-elements/en.json",
+  "wireit": {
+    "codegen": {
+      "command": "concurrently \"npm:codegen:*\" --kill-others-on-fail --prefix-colors auto"
+    },
+    "build": {
+      "command": "npm run clean && npm run build:ts && npm run build:scss && npm run build:css-types",
+      "dependencies": [
+        "codegen"
+      ],
+      "files": [
+        "js/**",
+        "scss/**",
+        "scripts/make-css-types.mts",
+        "tsconfig.json",
+        "../../.config/tsconfig*.json"
+      ],
+      "output": [
+        "generated/**"
+      ]
+    },
+    "lint": {
+      "command": "concurrently \"npm:lint:*(!fix)\" --kill-others-on-fail --prefix-colors auto",
+      "dependencies": [
+        "../eslint-plugin:build"
+      ]
+    }
+  }
 }

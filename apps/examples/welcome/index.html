@@ -3,6 +3,21 @@
   <head>
     <style>
       @layer base, sw, components, utilities, theme;
+
+      /* Theme swatches fill the row. This styles the picker's inner markup, so a library update may undo it. */
+      .appearance label {
+        flex: 1;
+      }
+      .appearance label > v-stack {
+        justify-items: stretch;
+        text-align: center;
+      }
+      .appearance input {
+        inline-size: 100%;
+        block-size: auto;
+        aspect-ratio: 3 / 2;
+        border: 1px solid var(--gray3);
+      }
     </style>
     <meta charset="UTF-8" />
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
@@ -41,8 +56,12 @@
       <content-view>
         <scroll-view data-nav-path="appearance">
           <v-stack placement="space-between fill" readable="40" padding>
-            <v-stack alignment="fill">
-              <navigation-title value="Appearance"></navigation-title>
+            <v-stack alignment="fill" spacing="20">
+              <v-stack alignment="fill">
+                <navigation-title value="Light or Dark Display"></navigation-title>
+                <label-view title="Select a light or dark appearace and see how the device adjusts depending on which one you choose."></label-view>
+              </v-stack>
+
               <picker-view class="appearance" name="appearance" label="Theme" picker-style="palette" selection="auto">
                 <option slot="list" value="light" label="Light" data-src="assets/light.svg"></option>
                 <option slot="list" value="dark" label="Dark" data-src="assets/dark.svg"></option>
@@ -126,7 +145,7 @@
     </template>
     <template>
       <content-view>
-        <scroll-view data-nav-path="age-range" navigation-inline-title="Age Range">
+        <scroll-view data-nav-path="age-range">
           <v-stack readable="40">
             <v-stack alignment="fill" padding>
               <navigation-title value="Age Range" system-image="person"></navigation-title>
@@ -139,11 +158,11 @@
                 <label-view title="15 or younger" font="callout" foreground="secondary"></label-view>
               </button>
               <button navigation-link type="button" tabindex="0" data-nav-destination="terms">
-                <label-view title="Teen"></label-view>
+                <label-view title="Teen" system-image="student"></label-view>
                 <label-view title="16 to 17" font="callout" foreground="secondary"></label-view>
               </button>
               <button navigation-link type="button" tabindex="0" data-nav-destination="terms">
-                <label-view title="Adult"></label-view>
+                <label-view title="Adult" system-image="user"></label-view>
                 <label-view title="18 or older" font="callout" foreground="secondary"></label-view>
               </button>
             </list-view>

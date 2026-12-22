@@ -33,7 +33,7 @@ Every page follows the same shape:
 - Pages import the library by its package names (`@swiftwc/ui/client`, `@swiftwc/ui/css`), as your own app would.
 - Navigation destinations and sheets are `<template>` elements in `<head>`.
 
-To start your own app, copy `hello.html` (the smallest page) or an app in `apps/examples`.
+To start your own app, copy an app in `apps/examples` (`hello-world` is the smallest).
 
 ## Checks
 

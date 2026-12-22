@@ -1,10 +1,20 @@
 {
-  "extends": "../../.config/tsconfig.web.json",
-  "compilerOptions": {
-    "declaration": true,
-    "outDir": "generated",
-    "rootDir": "js"
-  },
-  "include": ["js"],
-  "exclude": ["**/*.test.ts"]
+  "files": [],
+  "references": [
+    {
+      "path": "./.config/tsconfig.lib.json"
+    },
+    {
+      "path": "./.config/tsconfig.test.json"
+    },
+    {
+      "path": "./.config/tsconfig.scripts.json"
+    },
+    {
+      "path": "./.config/tsconfig.scss.json"
+    },
+    {
+      "path": "./.config/tsconfig.vitest.json"
+    }
+  ]
 }

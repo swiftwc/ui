@@ -7,7 +7,7 @@
     "lint": "wireit",
     "lint:js": "eslint .",
     "lint:fix": "eslint . --fix",
-    "lint:types": "tsc --noEmit"
+    "lint:types": "tsc -p .config/tsconfig.app.json --noEmit"
   },
   "devDependencies": {
     "@babel/core": "^8.0.9",

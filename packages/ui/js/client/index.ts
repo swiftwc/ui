@@ -12,6 +12,12 @@ import { html, render } from '../internal/template/index.ts'
 
 debug(devFlags)
 
+// A second copy (another URL or version) finds the elements already defined, but has its own buses and state. Unsupported, so just say it.
+const loadedKey = Symbol.for('@swiftwc/ui/client')
+
+if ((globalThis as any)[loadedKey]) console.error(`[swiftwc] Loaded more than once (${import.meta.url}). This isn't supported: parts of this copy won't work. Import from a single URL.`)
+else (globalThis as any)[loadedKey] = true
+
 //#region polyfills
 export const polyfills: Map<string, WebComponentCtor> = new Map()
 

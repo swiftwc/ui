@@ -615,7 +615,7 @@ function renderSignature(name: string, is: string, superclass: string, formAssoc
 }
 
 const project = new Project({
-  tsConfigFilePath: resolve(import.meta.dirname, '../tsconfig.json'),
+  tsConfigFilePath: resolve(import.meta.dirname, '../.config/tsconfig.lib.json'),
   skipAddingFilesFromTsConfig: true,
 })
 

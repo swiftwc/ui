@@ -4,6 +4,7 @@ import type { FormView } from './form-view.ts'
 
 beforeEach(() => document.body.replaceChildren())
 
+// Polled: where `is=` is unsupported (Safari) the polyfill sets the form up a moment after it is added
 describe('prop', () => {
   let el: HTMLElement
 
@@ -13,35 +14,35 @@ describe('prop', () => {
   })
   // afterEach(() => el.remove())
 
-  test('[method]', () => {
+  test('[method]', async () => {
     document.body.insertAdjacentHTML('beforeend', '<dialog is="sidebar-view"><form is="form-view"></form></dialog>')
 
     const form = document.body.querySelector<FormView>('form')
 
-    expect(form?.getAttribute('method')).toBe('dialog')
+    await expect.poll(() => form?.getAttribute('method')).toBe('dialog')
   })
 
-  test('[novalidate]', () => {
+  test('[novalidate]', async () => {
     document.body.insertAdjacentHTML('beforeend', '<dialog is="sidebar-view"><form is="form-view"></form></dialog>')
 
     const form = document.body.querySelector<FormView>('form')
 
-    expect(form?.hasAttribute('novalidate')).toBe(true)
+    await expect.poll(() => form?.hasAttribute('novalidate')).toBe(true)
   })
 
-  test('.method', () => {
+  test('.method', async () => {
     document.body.insertAdjacentHTML('beforeend', '<dialog is="sidebar-view"><form is="form-view"></form></dialog>')
 
     const form = document.body.querySelector<FormView>('form')
 
-    expect(form?.method).toBe('dialog')
+    await expect.poll(() => form?.method).toBe('dialog')
   })
 
-  test('.noValidate', () => {
+  test('.noValidate', async () => {
     document.body.insertAdjacentHTML('beforeend', '<dialog is="sidebar-view"><form is="form-view"></form></dialog>')
 
     const form = document.body.querySelector<FormView>('form')
 
-    expect(form?.noValidate).toBe(true)
+    await expect.poll(() => form?.noValidate).toBe(true)
   })
 })

@@ -33,7 +33,7 @@ jobs:
 
       - name: Unit tests (@swiftwc/ui)
         run: |
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps chromium webkit
           npm test -w @swiftwc/ui
 
       - name: Lint plugin (types, eslint, format, tests)

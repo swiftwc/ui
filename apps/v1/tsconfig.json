@@ -1,9 +1,8 @@
 {
-  "extends": "../../.config/tsconfig.web.json",
-  "compilerOptions": {
-    "noEmit": true,
-    "experimentalDecorators": false
-  },
-  "include": ["**/*.ts", "**/*.mts"],
-  "exclude": ["node_modules", "cdn", "public"]
+  "files": [],
+  "references": [
+    {
+      "path": "./.config/tsconfig.app.json"
+    }
+  ]
 }

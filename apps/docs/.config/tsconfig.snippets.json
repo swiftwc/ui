@@ -3,5 +3,5 @@
     "noEmit": true,
     "noUncheckedSideEffectImports": false
   },
-  "include": ["**/*"]
+  "include": ["../snippets/**/*"]
 }

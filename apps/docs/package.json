@@ -9,7 +9,7 @@
     "codegen": "wireit",
     "codegen:pages": "node scripts/make-mds.mts && node scripts/make-attributes.mts && prettier ./web-components ./generated attributes.md --write",
     "codegen:what-goes-where": "node scripts/make-what-goes-where.mts && prettier what-goes-where.md --write",
-    "codegen:showcase": "node scripts/make-showcase.mts && node -e \"for(const f of fs.globSync('src/public/**/*.mts'))fs.rmSync(f.slice(4).replace(/\\.mts$/,'.mjs'),{force:true})\" && tsc -p src && prettier ./public/demos ./public/showcase --write",
+    "codegen:showcase": "node scripts/make-showcase.mts && node -e \"for(const f of fs.globSync('src/public/**/*.mts'))fs.rmSync(f.slice(4).replace(/\\.mts$/,'.mjs'),{force:true})\" && tsc -p .config/tsconfig.src.json && prettier ./public/demos ./public/showcase --write",
     "codegen:snippets": "node scripts/make-snippets.mts && prettier ./snippets --write",
     "lint": "npm run lint:format",
     "lint:format": "prettier . --cache --check",

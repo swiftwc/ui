@@ -1,0 +1,14 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "./.config/tsconfig.scripts.json"
+    },
+    {
+      "path": "./.config/tsconfig.snippets.json"
+    },
+    {
+      "path": "./.config/tsconfig.src.json"
+    }
+  ]
+}

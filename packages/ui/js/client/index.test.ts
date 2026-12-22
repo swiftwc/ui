@@ -2,7 +2,7 @@
 
 import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
-import { alert, confirmationDialog, NavigationPath, Snapshot } from './index.ts'
+import { alert, confirmationDialog, NavigationPath, polyfills, Snapshot } from './index.ts'
 import { ScrollView } from '../components/index.ts'
 import { $ } from '../internal/utils/index.ts'
 import { html } from '../internal/template/index.ts'
@@ -313,7 +313,9 @@ describe('prop', () => {
 
     const dialog = document.body.lastElementChild
 
-    await expect.poll(() => dialog?.outerHTML).toBe(`<dialog is="alert-dialog" autofocus="" open="">
+    // Compared as nodes, not strings: attribute order differs between engines
+    const expected = document.createElement('template')
+    expected.innerHTML = `<dialog is="alert-dialog" autofocus="" open="">
           <v-stack spacing="1" alignment="fill">
             <label-view font="headline" title="foo"><span>foo</span></label-view><!--🔥PART🔥-->
             <!--🔥PART🔥-->
@@ -323,7 +325,16 @@ describe('prop', () => {
                 <!--🔥PART🔥-->
               <label-view slot="placeholder"><span>OK</span></label-view></button>
             <!--🔥PART🔥-->
-        </dialog>`)
+        </dialog>`
+
+    // normalize: the live dialog has its text split into several nodes
+    await expect
+      .poll(() => {
+        const actual = dialog?.cloneNode(true)
+        actual?.normalize()
+        return actual
+      })
+      .toEqual(expected.content.firstElementChild)
 
     await userEvent.click(document.querySelector<HTMLElement>('button[role="close"]')!)
 
@@ -372,6 +383,11 @@ describe('customElements', () => {
   ]
   const cases = classes.map((ctor) => ({ name: ctor.name, ctor }))
 
+  // Asked from the browser itself (Safari has no `is=`), so a broken registration can't pass as "polyfilled"
+  class Probe extends HTMLButtonElement {}
+  customElements.define('test-probe', Probe, { extends: 'button' })
+  const nativeIs = document.createElement('button', { is: 'test-probe' }) instanceof Probe
+
   test('found element classes', () => expect(classes.length).toBeGreaterThan(0))
 
   test.for(cases)('$name is registered', ({ ctor }) => {
@@ -380,6 +396,8 @@ describe('customElements', () => {
     expect(customElements.get(tag!)).toBe(ctor)
 
     const base = (ctor as { polyfillExtends?: string }).polyfillExtends
+    if (base && !nativeIs) return expect(polyfills.get(tag!)).toBe(ctor)
+
     const el = base ? document.createElement(base, { is: tag! }) : document.createElement(tag!)
 
     expect(el).toBeInstanceOf(ctor)

@@ -692,6 +692,13 @@ $colors: map.merge(
     }
   }
 
+  // below two columns the `detail` drawer is a floating glass sidebar too; other split views show a solid page
+  @include mixins.ifnot-2col-split-view-fits {
+    :where(navigation-split-view[preferred-compact-column='detail'] > [is='sidebar-view']) {
+      --face: light-dark(var(--liquid-glass-bg), var(--liquid-glass-bg-dark));
+    }
+  }
+
   tab-view > [is='sidebar-view'] {
     :where(&) {
       --face: light-dark(var(--liquid-glass-bg), var(--liquid-glass-bg-dark));

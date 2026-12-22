@@ -53,9 +53,10 @@ These work on any element.
 
 ### [color-scheme](/web-components/color-scheme)
 
-| Attribute | Values | Description |
-| --------- | ------ | ----------- |
-| `dark`    | text   |             |
+| Attribute | Values    | Description                   |
+| --------- | --------- | ----------------------------- |
+| `dark`    | `boolean` | Force the dark color scheme.  |
+| `light`   | `boolean` | Force the light color scheme. |
 
 ### [confirmation-dialog](/web-components/confirmation-dialog)
 

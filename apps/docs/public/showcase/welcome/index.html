@@ -44,10 +44,10 @@
           <v-stack placement="space-between fill" readable="40" padding>
             <v-stack alignment="fill">
               <navigation-title value="Appearance"></navigation-title>
-              <picker-view picker-style="inline">
-                <label-view title="Auto"></label-view>
-                <label-view title="Light"></label-view>
-                <label-view title="Dark"></label-view>
+              <picker-view class="appearance" name="appearance" label="Theme" picker-style="palette" selection="auto">
+                <option slot="list" value="light" label="Light" data-src="assets/light.svg"></option>
+                <option slot="list" value="dark" label="Dark" data-src="assets/dark.svg"></option>
+                <option slot="list" value="auto" label="Auto" data-src="assets/auto.svg"></option>
               </picker-view>
             </v-stack>
 
@@ -362,6 +362,7 @@
   </head>
   <body>
     <v-keyboard system-font="Inter"></v-keyboard>
+    <color-scheme></color-scheme>
 
     <navigation-stack>
       <scroll-view>

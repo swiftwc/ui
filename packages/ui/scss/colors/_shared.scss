@@ -424,7 +424,7 @@ $color-tokens: (
   // SECTION: SystemColor
   canvas: (
       props: (
-        inherits: false,
+        inherits: true,
       ),
       media: (
         base: (
@@ -435,7 +435,7 @@ $color-tokens: (
     ),
   canvastext: (
     props: (
-      inherits: false,
+      inherits: true,
     ),
     media: (
       base: (
@@ -578,7 +578,7 @@ $colors: map.merge(
   )
 );
 
-@include mixins.generate-color-tokens($colors);
+@include mixins.generate-color-tokens($colors, '#{vars.$framework-layer}.#{vars.$colors-layer}');
 
 // SECTION: colors
 @property --black {
@@ -610,6 +610,11 @@ $colors: map.merge(
     // --groupedface: light-dark(var(--primary-grouped-bg), var(--primary-grouped-bg-dark));
 
     --text: var(--primary); //light-dark(var(--primary-label), var(--primary-label-dark));
+
+    // Copies of the page-level backgrounds, for rules that switch back to them. (`initial` would give the light fallback.)
+    --background--root: var(--background);
+    --secondaryBackground--root: var(--secondaryBackground);
+    --tertiaryBackground--root: var(--tertiaryBackground);
 
     // --separator: light-dark(var(--divider), var(--divider-dark));
 
@@ -672,9 +677,9 @@ $colors: map.merge(
         )
       )
     ) {
-      --background: initial;
-      --secondaryBackground: initial;
-      --tertiaryBackground: initial;
+      --background: var(--background--root);
+      --secondaryBackground: var(--secondaryBackground--root);
+      --tertiaryBackground: var(--tertiaryBackground--root);
 
       --face: var(--background);
     }

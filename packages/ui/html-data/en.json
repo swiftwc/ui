@@ -139,12 +139,23 @@
     },
     {
       "name": "color-scheme",
-      "attributes": [
+      "references": [
         {
-          "name": "dark"
+          "name": "Documentation",
+          "url": "https://swiftwc.github.io/ui/web-components/color-scheme"
         }
       ],
-      "description": "```ts\ninterface ColorSchemeSignature {\n  Attributes: {\n    dark?: string\n  }\n}\n\nclass ColorScheme extends HTMLElement<ColorSchemeSignature> {}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'color-scheme': ColorScheme // <color-scheme></color-scheme>\n  }\n}\n\n```\n"
+      "attributes": [
+        {
+          "name": "dark",
+          "description": "Value Type: boolean\nDescription: Force the dark color scheme."
+        },
+        {
+          "name": "light",
+          "description": "Value Type: boolean\nDescription: Force the light color scheme."
+        }
+      ],
+      "description": "Experimental. Forces the whole app into dark or light. Put one next to `v-keyboard`.\n\nThe CSS does the work (`scss/base/_root.scss`); the element only keeps itself out of the way.\n---\n\n```ts\ninterface ColorSchemeSignature {\n  Attributes: {\n    dark?: boolean // Force the dark color scheme.\n    light?: boolean // Force the light color scheme.\n  }\n}\n\nclass ColorScheme extends HTMLElement<ColorSchemeSignature> {}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'color-scheme': ColorScheme // <color-scheme></color-scheme>\n  }\n}\n\n```\n"
     },
     {
       "name": "confirmation-dialog",

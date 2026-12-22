@@ -3,7 +3,9 @@
 
 # ColorScheme
 
-######
+###### Experimental. Forces the whole app into dark or light. Put one next to `v-keyboard`.
+
+The CSS does the work (`scss/base/_root.scss`); the element only keeps itself out of the way.
 
 ```ts twoslash
 // @noErrors
@@ -592,7 +594,8 @@ type BackgroundStyle = 'initial'
 // ---cut---
 interface ColorSchemeSignature {
   Attributes: {
-    dark?: string
+    dark?: boolean // Force the dark color scheme.
+    light?: boolean // Force the light color scheme.
   }
 }
 

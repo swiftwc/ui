@@ -30,9 +30,9 @@
   // }
   [background-style='initial'] {
     :where(&) {
-      --background: initial;
-      --secondaryBackground: initial;
-      --tertiaryBackground: initial;
+      --background: var(--background--root);
+      --secondaryBackground: var(--secondaryBackground--root);
+      --tertiaryBackground: var(--tertiaryBackground--root);
 
       --face: var(--background);
       // --face2: var(--secondaryBackground);

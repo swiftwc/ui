@@ -425,16 +425,6 @@
   }
 }
 
-@mixin property-rule($name, $value, $props) {
-  @property --#{"" + $name} {
-    syntax: '<color>';
-    initial-value: #{$value};
-    @each $k, $v in $props {
-      #{$k}: #{$v};
-    }
-  }
-}
-
 @mixin make-template($tokens, $prop) {
   @each $template in $tokens {
     $parts: string.split('#{$template}', ', ');
@@ -450,7 +440,21 @@
   }
 }
 
-@mixin generate-color-tokens($tokens) {
+// Every token is registered once, then given its light and dark value on :root with light-dark(). That follows the
+// root's `color-scheme`, so <color-scheme dark|light> can force it (a @media (prefers-color-scheme) query can't be forced).
+// Being registered, a token is resolved on :root and inherited as a finished color: a child's own `color-scheme` does not change it.
+@mixin generate-color-tokens($tokens, $layer) {
+  @each $token, $data in $tokens {
+    @property --#{"" + $token} {
+      syntax: '<color>';
+      // fallback only: it cannot use light-dark()
+      initial-value: #{map.get($data, media, base, light)};
+      @each $k, $v in map.get($data, props) {
+        #{$k}: #{$v};
+      }
+    }
+  }
+
   $media-variants: (
     base: '',
     contrast: '(prefers-contrast: more)',
@@ -458,48 +462,26 @@
     fine-contrast: '(pointer: fine) and (prefers-contrast: more)',
   );
 
-  $color-schemes: (
-    light: '',
-    dark: '(prefers-color-scheme: dark)',
-  );
-
-  @each $token, $data in $tokens {
-    $props: map.get($data, props);
-    $media-map: map.get($data, media);
-
+  @layer #{$layer} {
     @each $variant, $mq in $media-variants {
-      $values: map.get($media-map, $variant);
+      @if '' == $mq {
+        @include color-values($tokens, $variant);
+      } @else {
+        @media #{$mq} {
+          @include color-values($tokens, $variant);
+        }
+      }
+    }
+  }
+}
+
+@mixin color-values($tokens, $variant) {
+  :root {
+    @each $token, $data in $tokens {
+      $values: map.get($data, media, $variant);
 
       @if $values {
-        @each $scheme, $scheme-mq in $color-schemes {
-          $value: map.get($values, $scheme);
-
-          // Build media query safely
-          $parts: ();
-          @if string.length($mq) > 0 {
-            $parts: list.append($parts, $mq, comma);
-          }
-          @if string.length($scheme-mq) > 0 {
-            $parts: list.append($parts, $scheme-mq, comma);
-          }
-
-          @if list.length($parts) == 0 {
-            @include property-rule($token, $value, $props);
-          } @else {
-            // Interpolate each part individually, separated by " and "
-            $query: '';
-            @each $part in $parts {
-              @if string.length($query) == 0 {
-                $query: '#{$part}';
-              } @else {
-                $query: '#{$query} and #{$part}';
-              }
-            }
-            @media #{$query} {
-              @include property-rule($token, $value, $props);
-            }
-          }
-        }
+        --#{"" + $token}: light-dark(#{map.get($values, light)}, #{map.get($values, dark)});
       }
     }
   }

@@ -1,10 +1,14 @@
 import { debug } from '../internal/utils/index.ts'
 
+/**
+ * @summary Experimental. Forces the whole app into dark or light. Put one next to `v-keyboard`.
+ *
+ * The CSS does the work (`scss/base/_root.scss`); the element only keeps itself out of the way.
+ *
+ * @attr {boolean} dark — Force the dark color scheme.
+ * @attr {boolean} light — Force the light color scheme.
+ */
 export class ColorScheme extends HTMLElement {
-  static get observedAttributes() {
-    return ['dark']
-  }
-
   connectedCallback() {
     debug(`${ColorScheme.name} ⚡️ connect`)
 
@@ -15,37 +19,6 @@ export class ColorScheme extends HTMLElement {
 
   disconnectedCallback() {
     debug(`${ColorScheme.name} ⚡️ disconnect`)
-  }
-
-  attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null) {
-    debug(`${ColorScheme.name} ⚡️ attr-change [${name}]`)
-
-    if (newValue) self.CSS.registerProperty({ name: '--canvas', syntax: '<color>', inherits: false, initialValue: 'oklch(0% 0 0deg)' })
-    // @property --canvas {
-    //   syntax: "<color>";
-    //   initial-value: oklch(100% 0 0deg);
-    //   inherits: false;
-    // }
-    // @media (prefers-color-scheme: dark) {
-    //   @property --canvas {
-    //     syntax: "<color>";
-    //     initial-value: oklch(0% 0 0deg);
-    //     inherits: false;
-    //   }
-    // }
-    // @property --canvastext {
-    //   syntax: "<color>";
-    //   initial-value: oklch(0% 0 0deg);
-    //   inherits: false;
-    // }
-    // @media (prefers-color-scheme: dark) {
-    //   @property --canvastext {
-    //     syntax: "<color>";
-    //     initial-value: oklch(100% 0 0deg);
-    //     inherits: false;
-    //   }
-    // }
-    if (null !== newValue) self.CSS.registerProperty({ name: '--background', syntax: '<color>', inherits: false, initialValue: 'oklch(0% 0 0deg)' })
   }
 }
 

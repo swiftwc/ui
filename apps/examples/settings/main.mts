@@ -1,4 +1,4 @@
-// Extras for the settings app on top of the shared `../main.mts`: the custom picker menu and the sidebar search.
+// Extras for the settings app on top of the shared `../shared.mts`: the custom picker menu and the sidebar search.
 
 document.addEventListener('click', async (evt: Event) => {
   if (!(evt.target instanceof HTMLElement)) return

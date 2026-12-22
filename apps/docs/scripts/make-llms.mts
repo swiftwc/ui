@@ -251,8 +251,8 @@ const exampleSources = async (srcDir: string): Promise<string> => {
 
   const parts = [
     '## Example source code',
-    'The files of each example app, as in `apps/examples`. Every app loads the same script, `main.mts`; the pages need nothing else to work.',
-    `### main.mts (shared by every app)\n\n${await fence('main.mts')}`,
+    'The files of each example app, as in `apps/examples`. Every app loads the same script, `shared.mts`; the pages need nothing else to work.',
+    `### shared.mts (shared by every app)\n\n${await fence('shared.mts')}`,
   ]
 
   for (const name of apps) parts.push(`### ${name}/index.html\n\n${await fence(`${name}/index.html`)}`)

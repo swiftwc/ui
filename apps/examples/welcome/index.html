@@ -12,11 +12,10 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <title>Welcome flow</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <title>Onboarding</title>
     <meta name="theme-color" content="black" />
     <link rel="stylesheet" href="@swiftwc/ui/css" />
-
     <template>
       <content-view>
         <scroll-view data-nav-path="region">
@@ -354,14 +353,8 @@
         </scroll-view>
       </content-view>
     </template>
-    <script type="module">
-      import { modifyDOMforwards, modifyDOMbackwards } from '/main.mts'
-      import { startViewTransition, NavigationPath } from '@swiftwc/ui/client'
-
-      import lottie from 'https://cdn.jsdelivr.net/npm/lottie-web@5/+esm'
-      import { defineElement } from 'https://cdn.jsdelivr.net/npm/@lordicon/element@1/+esm'
-      defineElement(lottie.loadAnimation)
-    </script>
+    <script type="module" src="../shared.mts"></script>
+    <script type="module" src="main.mts"></script>
   </head>
   <body>
     <v-keyboard system-font="Inter"></v-keyboard>
